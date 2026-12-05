@@ -17,7 +17,7 @@ The regular operator `bin/shiapedia` build includes normal debug/build metadata 
 
 ## Hosted CI
 
-The pinned workflow retains formatting, module verification, vet, complete CGO-free tests, supported race tests, native Linux operational smoke, vulnerability scanning and four cross-builds. Admission implementation run [47533800143](https://github.com/lex0de/shiapedia/actions/runs/47533800143) passed. The final administration/index/mobile source run is [47558953509](https://github.com/lex0de/shiapedia/actions/runs/47558953509); its completed outcome is recorded at delivery. Superseded cancelled runs are not passes. Workflow configuration alone is not qualification.
+The pinned workflow retains formatting, module verification, vet, complete CGO-free tests, supported race tests, native Linux operational smoke, vulnerability scanning and four cross-builds. Admission implementation run [47533800143](https://github.com/lex0de/shiapedia/actions/runs/47533800143) passed. Final run [47560861876](https://github.com/lex0de/shiapedia/actions/runs/47560861876) passed all jobs on `c2becac01c1a0c6dca4495bf336db88e048897c0`, including the completed Linux race suite, operational smoke and vulnerability scan. The later receipt update is documentation only. Superseded cancelled runs are not passes. Workflow configuration alone is not qualification.
 
 ## Remaining gates
 

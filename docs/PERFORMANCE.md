@@ -65,3 +65,7 @@ go run ./scripts/bench-http.go \
 Stop other local qualification jobs for comparison. Retain the printed version, inventory, provider-readability state, warm-up, per-route errors, timing and process resource output. The harness stops its own server with SIGTERM and verifies completion. [Current validation](VALIDATION.md).
 
 Five native Source Manager inventory invocations against the actual production library, including process startup and permission-aware status, took 969.04, 974.06, 967.42, 971.73 and 984.10 ms. These are individual terminal response observations, not a broad administrator p95 claim. Authenticated graphical filters and private inspection were exercised separately in Firefox.
+
+## Direct runtime query check
+
+A separate 20-sample read-only measurement used the application's pinned modernc SQLite driver on the final production restore. Specific normalized Arabic p95 was 8.919 ms, exact English 14.924 ms, expanded spelling 19.090 ms and common Arabic 1,302.379 ms. Cached coverage p95 was 0.063 ms. Actual runtime EXPLAIN output confirms FTS virtual-table scans, materialized candidates/eligible rows and temporary ordering trees. These SQL-only figures exclude HTTP/template/reference-resolution overhead and do not replace the repeated mixed-reader benchmark. The fixture-named `mixed synthetic` control in that test was a no-result `blue` query on the actual corpus, not a newly acquired synthetic corpus.
