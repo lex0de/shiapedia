@@ -507,6 +507,9 @@ type PublicSource struct {
 // Public returns a deliberate whitelist for web/JSON output.
 func (s Source) Public() PublicSource {
 	p := PublicSource{Tradition: s.EditorialScope(), ID: s.ID, Title: s.Title, Provider: s.Provider, Kind: s.Kind, URL: s.URL, Status: s.Status, Languages: s.Languages, Editions: s.Editions, Permissions: s.Rights.Permissions, Availability: "Unavailable locally; not admitted"}
+	if s.EditorialClass() == "general-provider" {
+		p.Tradition = "general-provider"
+	}
 	p.Verification = fmt.Sprintf("Metadata reviewed %s; body verified: %t; owner admitted: %t", s.Verification.Date, s.Verification.Body, s.Verification.Owner)
 	if s.Upstream.Version != nil {
 		p.Version = *s.Upstream.Version

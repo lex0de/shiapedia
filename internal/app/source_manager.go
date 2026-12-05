@@ -232,7 +232,7 @@ func showSourceInventory(ctx context.Context, cfg config.Config, r *catalog.Regi
 	for _, e := range v.Entries {
 		s := e.Source
 		fmt.Fprintf(out, "%s · %s · %s · %s\n  %s · %s · %s\n", s.ID, terminalText(s.Title), e.Class, strings.Join(s.Languages, ", "), s.Status, e.Acquisition, e.Validation)
-		fmt.Fprintln(out, "  Editorial collection:", s.EditorialScope())
+		fmt.Fprintln(out, "  Editorial classification:", s.EditorialClass())
 		if len(e.Counterparts) > 0 {
 			fmt.Fprintln(out, "  Other language leads:", strings.Join(e.Counterparts, "; "))
 		} else if e.Work != "" {

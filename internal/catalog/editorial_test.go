@@ -27,3 +27,10 @@ func TestS2EditorialPolicyCannotBeOverriddenByHistoricalRegistry(t *testing.T) {
 		}
 	}
 }
+
+func TestGeneralProviderIsNotAComparativeCollection(t *testing.T) {
+	s := Source{ID: "openiti-release"}
+	if s.Public().Tradition != "general-provider" || s.EditoriallyEligible() || !s.CatalogueEligible() {
+		t.Fatal("provider discovery must not imply corpus admission or a comparative collection")
+	}
+}
