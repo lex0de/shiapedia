@@ -58,7 +58,7 @@ func TestMigrations(t *testing.T) {
 		t.Fatal(err)
 	}
 	var count int
-	if err := s.db.QueryRow("SELECT count(*) FROM schema_migrations").Scan(&count); err != nil || count != 10 {
+	if err := s.db.QueryRow("SELECT count(*) FROM schema_migrations").Scan(&count); err != nil || count != 11 {
 		t.Fatalf("count=%d err=%v", count, err)
 	}
 	if _, err := s.db.Exec("UPDATE schema_migrations SET sha256=?", strings.Repeat("0", 64)); err != nil {

@@ -283,7 +283,7 @@ func TestUpgradeM2Catalogue(t *testing.T) {
 			ctx := context.Background()
 			// Reconstitute exactly the predecessor schema using unchanged migration 002.
 			// Only this test-owned database is changed; no retained review material is used.
-			if _, err := s.db.Exec(`DROP VIEW admitted_imports; DROP VIEW active_sources; DROP TABLE reference_publications; DROP TABLE reference_validations; DROP TABLE editorial_sources; DROP TABLE editorial_policies; DROP TABLE scholarly_locators; DROP TABLE person_roles; DROP TABLE source_traditions; DROP VIEW restricted_artifact_hashes; DROP TRIGGER withdrawal_source_guard; DROP TRIGGER withdrawal_source_insert;
+			if _, err := s.db.Exec(`DROP INDEX document_version_release_edition; DROP VIEW admitted_imports; DROP VIEW active_sources; DROP TABLE reference_publications; DROP TABLE reference_validations; DROP TABLE editorial_sources; DROP TABLE editorial_policies; DROP TABLE scholarly_locators; DROP TABLE person_roles; DROP TABLE source_traditions; DROP VIEW restricted_artifact_hashes; DROP TRIGGER withdrawal_source_guard; DROP TRIGGER withdrawal_source_insert;
 		DROP TRIGGER withdrawal_release_insert; DROP TRIGGER withdrawal_release_guard;
 		DROP TRIGGER operational_mode_guard; DROP TABLE release_activations; DROP TABLE withdrawal_entries; DROP TABLE operation_state; DROP TABLE restore_provider_rechecks;
 		DROP VIEW dossier_current; DROP VIEW dossier_public_revisions;
@@ -325,7 +325,7 @@ func TestUpgradeM2Catalogue(t *testing.T) {
 				}
 			}
 			var count int
-			if err := s.db.QueryRow(`SELECT count(*) FROM schema_migrations`).Scan(&count); err != nil || count != 10 {
+			if err := s.db.QueryRow(`SELECT count(*) FROM schema_migrations`).Scan(&count); err != nil || count != 11 {
 				t.Fatal(count, err)
 			}
 		})
