@@ -1,8 +1,8 @@
 # Shiapedia
 
-Shiapedia (شيعابيديا) is a self-hosted Twelver Shia Islamic library, devotional catalogue and source-based research platform. It supports Arabic and English, with independent Persian editions, conservative multilingual search and immutable citations. Its editorial scope is mainstream Usuli Twelver scholarship, the Quran, the teachings of the Prophet and Ahl al-Bayt, and Ja'fari jurisprudence.
+Shiapedia *(شيعابيديا)* is a self-hosted Twelver Shia Islamic library, devotional catalogue and source-based research platform. It supports Arabic and English, with independent Persian editions, conservative multilingual search and immutable citations. Its editorial scope is mainstream Usuli Twelver scholarship, the Quran, the teachings of the Prophet and Ahl al-Bayt, and Ja'fari jurisprudence.
 
-The application retrieves attributed material. It does not act as a marja', authenticate narrations, generate translations or issue religious rulings. Corpus availability is explicit: new Arabic books are staged for genuine review, and unavailable translations and references remain unavailable. Historical Sunni and Salafi material is retained separately for deliberate comparative research.
+The application retrieves attributed material. It does not act as a marja', authenticate narrations, generate translations or issue religious rulings. The active library is exclusively Twelver. Individually evidenced source-faithful digital editions can be admitted under the owner's S2 policy without inventing a scholarly review. Former primary Sunni/Salafi sources remain inactive historical records. Actual coverage and source limitations are explicit.
 
 ## Contents
 
@@ -26,7 +26,7 @@ CGO_ENABLED=0 go build -mod=readonly -trimpath -o bin/shiapedia ./cmd/shiapedia
 export SHIAPEDIA_DATA_DIR="$HOME/.local/share/shiapedia-production"
 ./bin/shiapedia library status
 ./bin/shiapedia verify --timeout 5m
-./bin/shiapedia serve
+./bin/shiapedia serve --timeout 5s
 ```
 
 Open http://127.0.0.1:8080. For a new empty installation, explicitly run `library init` at a new destination before `serve`. The converted installation already exists; do not initialize it again. [Quick start](docs/QUICK-START.md) explains source review and safe backups.
@@ -35,13 +35,15 @@ Open http://127.0.0.1:8080. For a new empty installation, explicitly run `librar
 
 ```sh
 ./bin/shiapedia sources manage
-./bin/shiapedia review
+./bin/shiapedia sources references
+./bin/shiapedia sources missing-translations --language en
+./bin/shiapedia sources publish-references --confirm local-reference
 ./bin/shiapedia admin --listen 127.0.0.1:8091
 ```
 
-The separate graphical administrator prints a session secret for its local login form. Stop the reader before maintenance actions. Approval requires a real reviewer, explicit attestation and separate publication authorization. Neither a download nor structural validation publishes a book.
+The separate graphical administrator prints a session secret for its local login form. Stop the reader before maintenance actions. Source-faithful reference admission records exact technical evidence and owner-policy authorization separately from genuine human reviews. Downloads remain private staging. Rights, fidelity defects and qualified-review requirements cannot be bypassed.
 
-Public routes include `/quran`, `/tafsir`, `/ahl-al-bayt`, `/hadith`, `/maraji`, `/fiqh`, `/duas`, `/ziyarat`, `/devotions`, `/books`, `/scholars`, `/theology`, `/topics`, `/evidence`, `/research`, `/comparative` and `/sources`. Historical `/refutations` and version-specific citation routes remain supported.
+Public routes include `/quran`, `/tafsir`, `/ahl-al-bayt`, `/hadith`, `/maraji`, `/fiqh`, `/duas`, `/ziyarat`, `/devotions`, `/books`, `/scholars`, `/theology`, `/topics`, `/evidence`, `/research` and `/sources`. Historical `/refutations` and version-specific citation routes remain supported.
 
 ## Configuration
 
@@ -58,7 +60,9 @@ Public query deadlines default to two seconds; offline administration defaults t
 
 ## Sources and rights
 
-Application code is ISC-licensed. Religious texts, translations, digitizations and third-party assets retain their own conditions. Acquisition, storage, indexing, display, export and redistribution are independently checked. OpenITI materials retain attribution, noncommercial and share-alike notices. IslamQA remains comparative and link-only with six body-operation denials. [Actual coverage](docs/COVERAGE.md), [source evidence](docs/SOURCES.md), [pending reviews](docs/CONTENT-READINESS.md).
+The Quran retains the exact Tanzil Uthmani Hafs Arabic edition. The installed S2 library has 92,744 readable documents in twelve editions. It includes Ali Quli Qarai's complete Tanzil digital translation, the Four Books as Arabic whole-book digital references *(Tahdhib is partial)*, Nahj al-Balaghah, Al-Itiqadat, Al-Tawhid, the expanded al-Abtahi Sahifah, Kitab al-Irshad and Mafatih al-Jinan. The conventional Sahifah candidates remain withheld pending clearance of modern prefatory material. Reading units are not numbered hadith or devotional counts. [Actual inventory and limitations](docs/COVERAGE.md).
+
+Application code is ISC-licensed. Religious texts, translations, digitizations and third-party assets retain their own conditions. Acquisition, storage, indexing, display, export and redistribution are independently checked. OpenITI materials retain attribution, noncommercial and share-alike notices. Excluded historical sources have no active catalogue, reader or search access. [Actual coverage](docs/COVERAGE.md), [source evidence](docs/SOURCES.md), [pending reviews](docs/CONTENT-READINESS.md).
 
 ## Preservation and qualification
 

@@ -1,7 +1,7 @@
-# Comparative scholarship
+# Historical comparative collection
 
-The original Quran translations, books, scholar records, IslamQA catalogue and review evidence are retained. Editorial source membership is separate from acquisition/storage rights and legal withdrawal. No rights-ledger withdrawal was created because of a theological scope change.
+S2 removed the accessible comparative collection. Former primary Sunni/Salafi editions, profiles, provider shortcuts and external recommendations are outside the active library. Comparative query flags cannot override this exclusion. Old reader, quotation, citation and print paths apply current editorial gates.
 
-`/comparative` links to deliberate inclusive searches. Use `/evidence?comparative=1&q=Ibn+Taymiyyah`, `/books?comparative=1`, `/scholars?comparative=1` or `/hadith?comparative=1`. Exact historical document and citation routes continue to apply current permissions and provider conditions. Sources remain accurately attributed to their actual authors and traditions.
+The owner selected an exclusively Twelver reference library. This is not a rights-holder withdrawal and creates no fictitious legal event. Original bytes, approvals and recovery evidence remain retained privately; physical purge is unqualified. Historical descriptions are preserved in [the legacy archive](legacy-salafipedia/README.md) and Git history.
 
-A comparative source is not a new Imami doctrinal authority. Dossiers use qualified editorial review, exact quotations, context and accurately represented counterpositions. Search scores never become theological judgments.
+Original quotations inside admitted Twelver works remain unchanged. Research dossiers can examine documented arguments with actual editorial review and appropriate source context; they do not independently admit excluded primary sources.

@@ -4,4 +4,4 @@
 
 [Devotional documentation](DEVOTIONS.md) explains supported occasion keys and the acquired expanded Sahifah. No devotional edition or standard prayer-number mapping has been approved automatically. The current interface provides honest empty states and private review preparation rather than invented devotional content.
 
-The inherited Hisn al-Muslim source queue and artifacts remain preserved for deliberate comparative scholarship. Existing local JSONL contracts and exact historical citations remain valid. [Ingestion](INGESTION.md), [current coverage](COVERAGE.md), [historical dua format](legacy-salafipedia/DUAS.md).
+The inherited former source queue is inactive. Historical artifacts remain private recovery evidence. Existing local JSONL contracts and exact historical citations remain valid. [Ingestion](INGESTION.md), [current coverage](COVERAGE.md), [historical dua format](legacy-salafipedia/DUAS.md).

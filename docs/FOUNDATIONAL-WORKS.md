@@ -1,7 +1,7 @@
-# Foundational work acquisition
+# Foundational Twelver works
 
-The acquired Arabic batch contains Al-Kafi, Nahj al-Balaghah, Al-Saduq's Al-Itiqadat and Al-Tawhid, and al-Abtahi's expanded Sahifah collection. All five are structurally validated and await qualified review. Their exact source URIs, rights, artifacts, hashes, inventories and reports are recorded in [SOURCES.md](SOURCES.md). No new work has been published by the conversion agent.
+The current source-faithful Arabic library includes Al-Kafi, Al-Faqih, Al-Istibsar, a partial Tahdhib, Nahj al-Balaghah, Al-Itiqadat, Al-Tawhid, the expanded al-Abtahi Sahifah, Kitab al-Irshad and Mafatih al-Jinan. Digital reading units are not narration or prayer counts. [Exact editions, artifacts and current coverage](COVERAGE.md).
 
-Next priorities are an authorized complete Qarai translation; a permission-qualified numbered Four Books export; standard Sahifah and Nahj English editions; Kitab al-Irshad edition/structural comparison; Tashih al-Itiqadat, Awail al-Maqalat and other individually qualified theological works; admitted source-backed devotions; official jurisprudential manuals; and specific Al-Mizan volumes. Translations, commentaries and abridgements remain distinct.
+Qarai English is separately admitted from Tanzil. Conventional Sahifah candidates remain withheld for modern prefatory rights; an uncleaned Tahdhib remains withheld for editorial and metadata concerns. Complete numbered Four Books exports, established English book translations, conventional Sahifah, tafsir and official jurisprudential manuals remain priorities. No broad claim of complete Twelver literature is made.
 
-The former M7a Arabic foundations and English publisher PDFs remain in their original private comparative archives. Their original rights, reports and unresolved reviews were not erased or treated as new Imami admissions. [Content readiness](CONTENT-READINESS.md), [coverage](COVERAGE.md), [source manager](SOURCE-MANAGER.md).
+Former publications and publisher PDFs remain inactive historical archives. Their original evidence is preserved but cannot authorize current admission. [Source policy](CONTENT_POLICY.md), [remaining blockers](CONTENT-READINESS.md).

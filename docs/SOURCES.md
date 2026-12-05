@@ -1,28 +1,118 @@
-# Shiapedia sources
+# Shiapedia source register
 
-Registry revision 11 contains 78 entries. The 63 Salafipedia specifications are unchanged; added entries distinguish qualified artifacts from providers and edition candidates. Existing human approvals remain exact-record evidence, not blanket provider admission.
+Registry revision 12 contains 86 retained source records. Editorial eligibility, source rights, technical fidelity and actual publication are separate dimensions. The active catalogue includes identified Twelver sources, shared Tanzil Arabic and general providers. Historical excluded specifications remain private provenance, never acquisition recommendations or public citations containing their text.
 
-## Qualified Arabic acquisition
+## Source-faithful editions
 
-All five staged editions use the individually pinned OpenITI release commit `cfc4157a3cf2054c0888f133970a4eaa3e22e58c`. OpenITI documents [CC BY-NC-SA 4.0](https://openiti.org/documentation/). Original artifacts and YAML are retained privately. Source-specific cleaned-version warnings and removed modern paratext remain review requirements.
+The exact production inventories, artifact/report hashes and limitations are in [Coverage](COVERAGE.md). OpenITI editions are individually pinned to release commit `cfc4157a3cf2054c0888f133970a4eaa3e22e58c`, not approved merely because they are hosted by OpenITI. Its [documentation](https://openiti.org/documentation/) specifies CC BY-NC-SA 4.0 and explains removal of modern copyright material. Attribution, noncommercial use, share-alike and upstream cleaning credits remain mandatory.
 
-| Source                         | Original artifact SHA-256                                          | Exact validation report SHA-256                                    | State           |
-| ------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | --------------- |
-| openiti-imami-al-kafi          | `7cd0df733916b9a32e4d6785d4d3f8f443905d988eaf1e4b2a5012902032fdd9` | `73dbebf8568412a9e9b10f65f01474c2e58b3072081bd498bd65351ea2a4e99f` | awaiting-review |
-| openiti-imami-nahj-al-balaghah | `eae1127a8e95f90f85892086a29b5030196817be1ccce86164f118f0f1f3409f` | `a2c1a5052ed34fb3cd563625d0981c9161f5f673acfad9dfdd2f7bf19e644ab6` | awaiting-review |
-| openiti-imami-saduq-itiqadat   | `f048f92fd9005e9258d01f5f483d117f726fed4572cda195f568ae17d0f7a2b0` | `07ef6b6a44c99485dd8aae518f9863f9513eb0b38add388816e747f7dd283a75` | awaiting-review |
-| openiti-imami-saduq-tawhid     | `6515953d56b0270a1e35938451fab0b17506eb65b337818430dc8db7719b22bc` | `e0e891f2861329ed8f53bb9c17948598aae07696a80e296886973a726651e78f` | awaiting-review |
-| openiti-imami-sahifa-jamiah    | `703cb6c475f410058d27106c30e35ea5129113eb01ac569814c9ac11ea70b5d5` | `10da09c2ff887fa994590c3e4df39eb444ba49eb4d91dda148c20024698f64d6` | awaiting-review |
+The retained original five source specifications and validation reports are unchanged. Al-Tawhid already had a genuine owner approval before S2. Four other original Arabic editions and six additional editions are admitted through separately recorded technical reference evidence and the S2 owner policy, without inventing a qualified human review. Evidence is pinned to the artifact, source specification, parser, complete defined digital inventory and retained YAML or official-format comparison.
 
-Canonical retained originals are in `$HOME/.local/share/shiapedia-production/artifacts/sha256/`, using the exact hash above as filename. Additional original downloads, YAML, inventories and acquisition logs are in `$HOME/.local/share/shiapedia-conversion-20261204T172736Z/sources/`. No new edition has been human-reviewed or published.
+Ali Quli Qarai's English translation comes from [Tanzil's translation catalogue](https://tanzil.net/trans/), which explicitly permits noncommercial use of its translations while restricting redistribution of the entire catalogue. Its keyed TXT export was compared against the official XML export: all 6,236 text fields and verse keys match. Local acquisition, storage, indexing and display are qualified. Quotation export and redistribution remain conservatively denied. Brackets and explanatory insertions are retained exactly; there is no separately supplied footnote export. This is an attributed digital reference, not an independent assessment of translation accuracy.
 
-## Other investigated routes
+## Held editions and alternative sources
 
-- [Thaqalayn terms](https://thaqalayn.com/terms): the current 2026-10-01 grant covers public library content and translations for rights held by the foundation, with attribution, source/licence links and change disclosure. It is not merely a software licence. The selected public chapter returned 403 and robots disallows API paths. No blocked access or third-party dump was used. An authorized export with exact edition/translator inventory is needed.
-- [Al-Sistani official publications](https://www.sistani.org/english/book/48/): Islamic Laws fourth English edition is identified by the [translator preface](https://www.sistani.org/english/book/48/2115/) as Mohammed Ali Ismail, March 2023, updating the Persian 36th edition of 2021. Downstream storage, indexing and display permissions remain unresolved. The office and permitted factual links are available; no ruling body was acquired.
-- [WOFIS notice](https://www.wofis.com/pdfs/books/5/AL-KAFI%20The%20Book%20of%20Reason%20and%20Ignorance.pdf): personal-study copies and limited attributed quotations are distinguished from website republication. The direct official PDF request returned 403, so no English artifact was retained. No alternative unauthorized mirror was acquired.
-- Al-Islam.org Qarai, Shakir, Mir Ahmed Ali/Puya and Al-Mizan leads identify useful editions, but platform hosting permission is not treated as an unrestricted downstream licence. Translation, commentary, edition and update conditions remain independent.
-- The acquired Masaha Irshad artifact is retained privately, but structural validation stops at an irregular heading depth on source line 4804. Its incomplete edition metadata and structural cautions require further comparison; it was not forced through validation.
-- The expanded al-Abtahi Sahifah is explicitly distinguished from the standard collection and must not use its numbering silently.
+The conventional Sahifah `Shia001112-ara1` and its `Zaydiyya0000014-ara1` alternative contain modern introductory material attributed to Muhammad Baqir al-Sadr. Prefatory rights and translation provenance remain unresolved. Neither is admitted. The expanded al-Abtahi Sahifah is a different collection. An uncleaned Tahdhib `Shia001161Vols-ara1` also remains withheld: modern editorial matter is unresolved and its full-title header conflicts with its URI and short title. A separately identified cleaned partial Tahdhib is admitted with the documented V05P430-493 gap. It is never represented as a complete printed edition.
 
-No provider was contacted. [Unsent permission requests](PERMISSION-REQUESTS.md). [Coverage](COVERAGE.md).
+Recovered Irshad preserves its original artifact. The versioned parser accepts genuine skipped heading levels by attaching to the nearest existing ancestor, without inventing headings or dropping text. Printed-edition bibliography remains uncertain and the digital identity is disclosed.
+
+[Thaqalayn terms](https://thaqalayn.com/terms), updated 2026-10-01, grant CC BY 4.0 for foundation-held public content including translations, subject to attribution, source/licence links, change notices and no implied endorsement. The selected public book and devotional paths returned HTTP 403; robots disallows API access. No restriction was bypassed and no third-party scraped dump was acquired. An authorized export with exact edition and translator information is needed.
+
+[Duas.org](https://www.duas.org/mobile/about-us.html) states free reuse but warns that English text can have varied provenance or automatic translation. Selected direct downloads returned HTTP 403. No unidentified English devotional translation is admitted. [Al-Islam.org's FAQ](https://al-islam.org/faqs) requires the relevant copyright holder's permission for downstream website use; hosting does not clear English Al-Kafi, Nahj, Sahifah, Al-Itiqadat, Al-Tawhid, Irshad, Tashih or Al-Mizan. Shakir and Mir Ahmed Ali/Puya remain independent translation leads, not replacements downloaded under Qarai's identity.
+
+[Al-Sistani's official manual](https://www.sistani.org/english/book/48/) and office remain factual external links. The fourth English edition identifies Mohammed Ali Ismail in its translator preface. Local full-text reuse permission is unresolved. No rulings were copied. Noor, eShia, tafsir and additional Arabic/English/Persian editions remain individual acquisition investigations, not blanket provider admissions.
+
+No provider was contacted. [Unsent permission requests](PERMISSION-REQUESTS.md). [Source Manager](SOURCE-MANAGER.md).
+
+## Complete registry classification
+
+This audit includes historical records to account for every inherited specification. Historical rows are excluded from the active Source Manager by default. Independent capability values remain inspectable with `sources audit --json`.
+
+| Source ID                             | Classification          | Languages       |
+| ------------------------------------- | ----------------------- | --------------- |
+| tanzil-uthmani-hafs                   | retained-shared-primary | ar              |
+| quranenc-hilali-khan                  | historical-excluded     | en              |
+| tanzil-latin-transliteration          | historical-excluded     | ar-Latn         |
+| understandquran-transliteration       | historical-excluded     | ar, ar-Latn     |
+| eliyasee-publisher-edition            | historical-excluded     | ar-Latn         |
+| risan-quran-json                      | historical-excluded     | ar, en, ar-Latn |
+| mushaf-learning-quran-translations    | historical-excluded     | en, ar-Latn     |
+| fawaz-hadith-api                      | historical-excluded     | ar, en          |
+| sunnah-official-api                   | historical-excluded     | ar, en          |
+| ahmedbaset-hadith-json                | historical-excluded     | ar, en          |
+| hadeethenc-selected                   | historical-excluded     | ar, en          |
+| uthumany-hisn-json                    | historical-excluded     | ar, en, ar-Latn |
+| wafaa-hisn-json                       | historical-excluded     | ar, en          |
+| islamhouse-hisn-2846907               | historical-excluded     | en              |
+| islamhouse-hisn-39062                 | historical-excluded     | en              |
+| islamhouse-library                    | general-provider        | ar, en          |
+| openiti-wasitiyya-jk                  | historical-excluded     | ar              |
+| openiti-majmu-shamela                 | historical-excluded     | ar              |
+| shamela-official                      | general-provider        | ar              |
+| authenticilm-shamela                  | historical-excluded     | ar              |
+| ibntaymiyyah-retrieval-derivative     | historical-excluded     | ar              |
+| islamqa-info-links                    | historical-excluded     | ar, en          |
+| islamqa-mcp-derivative                | historical-excluded     | ar, en          |
+| islamqa-huggingface                   | historical-excluded     |                 |
+| quranpedia-dumps                      | general-provider        | ar, en          |
+| quranic-arabic-corpus                 | general-provider        | ar              |
+| alquran-cloud                         | general-provider        | ar, en, ar-Latn |
+| binbaz                                | historical-excluded     | ar              |
+| binothaimeen                          | historical-excluded     | ar              |
+| alifta                                | historical-excluded     | ar              |
+| albani                                | historical-excluded     | ar              |
+| fawzan                                | historical-excluded     | ar              |
+| muqbel                                | historical-excluded     | ar              |
+| abbaad                                | historical-excluded     | ar              |
+| badr                                  | historical-excluded     | ar              |
+| al-fatawa-aggregator                  | historical-excluded     | ar              |
+| dorar-official-hadith-api             | historical-excluded     | ar              |
+| openiti-canonical-hadith-candidates   | historical-excluded     | ar              |
+| darussalam-hisn-print                 | historical-excluded     | en              |
+| openiti-wasitiyyah-jk000359           | historical-excluded     | ar              |
+| openiti-wasitiyyah-sham19             | historical-excluded     | ar              |
+| openiti-wasitiyyah-shamela            | historical-excluded     | ar              |
+| openiti-majmu-jk                      | historical-excluded     | ar              |
+| islamhouse-wasitiyyah-1880            | historical-excluded     | ar              |
+| darussalam-wasitiyyah-9633            | historical-excluded     | en              |
+| suhaymi-official                      | historical-excluded     | ar              |
+| osoul-purity-en-pdf                   | historical-excluded     | en              |
+| openiti-tawhid-jk006870               | historical-excluded     | ar              |
+| openiti-usul-jk006872                 | historical-excluded     | ar              |
+| openiti-qawaid-jk006873               | historical-excluded     | ar              |
+| openiti-kashf-jk006871                | historical-excluded     | ar              |
+| openiti-lumat-jk000352                | historical-excluded     | ar              |
+| openiti-sharh-sunna-jk000752          | historical-excluded     | ar              |
+| openiti-hamawiyyah-shamela0018381     | historical-excluded     | ar              |
+| openiti-tadmuriyyah-shamela0022666    | historical-excluded     | ar              |
+| islamhouse-usul-rowad-en              | historical-excluded     | en              |
+| al-ibaanah-lumat-alarcon-en           | historical-excluded     | en              |
+| dar-al-salam-wasitiyyah-dagher        | historical-excluded     | en              |
+| darussalam-tawhid-en                  | historical-excluded     | en              |
+| al-ihsan-kashf-en                     | historical-excluded     | en              |
+| al-haneed-sharh-creed-burbank         | historical-excluded     | en              |
+| hamawiyyah-anwar-wright-intro         | historical-excluded     | en              |
+| sm-islamic-tadmuriyyah-en             | historical-excluded     | en              |
+| openiti-imami-al-kafi                 | active-twelver          | ar              |
+| openiti-imami-nahj-al-balaghah        | active-twelver          | ar              |
+| openiti-imami-saduq-itiqadat          | active-twelver          | ar              |
+| openiti-imami-saduq-tawhid            | active-twelver          | ar              |
+| openiti-imami-sahifa-jamiah           | active-twelver          | ar              |
+| thaqalayn-imami                       | active-twelver          | ar, en          |
+| qarai-quran                           | active-twelver          | en              |
+| shakir-quran                          | active-twelver          | en              |
+| mir-ahmed-ali-quran                   | active-twelver          | en              |
+| sistani-official                      | active-twelver          | ar, en, fa      |
+| al-mizan-imami                        | active-twelver          | ar, en, fa      |
+| duas-org-imami                        | active-twelver          | ar, en, fa      |
+| wikishia-identities                   | active-twelver          | ar, en, fa      |
+| noor-imami                            | active-twelver          | ar, fa          |
+| eshia-imami                           | active-twelver          | ar, fa          |
+| openiti-imami-al-faqih                | active-twelver          | ar              |
+| openiti-imami-al-istibsar             | active-twelver          | ar              |
+| openiti-imami-tahdhib-al-ahkam        | active-twelver          | ar              |
+| openiti-imami-sahifa-sajjadiyya       | active-twelver          | ar              |
+| tanzil-qarai-en                       | active-twelver          | en              |
+| openiti-imami-mufid-irshad            | active-twelver          | ar              |
+| openiti-imami-mafatih-jinan           | active-twelver          | ar              |
+| openiti-imami-tahdhib-cleaned-partial | active-twelver          | ar              |

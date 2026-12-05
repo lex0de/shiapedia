@@ -1,28 +1,30 @@
-# Release readiness
+# S2 release readiness
 
-Shiapedia `0.8.0-dev.shiapedia` is an engineering conversion with a usable local installation and explicit content gaps. It is not a complete authenticated Imami corpus or a public deployment qualification.
+Shiapedia `0.9.0-dev.s2` is installed locally as a Twelver-only reference library with explicit source limits. It is not a complete authenticated corpus or a public deployment qualification. Production uses schema 011 and registry 12. [Actual coverage](COVERAGE.md), [preservation and validation](VALIDATION.md).
 
 ## Build evidence
 
-Go 1.27.4, dependency pins unchanged, `CGO_ENABLED=0`, flags `-mod=readonly -trimpath -buildvcs=false`. Each target was built twice from the same source and toolchain and produced identical bytes. Build provenance is recorded separately; these flags deliberately omit an embedded VCS stamp. Documentation-only commits do not change these executables.
+Executable source commit: `34eec3efe2348e87457d63626e79529f04cf9815`. Go 1.27.4, unchanged module pins, `CGO_ENABLED=0`, flags `-trimpath -buildvcs=false -ldflags='-s -w -buildid='`. All four targets compiled. Linux/amd64 was built twice with the same source/toolchain/flags and produced identical bytes. Repeatability is demonstrated for that target; a single compilation is not claimed as a native FreeBSD runtime test. Build provenance is recorded separately because these flags omit the embedded VCS stamp.
 
-| Target        | Bytes    | SHA-256                                                            |
-| ------------- | -------- | ------------------------------------------------------------------ |
-| linux/amd64   | 24897121 | `0a74805844c030553956eba792d5196c54c3de3760209d66b5ae222d6a1a1eed` |
-| linux/arm64   | 23311095 | `a9697f5b02396f287e8aeff32eb9b7012a7785aff65dd58d903640b4620bb4fb` |
-| freebsd/amd64 | 24406070 | `2744a70800efd2b1b8260b7e54a50b07cf94a7ffb929eb645c68806a975895f0` |
-| freebsd/arm64 | 22859772 | `8b5a2b59f84a0cd12beba58fe00d49fe730f16acc9fbe4ad7b625aa3fb6662f1` |
+| Target | Bytes | SHA-256 |
+| --- | ---: | --- |
+| linux/amd64 | 17395836 | `7a8be2b7aaa64481bb095ecc3a0c1fdd695222836870f811517c33e1546de74e` |
+| linux/arm64 | 16253052 | `d925c53f85f23773ffbd4afbeb2efe8cf9c29efea352971a9fb407515a386aeb` |
+| freebsd/amd64 | 17125510 | `a0854fad786d673cbd39f18bb8c5ff458db4195dfefe656313d902325853b046` |
+| freebsd/arm64 | 15925382 | `43bb8ca201eb02a2625a2851717cef935028cac8a004dc91b8da12d4762b15b8` |
 
-Native Linux tests, race tests, targeted fuzzing, vet, module verification, vulnerability scanning, operational smoke and actual Firefox checks passed. See [validation](VALIDATION.md). Cross-builds passed; native FreeBSD remains pending.
+The regular operator `bin/shiapedia` build includes normal debug/build metadata and has a different size/hash. The stripped qualification binaries are retained privately under `$HOME/.local/share/shiapedia-s2-20261205T134857Z/builds/`. Documentation-only commits do not change their executable source.
 
-## Hosted workflow
+## Hosted CI
 
-The pinned GitHub Actions workflow retains formatting, verified modules, CGO-free tests, supported race tests, vet, vulnerability scanning, native Linux operational smoke and all four builds. The first hosted run passed ordinary Linux tests and all cross-builds, but a race fixture hit the default two-second initialization deadline. That setup now has an explicit 30-second budget, retaining the permission-denial assertions. The final [hosted qualification run](https://github.com/lex0de/shiapedia/actions/runs/47459901522) passed on code commit `fddb0e738b7bb041c6c26c80727c5e7a4d64431f` on 2026-12-05: Linux formatting, module verification, vet, full CGO-free tests, full race tests, native build, synthetic operational smoke, vulnerability scan and all four cross-build jobs. The subsequent documentation-only record changes no executable source; workflow configuration alone is not a hosted pass.
+The pinned workflow retains formatting, module verification, vet, complete CGO-free tests, supported race tests, native Linux operational smoke, vulnerability scanning and four cross-builds. Admission implementation run [47533800143](https://github.com/lex0de/shiapedia/actions/runs/47533800143) passed. The final administration/index/mobile source run is [47558953509](https://github.com/lex0de/shiapedia/actions/runs/47558953509); its completed outcome is recorded at delivery. Superseded cancelled runs are not passes. Workflow configuration alone is not qualification.
 
 ## Remaining gates
 
-Qualified human review of the five new Arabic editions remains outstanding. No new religious publication or real dossier was approved by the conversion agent. New English and Persian editions, Shia Quran translation permissions, numbered hadith mappings, tafsir and ruling editions, source-attested devotional mapping and verified multilingual alignments remain content tasks.
+The expanded-corpus 300 ms four-reader p95 objective remains open: median is roughly 40-44 ms, but broad Arabic/topic queries produce p95 roughly 2.4 seconds. The prior smaller-corpus success is not a current large-library claim. [Exact measurements](PERFORMANCE.md).
 
-Native FreeBSD, physical purge and filesystem power-loss qualification remain open. Current withdrawal and backup restrictions still apply. Do not admit sources whose retention conditions require an unqualified physical-removal guarantee. The canonical Shiapedia library shares the preserved independent withdrawal authority with the old installation; do not fork or re-adopt it to evade restrictions.
+Native FreeBSD, physical purge and filesystem power-loss qualification remain open. Existing withdrawal, backup and restore safeguards remain active. Do not admit content requiring an unqualified physical-erasure guarantee. Preserve the original independent authority and its independently retained checkpoint; do not re-adopt or fork it to evade restrictions.
 
-No public release, public service, scheduled task, publisher contact or remote-host access was performed. Public deployment remains an operator decision after the relevant security and operational gates are closed.
+Conventional Sahifah prefatory rights, English book translations, Persian bodies, full hadith numbering/grades, tafsir, local jurisprudential manuals and source-attested devotional mappings remain content tasks. No new real research dossier or invented scholarly review is published. The S2 reference category accurately records technical evidence and owner editorial authorization without claiming independent scholarly authentication.
+
+No public release, service installation, scheduled task, provider contact, remote-host access or public deployment was performed.

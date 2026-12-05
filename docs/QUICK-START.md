@@ -1,28 +1,51 @@
 # Shiapedia operator quick start
 
-## Start the converted library
+## Build and select the existing library
 
 ```sh
 cd "$HOME/Projects/shiapedia"
+CGO_ENABLED=0 go build -trimpath -o bin/shiapedia ./cmd/shiapedia
 export SHIAPEDIA_DATA_DIR="$HOME/.local/share/shiapedia-production"
 ./bin/shiapedia library status
-./bin/shiapedia verify --timeout 5m
-./bin/shiapedia serve
 ```
 
-Open http://127.0.0.1:8080. Stop with Ctrl-C before maintenance. The old Salafipedia directory is preserved; do not rename it, copy database rows or run adoption again.
+The S2 installation uses migration 011 and registry revision 12. Do not initialize it again or adopt a replacement ledger. The preserved independent authority remains at `$HOME/.local/share/salafipedia-production.operations`.
 
-## Inspect the acquired batch
+## Read
 
 ```sh
-./bin/shiapedia sources inventory --language ar
-./bin/shiapedia sources review-batch
-./bin/shiapedia review
+./bin/shiapedia verify --timeout 5m
+./bin/shiapedia serve --timeout 5s
 ```
 
-Select the edition by its displayed title. Inspect its original artifact, exact report, structural warnings, removed paratext, attribution and relevant source comparisons. Enter your real name only after performing the required review. Confirm both the attestation and publication authorization. Shiapedia binds the displayed report digest automatically.
+Open http://127.0.0.1:8080. Stop with Ctrl-C before maintenance. The active library excludes former primary Sunni/Salafi content. Quran translation selection never falls back to an excluded edition.
 
-The five new source IDs are `openiti-imami-al-kafi`, `openiti-imami-nahj-al-balaghah`, `openiti-imami-saduq-itiqadat`, `openiti-imami-saduq-tawhid` and `openiti-imami-sahifa-jamiah`. `review publish --source openiti-imami-saduq-itiqadat` selects a reviewed edition without copying run IDs or hashes. `sources publish-batch` can publish independently approved selections; it never approves them.
+## Manage sources
+
+```sh
+./bin/shiapedia sources manage
+./bin/shiapedia sources inventory --language ar
+./bin/shiapedia sources missing-translations --language en
+./bin/shiapedia sources references --timeout 5m
+```
+
+For pending editions, the last command reparses retained originals and reports eligibility. Published states are shown separately; `verify` checks retained library integrity. Neither command invents a human review. Source rights and exact edition fidelity remain mandatory.
+
+To acquire all individually qualified network editions, inspect the exact batch plan and answer its explicit confirmation:
+
+```sh
+./bin/shiapedia sources acquire-eligible
+```
+
+Unchanged retained originals are verified and reused. Independent failures are reported per source. Acquisition stages content privately and never publishes it. Use `sources manage`, then `local`, to select an identified edition and an authorized original file.
+
+To publish all individually eligible source-faithful editions under the recorded S2 authorization:
+
+```sh
+./bin/shiapedia sources publish-references --confirm local-reference --timeout 5m
+```
+
+Each edition is checked independently. Missing rights, changed reports, mismatched specifications and unresolved fidelity evidence remain blocking. This does not claim qualified scholarly authentication. For an edition requiring genuine human assessment, use `review`, inspect the findings, and enter a real reviewer name only after the assessment was performed. The original `review publish` and `sources publish-batch` commands remain available for exact human approvals.
 
 ## Graphical administration
 
@@ -30,26 +53,16 @@ The five new source IDs are `openiti-imami-al-kafi`, `openiti-imami-nahj-al-bala
 ./bin/shiapedia admin --listen 127.0.0.1:8091
 ```
 
-Enter the printed secret at http://127.0.0.1:8091. Use the authenticated source inventory, private previews, acquisition forms and explicit review/publication controls. Close the process when finished. It is a separate service from the read-only website and must not be reverse-proxied publicly.
+Open http://127.0.0.1:8091 and enter the printed session secret. Keep the reader stopped for maintenance. Inspect sources, missing English editions, eligibility, original previews and the qualified acquisition plan. Batch publication requires typing `local-reference`; acquisition requires typing `acquire`. Genuine qualified-review controls remain separate. Never expose this administrator through a public proxy.
 
-## Provider verification
+## Verified backup
 
-The restored Hilali-Khan edition remains published but requires an explicit current provider check before display. This command deliberately contacts QuranEnc:
-
-```sh
-./bin/shiapedia sources refresh --source quranenc-hilali-khan --online --timeout 2m
-```
-
-The 24-hour window is an application safeguard, not a provider-stated polling interval. Qarai, Shakir and Mir Ahmed Ali/Puya are candidates, not installed translations.
-
-## Back up
-
-Stop the reader and administrator. Choose a new backup destination:
+Stop both processes. Use a new destination each time:
 
 ```sh
-./bin/shiapedia backup --output "$HOME/.local/share/shiapedia-backups/first-shiapedia-backup" --timeout 5m
-./bin/shiapedia backup verify --file "$HOME/.local/share/shiapedia-backups/first-shiapedia-backup" --timeout 5m
+./bin/shiapedia backup --output "$HOME/.local/share/shiapedia-backups/post-s2-owner-backup" --timeout 5m
+./bin/shiapedia backup verify --file "$HOME/.local/share/shiapedia-backups/post-s2-owner-backup" --timeout 5m
 ./bin/shiapedia maintenance ledger
 ```
 
-Independently retain the displayed ledger identity, sequence and head. Do not treat a value obtained only from the backup being restored as independent evidence. [Recovery drill](RESTORE.md).
+If creation fails, resolve the error before running dependent steps. Independently retain the displayed authority identity, revision and SHA-256 checkpoint. Never use a username as a checkpoint or derive trust solely from the backup being restored. [Recovery instructions](RESTORE.md).

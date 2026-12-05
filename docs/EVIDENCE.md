@@ -2,7 +2,7 @@
 
 `/evidence` retrieves existing attributed material. It does not generate answers, authenticate narrations or determine a religious ruling. Arabic, English and Persian filters select independent original-language passages. Exact references take priority, followed by literal phrases, normalized phrases, all terms and explicitly selected terminology expansion.
 
-Default retrieval includes shared Quran and Imami sources. `/evidence?comparative=1` deliberately includes the preserved Sunni/Salafi catalogue and eligible bodies. Comparative membership is editorial and does not revoke rights or prior approvals. Restricted or expired bodies remain unavailable even in comparative mode.
+Retrieval includes shared Quran Arabic and admitted Twelver sources only. Former comparative flags cannot reactivate excluded sources, metadata, quotations or historical citation bodies. Rights, edition identity and current availability remain checked independently.
 
 | Query                       | Current behavior                                                                  |
 | --------------------------- | --------------------------------------------------------------------------------- |
@@ -13,7 +13,6 @@ Default retrieval includes shared Quran and Imami sources. `/evidence?comparativ
 | `Sahifa Sajjadiyya 20`      | Does not substitute the acquired expanded Sahifah for the standard numbering      |
 | `Al-Mizan 2:255`            | Source-attested commentary-range lookup, currently unavailable                    |
 | `Sistani ruling 1`          | Exact manual/ruling lookup, currently unavailable                                 |
-| `IslamQA 49030`             | Comparative metadata only when deliberately included; no answer body              |
 
 Results distinguish original body matches, candidate catalogue metadata, external-only resources and editorial research dossiers. Original excerpts preserve spelling, diacritics, punctuation and attribution. Context links open the immutable version through the normal rights-aware reader. Bibliographic citation actions and quotation export remain separately checked. Unavailable or zero results describe local coverage, not the absence of Islamic evidence.
 

@@ -7,9 +7,9 @@ Stop the reader and administrator. Create a new private destination; an existing
 ```sh
 cd "$HOME/Projects/shiapedia"
 export SHIAPEDIA_DATA_DIR="$HOME/.local/share/shiapedia-production"
-./bin/shiapedia backup --output "$HOME/.local/share/shiapedia-backups/first-shiapedia-backup" --timeout 5m
-./bin/shiapedia backup inspect --file "$HOME/.local/share/shiapedia-backups/first-shiapedia-backup" --timeout 5m
-./bin/shiapedia backup verify --file "$HOME/.local/share/shiapedia-backups/first-shiapedia-backup" --timeout 5m
+./bin/shiapedia backup --output "$HOME/.local/share/shiapedia-backups/post-s2-owner-backup" --timeout 5m
+./bin/shiapedia backup inspect --file "$HOME/.local/share/shiapedia-backups/post-s2-owner-backup" --timeout 5m
+./bin/shiapedia backup verify --file "$HOME/.local/share/shiapedia-backups/post-s2-owner-backup" --timeout 5m
 ./bin/shiapedia backup list
 ./bin/shiapedia maintenance ledger
 ```
@@ -29,3 +29,7 @@ Checksums detect corruption and inconsistent copies, not a malicious party repla
 ## Optional operator script
 
 `SHIAPEDIA_BIN="$PWD/bin/shiapedia" ./scripts/backup-local.sh` creates a dated local backup while the library is stopped. It uses private permissions, explicit failures and no automatic retention deletion. It installs no cron job or service. Inspect its environment settings before using it in an operator-controlled Linux or FreeBSD schedule. New backup creation was tested with synthetic libraries; conversion qualification did not register a new real backup in the preserved old ledger.
+
+## S2 evidence
+
+The verified pre-operation backup is `$HOME/.local/share/shiapedia-backups/pre-s2-20261205`. The verified final schema-011 backup is `$HOME/.local/share/shiapedia-backups/post-s2-final-20261205`. They retain exact original approvals and current policy independently from the legal ledger. A supported post-S2 new-directory recovery drill preserved all 99,030 citation/version identities, four human reviews, ten technical admissions and fourteen artifacts. Current exclusions remain enforced after restoring historical data. [Executed validation](VALIDATION.md).

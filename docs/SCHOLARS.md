@@ -4,4 +4,4 @@
 
 Source-backed factual metadata, aliases, teachers/students where established, authored works, translations, commentaries, official offices and references reuse the existing agents and contributor model. Author, compiler, attributed speaker, translator, editor and publisher remain distinct. Inclusion does not endorse every attributed work or establish contemporary marja status without evidence.
 
-`/scholars?comparative=1` deliberately includes the inherited Sunni/Salafi candidates. Former identities, metadata and review evidence are preserved. No factional or religious-standing verdict is generated. [Ahl al-Bayt](AHL-AL-BAYT.md), [marja'iyyah](MARAJI.md), [editorial policy](CONTENT_POLICY.md).
+The public registry contains only Twelver candidates and Ahl al-Bayt identities. Former primary identities remain private historical metadata; old query flags do not expose them. No factional or religious-standing verdict is generated. [Ahl al-Bayt](AHL-AL-BAYT.md), [marja'iyyah](MARAJI.md), [editorial policy](CONTENT_POLICY.md).

@@ -1,15 +1,32 @@
-# Editorial and source policy
+# Shiapedia content policy
 
-Shiapedia's primary editorial scope is mainstream Usuli Twelver Shia Islam: the Quran; Prophet Muhammad (s); the Ahl al-Bayt (a); the Twelve Imams; Imami hadith; Ja'fari jurisprudence; qualified ijtihad and marja'iyyah. Theology navigation includes Tawhid, Adl, Nubuwwah, Imamah and Ma'ad. Furu al-Din labels are educational navigation, not automatic judgments about people.
+Shiapedia is an exclusively mainstream Usuli Ithna Ashari reference library. Its scope includes the Quran, Prophet Muhammad *(s)*, the Ahl al-Bayt *(a)*, the Twelve Imams *(a)*, Imami hadith, Ja'fari jurisprudence, marja'iyyah, Twelver theology, devotion, ethics, philosophy, irfan and history. Accurately attributed differences within Twelver scholarship remain welcome. The application does not generate rulings, authenticate narrations or claim scholarly authority.
 
-Preserve immutable originals, all supplied diacritics, punctuation, qualifications, notes and numbering. Search projections are separate. Never reconstruct missing religious wording, translations, devotional rewards, hadith gradings, historical dates or claims of consensus. Named grading assessments remain independent, including sahih, hasan, muwaththaq, da'if, majhul and other exact source terminology. Presence in the Four Books does not establish authenticity.
+## Four independent admission questions
 
-Separate author, compiler, attributed speaker, translator, editor, publisher and website operator. Nahj al-Balaghah is compiled by al-Sharif al-Radi and its individual passages are attributed to Imam Ali; catalogue inclusion is not independent authentication. The expanded al-Abtahi Sahifah must not silently substitute for the conventional numbered collection.
+1. **Owner editorial authorization.** The S2 task authorizes appropriately identified Twelver works for the owner's private noncommercial library. It does not claim the owner inspected every passage. The immutable policy identity is `shiapedia-s2-twelver-reference-2026-12-05`.
+2. **Source permissions.** Acquisition, storage, indexing, display, export and redistribution are independent. Unknown rights remain blocked. A software licence, an accessible website or owner selection cannot grant someone else's copyright.
+3. **Digital fidelity.** Retain exact artifacts, pinned specifications and parser contracts. Validate the whole defined inventory, reparse retained bytes and compare ordered original record hashes. Explain source conventions, omissions, notes, translation identity and digital locators.
+4. **Scholarly assessment.** Independent authentication, disputed attribution, interpretation, translation evaluation and grading remain separate questions. Never fabricate a reviewer, credentials, religious endorsement or an assessment that did not occur.
 
-Digital-fidelity review applies only where exact established official edition evidence, pinned versions, permissions, complete keys, preserved notes, successful independent comparisons and explained conventions establish faithful digital reproduction. An operator must inspect the findings, acknowledge warnings and authorize publication. This does not claim independent religious authentication. Ambiguous attribution, OCR, substantive transformation, uncertain translation, unexplained discrepancies, grading claims and interpretive dossiers require qualified human review. The new OpenITI batch remains in this latter review queue.
+## Source-faithful local references
 
-Every capability is independent: acquisition, storage, indexing, display, export and redistribution. A software licence is not a religious-content licence. Free online access and platform hosting permission do not establish a downstream grant. Preserve source notices, noncommercial and share-alike conditions. Do not contact holders or submit requests without separate authorization.
+An individually investigated digital edition may be published under S2 when its work, exact digital identity, applicable rights, artifact, structure and reproducible fidelity evidence are established, without an independent authenticity assessment of every statement. Its public label must say **source-faithful digital reference** and **scholarly authentication: not independently assessed**. This is not a critically collated printed edition. Reading units are not hadith, sermon or supplication counts. Digital markers are not verified printed pages.
 
-Comparative collection membership is editorial, not a legal withdrawal. Retain previous valid reviews and historical citations. Default Imami evidence retrieval excludes comparative source bodies and external metadata; inclusion is deliberate. No hostile judgments about religious communities or automatic religious classifications are produced.
+`reference_validations` stores actual technical evidence bound to the exact source specification, artifact, parser and report. `reference_publications` binds the release to that evidence and the immutable owner policy. These records are separate from `import_reviews`. Existing human reviews and report hashes are not rewritten. Publication uses the existing atomic promotion and permissions infrastructure.
 
-All quotations and contexts, including historical dossier references, are checked against current source/component rights and withdrawals. QuranEnc's existing 24-hour application safeguard remains unchanged. No startup or ordinary reading request checks a provider online.
+This category does not waive material discrepancies, uncertain translation attribution, OCR ambiguity, substantive textual reconstruction, unverified grading claims or interpretive dossier review. Such material remains blocked or requires genuine qualified assessment. A dossier's argument always requires actual review of framing, context, relevance and counterpositions.
+
+## Originals and attribution
+
+Preserve Arabic, English and Persian wording, diacritics, brackets, punctuation, notes and source numbering. Never generate missing translations or religious text. Separate author, compiler, attributed speaker, translator, editor, publisher and operator. A narration's presence in the Four Books establishes neither its authenticity nor consensus.
+
+OpenITI cleaned editions can omit modern introductions, footnotes and indices. Disclose the exact YAML limitations and retain the selected digital text, rather than claiming to restore omitted printed material. Keep the conventional Sahifah separate from the expanded al-Abtahi collection. Keep disputed appendix attribution explicit.
+
+## Editorial exclusion and archives
+
+Former Sunni/Salafi primary sources and external recommendations are excluded from active Shiapedia. The Arabic Tanzil Quran is retained unchanged. Exclusion blocks current and historical text readers, searches, snippets, citations, copying, printing, downloads, public metadata and acquisition recommendations. An old comparative query switch cannot override it. Quotations appearing inside an admitted Twelver work remain part of that work's exact original text.
+
+Exclusion is not a rights-holder withdrawal. No legal withdrawal is invented. Historical source specifications, originals, prior approvals and the inactive Salafipedia archive remain retained for integrity and recovery. Current compiled exclusion rules are reapplied during migration and restoration. Physical erasure is not qualified.
+
+Current rights, independent withdrawals and time-dependent provider requirements still apply to every source and component. No ordinary reader request performs an online provider check. The existing generic 24-hour provider safeguard is preserved; an excluded edition cannot be reactivated by refreshing its provider.

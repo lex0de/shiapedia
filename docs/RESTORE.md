@@ -11,11 +11,11 @@ cd "$HOME/Projects/shiapedia"
 printf 'Paste the independently retained current ledger checkpoint: '
 IFS= read -r shiapedia_trusted_checkpoint
 if ./bin/shiapedia restore \
-	--file "$HOME/.local/share/shiapedia-backups/first-shiapedia-backup" \
-	--data-dir "$HOME/.local/share/shiapedia-recovery-drill" \
+	--file "$HOME/.local/share/shiapedia-backups/post-s2-final-20261205" \
+	--data-dir "$HOME/.local/share/shiapedia-s2-recovery-drill" \
 	--ledger "$HOME/.local/share/salafipedia-production.operations" \
 	--head "$shiapedia_trusted_checkpoint" --timeout 5m; then
-	./bin/shiapedia verify --data-dir "$HOME/.local/share/shiapedia-recovery-drill" --timeout 5m
+	./bin/shiapedia verify --data-dir "$HOME/.local/share/shiapedia-s2-recovery-drill" --timeout 5m
 else
 	printf 'Restoration failed. Do not serve or verify the incomplete destination. Preserve diagnostics.\n' >&2
 fi
@@ -24,4 +24,4 @@ unset shiapedia_trusted_checkpoint
 
 The checkpoint variable is populated explicitly from independently retained evidence; no private value is committed here. Existing destinations fail without overwriting them. Return to the original Shiapedia installation by selecting `$HOME/.local/share/shiapedia-production` again.
 
-Schema-008 Salafipedia backup packages remain compatible: their exact schema prefix, original hashes, review evidence and inventory are verified before migration into the new destination. Live readers still require the current schema. Current withdrawals and storage denials fail closed. Restored QuranEnc editions require an explicit provider recheck. Physical purge and power-loss durability remain unqualified.
+Schema-008 Salafipedia backup packages remain compatible: their exact schema prefix, original hashes, review evidence and inventory are verified before migration into the new destination. Live readers still require the current schema. Current withdrawals and storage denials fail closed. Current editorial exclusions apply even to historical editions and source snapshots. Generic provider rechecks remain enforced where applicable; refreshing an excluded source cannot reactivate it. Physical purge and power-loss durability remain unqualified.

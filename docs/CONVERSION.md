@@ -1,3 +1,5 @@
+> Historical one-time S1 conversion procedure. Do not repeat it against the existing installation. Use [the S2 operator guide](QUICK-START.md).
+
 # Conversion and preservation
 
 The original repository `lex0de/salafipedia` was renamed to `lex0de/shiapedia` using GitHub's documented rename command. The repository ID and history were checked before and after; `main` remains the default branch. The pre-conversion recovery branch is `recovery/salafipedia-before-shiapedia-20261204` at `55cb211`. Existing branches and history were not rewritten.

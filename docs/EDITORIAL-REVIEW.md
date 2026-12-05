@@ -1,9 +1,19 @@
-# Editorial review
+# Editorial review and reference admission
 
-Digital fidelity verifies reproduction of an established digital edition; it does not claim independent authentication of scripture or scholarly correctness. Existing official Quran reviews retain their original wording and report hashes. No retrospective attestation changes are made.
+S2 authorizes appropriately identified Twelver works for private noncommercial local reference use. This is an owner policy decision, not a statement that the owner inspected every passage and not a third-party rights grant.
 
-Qualified review is required for ambiguous attribution, uncertain translation/transliteration, OCR or substantive extraction, unexplained discrepancies, unverified gradings and interpretive research. The new OpenITI batch includes corpus cleanup, digital pagination and editorial cautions, and remains pending qualified exact-artifact review.
+Three evidence categories remain distinct:
 
-Use `shiapedia review` to inspect findings, original previews, rights, attribution, source conventions and update comparisons. The reviewer enters their actual name and explicitly confirms review and publication authorization. `review approve-fidelity` is available only for technically eligible exact official artifacts. `review publish` independently rechecks the approved report, artifact, source, edition, provider state and publication impact.
+| Category                          | Evidence recorded                                                                       | Claim made                                                        |
+| --------------------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Official-edition digital fidelity | Actual named operator inspection of technical findings                                  | Faithful digital reproduction, not authentication                 |
+| Source-faithful local reference   | Whole-artifact automated revalidation, pinned individual edition evidence and S2 policy | Attributed digital reference; scholarly authentication unassessed |
+| Qualified editorial review        | Actual named reviewer, findings and explicit authorization                              | Only the assessment genuinely performed                           |
 
-A dossier requires review of framing, attributed claims, evidence relevance, context and counterpositions. A digital-fidelity check cannot establish a theological argument. Search rank, matching words and shared topics are never review evidence. [Policy](CONTENT_POLICY.md).
+`shiapedia sources references` assesses local-reference eligibility. `shiapedia sources publish-references --confirm local-reference` records technical findings separately from human `import_reviews` and publishes each eligible edition atomically. The owner no longer needs to copy report hashes or attest to independently authenticating every narration.
+
+The current investigated evidence catalogue pins exact edition specifications, artifact hashes, parser versions, dataset inventories, original header digests and retained upstream metadata. Classification as Twelver alone is insufficient. Changed text or metadata requires fresh evidence. Rights and withdrawals are checked independently.
+
+Use `shiapedia review` for genuine qualified review of ambiguous attribution, unverified translation, OCR, substantive conversion, unexplained discrepancies, scholarly grading claims and interpretive research. The application never supplies a reviewer name or defaults an unanswered confirmation to approval. Existing reviews and reports remain unchanged.
+
+A research dossier still requires actual review of framing, source relevance, context and counterpositions. Neither search relevance nor reference-edition admission establishes a theological argument. [Full policy](CONTENT_POLICY.md).

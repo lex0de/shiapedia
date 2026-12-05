@@ -1,19 +1,20 @@
 # Administration
 
-All commands use the Shiapedia executable and `SHIAPEDIA_` namespace. The default is the new canonical library; old environment variables cannot select Salafipedia implicitly.
+Use `bin/shiapedia` and the `SHIAPEDIA_` namespace. The active canonical directory is `$HOME/.local/share/shiapedia-production`; old environment variables cannot silently select the historical installation.
 
 ```sh
 cd "$HOME/Projects/shiapedia"
 export SHIAPEDIA_DATA_DIR="$HOME/.local/share/shiapedia-production"
 ./bin/shiapedia library status
 ./bin/shiapedia sources manage
-./bin/shiapedia review
-./bin/shiapedia verify --timeout 5m
-./bin/shiapedia admin --listen 127.0.0.1:8091
+./bin/shiapedia sources references
+./bin/shiapedia sources missing-translations --language en
 ```
 
-Reading, identity approval, text review and source permission are distinct. Actual named attestations remain bound to exact reports. Digital-fidelity eligibility is constrained by reproducible official-edition evidence; qualified interpretive review remains necessary where specified. No real approval is fabricated by installation, migration, tests or the graphical interface.
+Owner editorial authorization, rights, technical fidelity and actual scholarly assessment are separate. `sources publish-references --confirm local-reference` independently evaluates each investigated edition, binds exact evidence and publishes eligible references. Expected blocked candidates remain blocked and are reported individually. No human reviewer or credentials are invented. `review` remains the guided workflow for actual qualified assessments; existing approvals retain their exact hashes and wording.
 
-Backups, restoration, current ledger checkpoints, release rollback, index maintenance and withdrawal retain the existing safeguards. Source editorial exclusion must never be recorded as fictitious rights withdrawal. Physical purge remains disabled. [Quick start](QUICK-START.md), [conversion](CONVERSION.md), [local administration security](LOCAL-ADMIN.md).
+For graphical administration use `./bin/shiapedia admin --listen 127.0.0.1:8091`, then enter its printed session secret locally. Filters, original previews, rights, acquisition plans and independent publication controls use the same services and locks. The ordinary reading server remains read-only. [Local security](LOCAL-ADMIN.md).
 
-Offline commands default to a five-minute bounded operation deadline. The public reader keeps its two-second query deadline. Explicit `--timeout` takes precedence for either process.
+Stop the reader before writes. Use `verify`, `backup`, `restore`, `maintenance`, `index` and `releases` for operations. Restoration needs a new destination and an independently trusted current ledger checkpoint; a username or the backup's own head is insufficient. Current exclusions, withdrawals and provider conditions apply after restoration and rollback. [Quick start](QUICK-START.md), [production](PRODUCTION-LIBRARY.md).
+
+Startup verification has a bounded five-minute window for whole-library checks. Reader queries retain their configured short deadlines. No startup or normal reading operation fetches provider data.

@@ -1,23 +1,25 @@
-# Unsent permission requests
+# Unsent source requests
 
-No messages have been sent. The following drafts require separate owner authorization before contact.
+These drafts are not messages sent to providers. No account, credentials or correspondence has been requested. Ask only about exact editions and intended private noncommercial storage, indexing, local display, quotations/printing, updates and withdrawal obligations. Physical purge is not qualified, so do not promise an unimplemented erasure guarantee.
 
-## Thaqalayn
+## Thaqalayn official export
 
-Verified route: `info@thaqalayn.com`, listed on https://thaqalayn.com/terms. Request an authorized offline export of the specified Arabic and Muhammad Sarwar English Al-Kafi editions, exact revision/volume/chapter/report inventories, supplied translator and grader attribution, and clarification of the CC BY 4.0 grant's edition scope. Explain that the public chapter request returned 403, robots excludes API paths, and Shiapedia will not bypass either. Ask for an approved export route, rate limits and correction/version notices.
+Verified official contact: `info@thaqalayn.com`, supplied by [its current terms](https://thaqalayn.com/terms).
 
-## Al-Sistani office and Islamic Laws publisher
+Please identify an authorized downloadable export of the Arabic and English Four Books and devotional library, with exact edition/version information, translator credits, numbering schemes, separately attributed gradings and correction notices. We have noted your CC BY 4.0 grant for foundation-held content and will preserve attribution and change notices. Public book/dua requests returned HTTP 403; we will not bypass access restrictions or use the robots-disallowed API. Please clarify the supported export/access route and any third-party exceptions.
 
-Use the verified official office routing at https://www.sistani.org/english/ and the publisher identified in the fourth English edition's preface. Request clarification for Mohammed Ali Ismail's March 2023 edition, the corresponding Persian 36th-edition basis and separately identified Arabic manuals. Ask for acquisition, private storage, offline indexing, complete attributed display, individual quotations, printing, backups, version checks and withdrawal requirements. Do not submit a religious-question form as a copyright request or invent an office email address.
+## English book publishers and Al-Islam.org
 
-## Qarai, Nahj, Sahifah and Al-Mizan editions
+[Al-Islam.org's FAQ](https://al-islam.org/faqs) directs downstream website use to the actual holder. Request individually identified English Al-Kafi, Nahj al-Balaghah, Sahifah, Al-Itiqadat, Al-Tawhid, Irshad, Tashih al-Itiqadat, Al-Mizan and Mafatih editions, with translator, publisher, completeness, exact electronic files and rights scope. Do not assume hosting permission clears downstream use. Obtain the relevant publisher contact through the credited publication or official office before sending.
 
-Identify the exact translator, publisher, edition, volume coverage and authorized distributor before addressing a request. Ask for an original structured export where available, complete notes and source locators, noncommercial private hosting, local storage/indexing/display, attributed quotations, print rights, backups and correction/update obligations. A platform's hosting permission must not be represented as downstream permission from the translator or publisher.
+## Conventional Sahifah modern prefaces
 
-## WOFIS
+Please clarify rights over the modern Muhammad Baqir al-Sadr prefaces and their Persian translation in the investigated conventional Sahifah editions, or provide a separately identified classical-text-only edition with an explicit reuse grant. The candidates remain withheld; no modern preface is silently removed or presented as original Imam-attributed text.
 
-Verified route: `info@wofis.com`, in the official publisher copyright notice. Identify the requested English Al-Kafi volume and any separately requested Irshad/Sahifah/Al-Mizan edition. Explain the difference between personal-study download rights and offline searchable application republication; request the latter explicitly where needed. Do not obtain an unauthorized mirror after a blocked official request.
+## Sistani office and other maraji
 
-## Preserved comparative requests
+Use the verified [official office website](https://www.sistani.org/english/). Ask about exact Arabic, English and Persian practical manuals, ruling numbers, translation editions, version updates, attribution, private offline indexing/display and correction requirements. Religious discussions of copyright do not themselves grant a software republication licence over the office's electronic publications.
 
-Earlier Sunnah.com, Hisn al-Muslim publisher and IslamQA drafts remain archived under `legacy-salafipedia/CONTENT-READINESS.md`. IslamQA retains all six body-operation denials. No account creation, credential request or publisher contact is authorized by merely preparing these drafts.
+## Devotional translations
+
+Ask the credited rights holder for established human English translations and sourced transliterations, preserving exact source references and any limitations. Duas.org's reuse statement and its warning about varied or automatic translations must be evaluated item by item. No generated translation will be substituted.
