@@ -20,6 +20,7 @@ a:hover { color: #705125; }
 :focus-visible { outline: 3px solid #a27a32; outline-offset: 4px; }
 button, input, textarea { font: inherit; }
 button, .button { background: var(--green); color: white; border: 1px solid var(--green); padding: .7rem 1.1rem; cursor: pointer; border-radius: 3px; text-decoration: none; }
+.button { display: inline-block; max-inline-size: 100%; overflow-wrap: anywhere; }
 button:hover, .button:hover { background: #173b2d; color: white; }
 input[type="search"], textarea { width: 100%; min-width: 0; padding: .8rem; border: 1px solid #a7b0a4; background: var(--white); color: var(--ink); border-radius: 3px; }
 textarea { line-height: 1.7; resize: vertical; }
