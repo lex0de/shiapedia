@@ -6,6 +6,8 @@ package app
 import (
 	"net/http/httptest"
 	"net/url"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -63,5 +65,52 @@ func TestGraphicalAdministrationBoundaries(t *testing.T) {
 	}
 	if w := request("GET", "/private-artifact", a.host, "", "", a.session); w.Code != 404 {
 		t.Fatal("unexpected route", w.Code)
+	}
+}
+
+func TestGraphicalRetainedArtifactRequiresValidation(t *testing.T) {
+	r, err := catalog.Load("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	a, err := newGraphicalAdmin(config.Config{DataDir: dir}, r, "127.0.0.1:8091")
+	if err != nil {
+		t.Fatal(err)
+	}
+	source, err := sourceByID(r, "openiti-imami-al-kafi")
+	if err != nil {
+		t.Fatal(err)
+	}
+	hash, _, _ := source.ArtifactPins()
+	path := filepath.Join(dir, "artifacts", "sha256", hash)
+	if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, []byte("SYNTHETIC unvalidated file; never source text"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	inspect := func() string {
+		req := httptest.NewRequest("GET", "http://"+a.host+"/?filter=awaiting-validation", nil)
+		req.RemoteAddr = "127.0.0.1:50000"
+		req.Header.Set("Cookie", "shiapedia-admin="+a.session)
+		w := httptest.NewRecorder()
+		a.ServeHTTP(w, req)
+		if w.Code != 200 {
+			t.Fatal(w.Code)
+		}
+		return w.Body.String()
+	}
+	if body := inspect(); !strings.Contains(body, "Retained artifact path present; integrity and provenance must be validated") || strings.Contains(body, "SYNTHETIC unvalidated file") {
+		t.Fatal("file presence must not grant admission or expose unvalidated bytes")
+	}
+	if err := os.Remove(path); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(filepath.Join(dir, "outside"), path); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(inspect(), "Retained artifact path present; integrity and provenance must be validated") {
+		t.Fatal("symlink treated as a retained artifact")
 	}
 }

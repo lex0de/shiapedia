@@ -19,6 +19,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"path/filepath"
 	"slices"
 	"strconv"
 	"strings"
@@ -48,9 +49,10 @@ type graphicalAcquisition struct {
 }
 
 type graphicalSource struct {
-	Source                  catalog.Source
-	State, Reason, Category string
-	Records                 int
+	Source                                                       catalog.Source
+	State, Reason, Category                                      string
+	Records                                                      int
+	Acquired, AwaitingValidation, ParserBlocked, QualifiedReview bool
 }
 
 type graphicalPage struct {
@@ -233,6 +235,9 @@ func (a *graphicalAdmin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			if item.Source != source.ID {
 				continue
 			}
+			row.Acquired = true
+			row.ParserBlocked = row.ParserBlocked || item.State == "validation-failed"
+			row.QualifiedReview = row.QualifiedReview || item.State == "awaiting-review" && !referenceReady[source.ID]
 			row.Records = item.Records
 			row.State = item.State
 			if item.State == "published" {
@@ -246,11 +251,32 @@ func (a *graphicalAdmin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				}
 			}
 		}
+		if !row.Acquired && source.CanStage() {
+			hash, _, _ := source.ArtifactPins()
+			if info, e := os.Lstat(filepath.Join(a.cfg.DataDir, "artifacts", "sha256", hash)); e == nil && info.Mode().IsRegular() {
+				row.Acquired, row.AwaitingValidation = true, true
+				row.Reason = "Retained artifact path present; integrity and provenance must be validated before admission. " + row.Reason
+			}
+		}
 		keep := p.Filter == "" || p.Filter == "historical" || p.Filter == row.State
-		if p.Filter == "missing-english" {
-			keep = source.Book != nil && !slices.Contains(source.Languages, "en")
+		switch p.Filter {
+		case "acquired":
+			keep = row.Acquired
+		case "awaiting-validation":
+			keep = row.AwaitingValidation
+		case "parser-blocked":
+			keep = row.ParserBlocked
+		case "qualified-review":
+			keep = row.QualifiedReview
+		}
+		if p.Filter == "missing-english" || p.Filter == "missing-arabic" {
+			language := "en"
+			if p.Filter == "missing-arabic" {
+				language = "ar"
+			}
+			keep = source.Book != nil && !slices.Contains(source.Languages, language)
 			for _, peer := range a.registry.Sources {
-				if peer.EditoriallyEligible() && sourceWork(peer) == sourceWork(source) && slices.Contains(peer.Languages, "en") && ingest.CheckSource(peer) == nil {
+				if peer.EditoriallyEligible() && sourceWork(peer) == sourceWork(source) && slices.Contains(peer.Languages, language) && ingest.CheckSource(peer) == nil {
 					keep = false
 				}
 			}
