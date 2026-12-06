@@ -22,6 +22,7 @@ type duaCard struct {
 	Citation, Copy string
 }
 type duaView struct {
+	References                     []store.LocatorCard
 	Editions                       []store.HadithEdition
 	Chapters                       []hadith.Section
 	Topics, Daily                  []string
@@ -105,6 +106,9 @@ func (s *site) duaRoute(w http.ResponseWriter, r *http.Request) {
 			})
 			if err == nil {
 				view.Topics, err = s.store.DuaTopics(ctx)
+			}
+			if err == nil && len(parts) == 1 {
+				view.References, err = s.store.ScholarlyLocators(ctx, store.LocatorFilter{Kind: "supplication"})
 			}
 		case 3, 5:
 			q.Edition = parts[2]

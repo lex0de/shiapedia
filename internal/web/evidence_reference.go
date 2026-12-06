@@ -10,6 +10,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/lex0de/shiapedia/internal/books"
 	"github.com/lex0de/shiapedia/internal/catalog"
 	"github.com/lex0de/shiapedia/internal/hadith"
 	"github.com/lex0de/shiapedia/internal/quran"
@@ -35,6 +36,50 @@ func (s *site) evidenceReferences(r *http.Request, q search.Query, available str
 	if _, ok, _ := catalog.ParseIslamQAReference(search.Normalize(q.Original)); ok {
 		result.Recognized = true
 		return result, nil
+	}
+	if ref := books.ParseReference(q.Original); ref.Volume != "" && ref.Page == "" && ref.Section == "" {
+		for _, collection := range hadith.PrimaryCollections() {
+			if !strings.EqualFold(books.TitleKey(ref.Title), books.TitleKey(collection.Title)) && !strings.EqualFold(books.TitleKey(ref.Title), books.TitleKey(collection.Arabic)) {
+				continue
+			}
+			result.Recognized = true
+			if ref.Edition != "" {
+				if q.Edition != "" && q.Edition != ref.Edition {
+					return result, nil
+				}
+				q.Edition = ref.Edition
+			}
+			if available == "external" || !simpleReference(q) || q.Author != "" || q.Collection != "" && q.Collection != collection.ID || q.Work != "" && q.Work != collection.ID {
+				return result, nil
+			}
+			if allowsCorpus(q, "hadith") {
+				eds, err := s.store.HadithVolumeEditions(ctx, collection.ID, ref.Volume)
+				if err != nil {
+					return result, err
+				}
+				for _, e := range eds {
+					if matchesIdentity(q, e.ID, e.Language, e.Source) {
+						result.Choices = append(result.Choices, scholarlyChoice{e.Title + " · source volume " + ref.Volume + " · " + e.Coverage + " collection coverage", "/hadith/" + e.Collection + "/" + e.ID})
+					}
+				}
+			}
+			if allowsCorpus(q, "book") {
+				choices, err := s.scholarlyReference(r, q.Original, q.Edition)
+				if err != nil {
+					return result, err
+				}
+				for _, choice := range choices.Choices {
+					parts := strings.Split(strings.TrimPrefix(choice.Path, "/books/"), "/")
+					for _, e := range editions {
+						if len(parts) > 1 && e.ID == parts[1] && matchesIdentity(q, e.ID, e.Language, e.Source) {
+							result.Choices = append(result.Choices, choice)
+							break
+						}
+					}
+				}
+			}
+			return result, nil
+		}
 	}
 	if ref, ok := imamiReference(q.Original); ok {
 		result.Recognized = true

@@ -24,6 +24,7 @@ type EvidenceEdition struct {
 	Tradition                                                  string
 	ID, Title, Kind, Role, Language, Source, Revision, Release string
 	Count                                                      int
+	MetadataOnly                                               bool
 }
 
 // EvidenceAvailability summarizes eligible search records without exposing staging data.
@@ -56,6 +57,12 @@ func (s *Store) readEvidenceAvailability(ctx context.Context, registry *catalog.
 		var e EvidenceEdition
 		if err := rows.Scan(&e.ID, &e.Title, &e.Kind, &e.Role, &e.Language, &e.Source, &e.Revision, &e.Release, &e.Count, &e.Tradition); err != nil {
 			return result, errors.Join(err, rows.Close())
+		}
+		for _, source := range registry.Sources {
+			if source.ID == e.Source {
+				e.MetadataOnly = source.Book != nil && source.Book.Document != nil
+				break
+			}
 		}
 		result.Editions = append(result.Editions, e)
 	}

@@ -29,6 +29,7 @@ type Store struct {
 	dir            string
 	write          bool
 	ledger         *ledgerHandle
+	rankingCache   rankedCache
 	evidenceCache  availabilityCache[EvidenceCoverage]
 	catalogueCache availabilityCache[catalogueReadability]
 }

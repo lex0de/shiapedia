@@ -33,7 +33,7 @@ func TestDuaRoutes(t *testing.T) {
 			t.Fatalf("%s: %d, wanted %d containing %q", path, w.Code, status, word)
 		}
 	}
-	test("/duas", 200, "await source qualification")
+	test("/duas", 200, "No complete structured devotional collection is installed")
 	test("/adhkar/waking", 200, "No admitted text")
 	if err := s.SeedDuaDevelopment(ctx); err != nil {
 		t.Fatal(err)

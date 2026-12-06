@@ -21,8 +21,8 @@ import (
 
 func batchIDs(value string) ([]string, error) {
 	ids := strings.Split(value, ",")
-	if len(ids) > 16 {
-		return nil, fmt.Errorf("choose at most 16 source IDs per batch")
+	if len(ids) > 64 {
+		return nil, fmt.Errorf("choose at most 64 source IDs per batch")
 	}
 	seen := map[string]bool{}
 	for i, id := range ids {
@@ -256,7 +256,7 @@ func acquireBatchEntry(ctx context.Context, cfg config.Config, s *store.Store, r
 	file := e.file
 	var run store.ImportRun
 	var err error
-	if _, immutable := e.source.OpenITIArtifactURL(); immutable && file == "" {
+	if _, immutable := e.source.QualifiedArtifactURL(); immutable && file == "" {
 		hash, size, _ := e.source.ArtifactPins()
 		a := ingest.Artifact{SHA256: hash, Bytes: size, Path: "artifacts/sha256/" + hash}
 		if err = s.CheckImportWithdrawal(ctx, e.source); err != nil {

@@ -107,11 +107,18 @@ WHERE v.document_id=? AND ((?='' AND v.release_id=(SELECT active_release_id FROM
 -- name: citation
 SELECT v.document_id,v.id FROM citations c JOIN permitted_versions v ON v.id=c.version_id WHERE c.id=?;
 -- name: search-hit-topic
-SELECT p.id AS passage_id,0.0 AS score,5 AS tier FROM document_versions v JOIN passages p ON p.version_id=v.id AND p.ordinal=0 WHERE :subject<>'' AND (
-	EXISTS(SELECT 1 FROM book_titles bt JOIN editions e ON e.work_id=bt.work_id WHERE e.id=v.edition_id AND bt.subject=:subject)
-	OR EXISTS(SELECT 1 FROM writing_subjects ws WHERE ws.version_id=v.id AND (ws.topic_id=:subject OR :subject='adab' AND ws.topic_id='etiquette'))
-	OR EXISTS(SELECT 1 FROM permitted_passages dp JOIN dua_components dc ON dc.passage_id=dp.id WHERE dp.version_id=v.id AND dc.role='context' AND dc.topic=:subject AND dp.component_index=1)
-);
+SELECT p.id AS passage_id,0.0 AS score,5 AS tier
+FROM book_titles bt JOIN editions e ON e.work_id=bt.work_id
+JOIN document_versions v ON v.edition_id=e.id AND v.release_id=e.active_release_id
+JOIN passages p ON p.version_id=v.id AND p.ordinal=0
+WHERE :subject<>'' AND bt.subject=:subject
+UNION
+SELECT p.id,0.0,5 FROM writing_subjects ws JOIN passages p ON p.version_id=ws.version_id AND p.ordinal=0
+WHERE :subject<>'' AND (ws.topic_id=:subject OR :subject='adab' AND ws.topic_id='etiquette')
+UNION
+SELECT p.id,0.0,5 FROM dua_components dc JOIN permitted_passages dp ON dp.id=dc.passage_id
+JOIN passages p ON p.version_id=dp.version_id AND p.ordinal=0
+WHERE :subject<>'' AND dc.role='context' AND dc.topic=:subject AND dp.component_index=1;
 -- name: search-hit-exact
 SELECT rowid AS passage_id,rank AS score,1 AS tier FROM original_fts WHERE original_fts MATCH :terms AND rank MATCH 'bm25(1.0)';
 -- name: search-hit-normalized
@@ -164,8 +171,11 @@ AND (:field='' OR v.kind='fatwa' AND p.role=:field)
 	FROM grouped WHERE best=1
 ), page AS MATERIALIZED (
 	SELECT *,CASE WHEN kind='quran' THEN 0 ELSE (within_work-1)/3 END AS round
-	FROM diversified ORDER BY tier,round,field,score,document_id,version_id LIMIT 21 OFFSET :offset
+	FROM diversified ORDER BY tier,round,field,score,document_id,version_id LIMIT :limit OFFSET :offset
 )
+SELECT passage_id,version_id,document_id,tier,round,field,score FROM page ORDER BY tier,round,field,score,document_id,version_id;
+-- name: search-details
+WITH page AS (SELECT json_extract(value,'$[0]') passage_id,json_extract(value,'$[1]') version_id,json_extract(value,'$[2]') document_id,json_extract(value,'$[3]') tier,json_extract(value,'$[4]') round,json_extract(value,'$[5]') field,json_extract(value,'$[6]') score FROM json_each(:ranked))
 SELECT v.document_id,v.id,v.title,v.work_title,v.edition_id,v.edition_title,v.edition_language,v.edition_statement,v.source_id,v.record_locator,
 	coalesce(nullif(v.source_url,''),(SELECT json_extract(ir.specification,'$.canonical_url') FROM import_runs ir WHERE ir.release_id=v.release_id),''),v.synthetic,
 CASE WHEN v.kind IN('article','fatwa') THEN
@@ -174,8 +184,9 @@ ELSE (SELECT group_concat(a.name,', ') FROM work_contributors wc JOIN agents a O
 coalesce((SELECT group_concat(name,', ') FROM (SELECT a.name FROM writing_credits wc JOIN agents a ON a.id=wc.agent_id WHERE wc.version_id=v.id AND wc.role='translator' ORDER BY wc.position)),
 	(SELECT group_concat(a.name,', ') FROM edition_contributors ec JOIN agents a ON a.id=ec.agent_id WHERE ec.edition_id=v.edition_id AND ec.role='translator'),
 	(SELECT group_concat(value,', ') FROM import_runs ir JOIN json_each(ir.specification,'$.translators') WHERE ir.release_id=v.release_id)),
-CASE WHEN hit.tier=5 THEN '' ELSE p.original END,p.language,c.id,
-	CASE WHEN v.kind='dua' AND p.role='context' THEN (SELECT dc.origin||' context' FROM dua_components dc WHERE dc.passage_id=p.id)
+CASE WHEN hit.tier=5 OR EXISTS(SELECT 1 FROM import_runs oi WHERE oi.release_id=v.release_id AND oi.parser_version='original-pdf-v1') THEN '' ELSE p.original END,p.language,c.id,
+	CASE WHEN EXISTS(SELECT 1 FROM import_runs oi WHERE oi.release_id=v.release_id AND oi.parser_version='original-pdf-v1') THEN 'original publication metadata'
+	WHEN v.kind='dua' AND p.role='context' THEN (SELECT dc.origin||' context' FROM dua_components dc WHERE dc.passage_id=p.id)
 	WHEN v.kind IN('fatwa','article') THEN p.role||' · '||(SELECT we.resource_type FROM writing_entries we WHERE we.version_id=v.id)
 	ELSE p.role END,
 	coalesce((SELECT group_concat(ga.scholar||': '||gp.original||' ['||ga.reference||'; '||ga.verification||']', '; ') FROM grade_assertions ga JOIN permitted_passages gp ON gp.id=ga.passage_id WHERE gp.version_id=v.id),''),
@@ -202,6 +213,8 @@ CASE WHEN hit.tier=5 THEN '' ELSE p.original END,p.language,c.id,
 	WHERE gp.version_id=v.id AND ga.verification='verified' AND gp.component_index=1 AND hg."index"='allow' AND ga.scholar<>'') ELSE '' END
 FROM page hit JOIN permitted_passages p ON p.id=hit.passage_id JOIN readable_versions v ON v.id=hit.version_id
 JOIN citations c ON c.version_id=v.id JOIN edition_releases er ON er.id=v.release_id JOIN source_revisions rev ON rev.id=er.revision_id
+WHERE v.source_index='allow' AND v.edition_index='allow' AND p.component_index=1
+AND NOT EXISTS(SELECT 1 FROM hadith_components hc JOIN rights_grants hg ON hg.source_id=hc.source_id AND hg.edition_id IS NULL WHERE hc.passage_id=p.id AND hg."index"<>'allow')
 ORDER BY hit.tier,hit.round,hit.field,hit.score,hit.document_id,hit.version_id;
 -- name: fixture-source-list
 SELECT public_metadata FROM sources WHERE synthetic=1 ORDER BY id;

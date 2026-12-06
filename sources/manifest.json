@@ -15,8 +15,8 @@
 		"unknown_permissions": "deny"
 	},
 	"project_use": "noncommercial",
-	"registry_revision": 12,
-	"reviewed_at": "2026-12-05",
+	"registry_revision": 13,
+	"reviewed_at": "2026-12-06",
 	"schema_version": 1,
 	"scope": "Exclusively mainstream Usuli Twelver Shia active library. Historical source specifications retained only for provenance and backup compatibility; S2 editorial exclusion is independent of rights withdrawal.",
 	"sources": [
@@ -7830,6 +7830,4340 @@
 				"arabic_title": "تهذيب الأحكام"
 			},
 			"book_work_id": "tahdhib-al-ahkam",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "oxford-nahj-qutbuddin-2024",
+			"title": "Nahj al-Balaghah: Qutbuddin Arabic-English original publication",
+			"kind": "book",
+			"provider": "Oxford Research Archive / Brill",
+			"original_publisher": "Koninklijke Brill BV",
+			"authors": [
+				"al-Sharif al-Radi (compiler)"
+			],
+			"translators": [
+				"Tahera Qutbuddin"
+			],
+			"languages": [
+				"en",
+				"ar"
+			],
+			"formats": [
+				"PDF"
+			],
+			"canonical_url": "https://ora.ox.ac.uk/objects/uuid:8a5a1763-7371-4feb-a65c-b4227f6a45f0",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "2024-isbn-9789004682603",
+				"commit": null,
+				"revision_kind": "publisher-edition"
+			},
+			"editions": [
+				{
+					"edition_id": "nahj-qutbuddin-2024-pdf",
+					"title": "Nahj al-Balaghah: The Wisdom and Eloquence of Ali (2024, original parallel PDF)",
+					"language": "en",
+					"edition_statement": "Brill Islamic Translation Series 15; ISBN 9789004682603; 1026 file pages",
+					"authors": [
+						"al-Sharif al-Radi (compiler)"
+					],
+					"translators": [
+						"Tahera Qutbuddin"
+					],
+					"publisher": "Koninklijke Brill BV",
+					"numbering_scheme": "Qutbuddin 2024 section.item; separately verified PDF file-page links",
+					"human_review_status": "not-independently-assessed",
+					"work_relationship": "direct-translation"
+				}
+			],
+			"acquisition": {
+				"method": "qualified-public-file",
+				"network_enabled": true,
+				"artifact_url": "https://ora.ox.ac.uk/objects/uuid%3A8a5a1763-7371-4feb-a65c-b4227f6a45f0/files/s9c67wq08h",
+				"artifact_sha256": "59b136fb7e4e36abe434b3253761f029e1b9415a7e4932e707b8805862276b63",
+				"parser_version": "original-pdf-v1",
+				"artifact_bytes": 6872032,
+				"acquired_at": "2026-12-05T20:35:00Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-ND 4.0",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+				"evidence_urls": [
+					"https://ora.ox.ac.uk/objects/uuid:8a5a1763-7371-4feb-a65c-b4227f6a45f0",
+					"https://www.degruyterbrill.com/document/isbn/9789004682603/html"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Private noncommercial use; retain the entire unchanged publisher PDF and all notices.",
+					"Credit al-Sharif al-Radi, Tahera Qutbuddin, Brill and Oxford Research Archive.",
+					"No adaptation or extracted-text republication is qualified. Third-party material caveat remains as printed on file page 7."
+				],
+				"attribution": "Compiled by al-Sharif al-Radi; edited and translated by Tahera Qutbuddin. Copyright 2024 Tahera Qutbuddin; Brill. CC BY-NC-ND 4.0. Oxford version of record."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Complete unchanged 1026-page bilingual PDF; 341 factual navigation records (340 verified numbered contents items and publication entry), not searchable quotation bodies.",
+				"expected_records": 341,
+				"claimed_records": null,
+				"observed_records": 341,
+				"complete": true
+			},
+			"blockers": [],
+			"book_ingestion": {
+				"collection_id": "nahj-al-balaghah",
+				"edition_id": "nahj-qutbuddin-2024-pdf",
+				"language": "en",
+				"version": "2024-isbn-9789004682603",
+				"format": "original-pdf",
+				"sha256": "59b136fb7e4e36abe434b3253761f029e1b9415a7e4932e707b8805862276b63",
+				"bytes": 6872032,
+				"max_bytes": 20971520,
+				"expected_records": 341,
+				"inventory_sha256": "444838d0cdfac2f9f3795c1fca31abbf7faefdc6df6ec024f6deed8ea992426e",
+				"expected_chapters": 1,
+				"chapter_inventory_sha256": "9dfb4b63ae200875322ec4ffc94306d46efe472c78181c0c87e1fe69e0568034",
+				"expected_volumes": 1,
+				"inventory_evidence": "Oxford version of record; Poppler pdfinfo 26.01.0 confirms 1026 unencrypted pages and no JavaScript. Every one of 340 detailed-contents locators is independently matched to a heading on its actual PDF file page. No OpenITI alignment or extracted-text publication.",
+				"conventions": "Original bilingual PDF; factual navigation records only. File pages are not printed-page numbers.",
+				"notice": "Compiled by al-Sharif al-Radi; edited and translated by Tahera Qutbuddin. Copyright 2024 Tahera Qutbuddin; Brill. CC BY-NC-ND 4.0. Oxford version of record.",
+				"acquisition_qualified": true,
+				"coverage": "complete",
+				"author_id": "al-sharif-al-radi",
+				"subject": "adab",
+				"editor": "Tahera Qutbuddin",
+				"publication_date": "2024",
+				"original_document": {
+					"file_pages": 1026,
+					"inventory_evidence": "Exact Oxford version-of-record PDF; no religious-text extraction or modification. File size 6872032 bytes; SHA-256 59b136fb7e4e36abe434b3253761f029e1b9415a7e4932e707b8805862276b63",
+					"entries": [
+						{
+							"id": "publication",
+							"file_page": 1,
+							"evidence": "Unchanged 1026-page publisher PDF; copyright and licence at file page 7."
+						},
+						{
+							"id": "sermon-1",
+							"kind": "sermon",
+							"number": "1",
+							"file_page": 121,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.1, printed page 106; heading independently matched on original PDF file page 121. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-2",
+							"kind": "sermon",
+							"number": "2",
+							"file_page": 129,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.2, printed page 114; heading independently matched on original PDF file page 129. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-3",
+							"kind": "sermon",
+							"number": "3",
+							"file_page": 133,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.3, printed page 118; heading independently matched on original PDF file page 133. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-4",
+							"kind": "sermon",
+							"number": "4",
+							"file_page": 137,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.4, printed page 122; heading independently matched on original PDF file page 137. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-5",
+							"kind": "sermon",
+							"number": "5",
+							"file_page": 139,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.5, printed page 124; heading independently matched on original PDF file page 139. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-6",
+							"kind": "sermon",
+							"number": "6",
+							"file_page": 139,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.6, printed page 124; heading independently matched on original PDF file page 139. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-7",
+							"kind": "sermon",
+							"number": "7",
+							"file_page": 141,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.7, printed page 126; heading independently matched on original PDF file page 141. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-8",
+							"kind": "sermon",
+							"number": "8",
+							"file_page": 141,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.8, printed page 126; heading independently matched on original PDF file page 141. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-9",
+							"kind": "sermon",
+							"number": "9",
+							"file_page": 141,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.9, printed page 126; heading independently matched on original PDF file page 141. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-10",
+							"kind": "sermon",
+							"number": "10",
+							"file_page": 141,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.10, printed page 126; heading independently matched on original PDF file page 141. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-11",
+							"kind": "sermon",
+							"number": "11",
+							"file_page": 143,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.11, printed page 128; heading independently matched on original PDF file page 143. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-12",
+							"kind": "sermon",
+							"number": "12",
+							"file_page": 143,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.12, printed page 128; heading independently matched on original PDF file page 143. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-13",
+							"kind": "sermon",
+							"number": "13",
+							"file_page": 143,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.13, printed page 128; heading independently matched on original PDF file page 143. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-14",
+							"kind": "sermon",
+							"number": "14",
+							"file_page": 145,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.14, printed page 130; heading independently matched on original PDF file page 145. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-15",
+							"kind": "sermon",
+							"number": "15",
+							"file_page": 145,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.15, printed page 130; heading independently matched on original PDF file page 145. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-16",
+							"kind": "sermon",
+							"number": "16",
+							"file_page": 145,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.16, printed page 130; heading independently matched on original PDF file page 145. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-17",
+							"kind": "sermon",
+							"number": "17",
+							"file_page": 147,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.17, printed page 132; heading independently matched on original PDF file page 147. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-18",
+							"kind": "sermon",
+							"number": "18",
+							"file_page": 149,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.18, printed page 134; heading independently matched on original PDF file page 149. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-19",
+							"kind": "sermon",
+							"number": "19",
+							"file_page": 151,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.19, printed page 136; heading independently matched on original PDF file page 151. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-20",
+							"kind": "sermon",
+							"number": "20",
+							"file_page": 151,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.20, printed page 136; heading independently matched on original PDF file page 151. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-21",
+							"kind": "sermon",
+							"number": "21",
+							"file_page": 151,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.21, printed page 136; heading independently matched on original PDF file page 151. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-22",
+							"kind": "sermon",
+							"number": "22",
+							"file_page": 153,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.22, printed page 138; heading independently matched on original PDF file page 153. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-23",
+							"kind": "sermon",
+							"number": "23",
+							"file_page": 153,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.23, printed page 138; heading independently matched on original PDF file page 153. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-24",
+							"kind": "sermon",
+							"number": "24",
+							"file_page": 157,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.24, printed page 142; heading independently matched on original PDF file page 157. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-25",
+							"kind": "sermon",
+							"number": "25",
+							"file_page": 157,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.25, printed page 142; heading independently matched on original PDF file page 157. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-26",
+							"kind": "sermon",
+							"number": "26",
+							"file_page": 159,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.26, printed page 144; heading independently matched on original PDF file page 159. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-27",
+							"kind": "sermon",
+							"number": "27",
+							"file_page": 161,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.27, printed page 146; heading independently matched on original PDF file page 161. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-28",
+							"kind": "sermon",
+							"number": "28",
+							"file_page": 163,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.28, printed page 148; heading independently matched on original PDF file page 163. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-29",
+							"kind": "sermon",
+							"number": "29",
+							"file_page": 165,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.29, printed page 150; heading independently matched on original PDF file page 165. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-30",
+							"kind": "sermon",
+							"number": "30",
+							"file_page": 167,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.30, printed page 152; heading independently matched on original PDF file page 167. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-31",
+							"kind": "sermon",
+							"number": "31",
+							"file_page": 167,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.31, printed page 152; heading independently matched on original PDF file page 167. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-32",
+							"kind": "sermon",
+							"number": "32",
+							"file_page": 169,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.32, printed page 154; heading independently matched on original PDF file page 169. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-33",
+							"kind": "sermon",
+							"number": "33",
+							"file_page": 171,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.33, printed page 156; heading independently matched on original PDF file page 171. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-34",
+							"kind": "sermon",
+							"number": "34",
+							"file_page": 173,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.34, printed page 158; heading independently matched on original PDF file page 173. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-35",
+							"kind": "sermon",
+							"number": "35",
+							"file_page": 173,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.35, printed page 158; heading independently matched on original PDF file page 173. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-36",
+							"kind": "sermon",
+							"number": "36",
+							"file_page": 175,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.36, printed page 160; heading independently matched on original PDF file page 175. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-37",
+							"kind": "sermon",
+							"number": "37",
+							"file_page": 177,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.37, printed page 162; heading independently matched on original PDF file page 177. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-38",
+							"kind": "sermon",
+							"number": "38",
+							"file_page": 177,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.38, printed page 162; heading independently matched on original PDF file page 177. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-39",
+							"kind": "sermon",
+							"number": "39",
+							"file_page": 179,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.39, printed page 164; heading independently matched on original PDF file page 179. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-40",
+							"kind": "sermon",
+							"number": "40",
+							"file_page": 179,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.40, printed page 164; heading independently matched on original PDF file page 179. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-41",
+							"kind": "sermon",
+							"number": "41",
+							"file_page": 181,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.41, printed page 166; heading independently matched on original PDF file page 181. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-42",
+							"kind": "sermon",
+							"number": "42",
+							"file_page": 181,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.42, printed page 166; heading independently matched on original PDF file page 181. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-43",
+							"kind": "sermon",
+							"number": "43",
+							"file_page": 183,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.43, printed page 168; heading independently matched on original PDF file page 183. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-44",
+							"kind": "sermon",
+							"number": "44",
+							"file_page": 183,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.44, printed page 168; heading independently matched on original PDF file page 183. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-45",
+							"kind": "sermon",
+							"number": "45",
+							"file_page": 185,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.45, printed page 170; heading independently matched on original PDF file page 185. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-46",
+							"kind": "sermon",
+							"number": "46",
+							"file_page": 185,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.46, printed page 170; heading independently matched on original PDF file page 185. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-47",
+							"kind": "sermon",
+							"number": "47",
+							"file_page": 185,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.47, printed page 170; heading independently matched on original PDF file page 185. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-48",
+							"kind": "sermon",
+							"number": "48",
+							"file_page": 187,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.48, printed page 172; heading independently matched on original PDF file page 187. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-49",
+							"kind": "sermon",
+							"number": "49",
+							"file_page": 187,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.49, printed page 172; heading independently matched on original PDF file page 187. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-50",
+							"kind": "sermon",
+							"number": "50",
+							"file_page": 187,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.50, printed page 172; heading independently matched on original PDF file page 187. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-51",
+							"kind": "sermon",
+							"number": "51",
+							"file_page": 189,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.51, printed page 174; heading independently matched on original PDF file page 189. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-52",
+							"kind": "sermon",
+							"number": "52",
+							"file_page": 189,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.52, printed page 174; heading independently matched on original PDF file page 189. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-53",
+							"kind": "sermon",
+							"number": "53",
+							"file_page": 191,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.53, printed page 176; heading independently matched on original PDF file page 191. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-54",
+							"kind": "sermon",
+							"number": "54",
+							"file_page": 191,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.54, printed page 176; heading independently matched on original PDF file page 191. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-55",
+							"kind": "sermon",
+							"number": "55",
+							"file_page": 193,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.55, printed page 178; heading independently matched on original PDF file page 193. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-56",
+							"kind": "sermon",
+							"number": "56",
+							"file_page": 193,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.56, printed page 178; heading independently matched on original PDF file page 193. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-57",
+							"kind": "sermon",
+							"number": "57",
+							"file_page": 195,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.57, printed page 180; heading independently matched on original PDF file page 195. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-58",
+							"kind": "sermon",
+							"number": "58",
+							"file_page": 197,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.58, printed page 182; heading independently matched on original PDF file page 197. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-59",
+							"kind": "sermon",
+							"number": "59",
+							"file_page": 197,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.59, printed page 182; heading independently matched on original PDF file page 197. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-60",
+							"kind": "sermon",
+							"number": "60",
+							"file_page": 199,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.60, printed page 184; heading independently matched on original PDF file page 199. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-61",
+							"kind": "sermon",
+							"number": "61",
+							"file_page": 199,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.61, printed page 184; heading independently matched on original PDF file page 199. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-62",
+							"kind": "sermon",
+							"number": "62",
+							"file_page": 201,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.62, printed page 186; heading independently matched on original PDF file page 201. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-63",
+							"kind": "sermon",
+							"number": "63",
+							"file_page": 201,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.63, printed page 186; heading independently matched on original PDF file page 201. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-64",
+							"kind": "sermon",
+							"number": "64",
+							"file_page": 203,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.64, printed page 188; heading independently matched on original PDF file page 203. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-65",
+							"kind": "sermon",
+							"number": "65",
+							"file_page": 205,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.65, printed page 190; heading independently matched on original PDF file page 205. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-66",
+							"kind": "sermon",
+							"number": "66",
+							"file_page": 205,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.66, printed page 190; heading independently matched on original PDF file page 205. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-67",
+							"kind": "sermon",
+							"number": "67",
+							"file_page": 207,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.67, printed page 192; heading independently matched on original PDF file page 207. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-68",
+							"kind": "sermon",
+							"number": "68",
+							"file_page": 207,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.68, printed page 192; heading independently matched on original PDF file page 207. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-69",
+							"kind": "sermon",
+							"number": "69",
+							"file_page": 207,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.69, printed page 192; heading independently matched on original PDF file page 207. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-70",
+							"kind": "sermon",
+							"number": "70",
+							"file_page": 209,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.70, printed page 194; heading independently matched on original PDF file page 209. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-71",
+							"kind": "sermon",
+							"number": "71",
+							"file_page": 211,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.71, printed page 196; heading independently matched on original PDF file page 211. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-72",
+							"kind": "sermon",
+							"number": "72",
+							"file_page": 211,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.72, printed page 196; heading independently matched on original PDF file page 211. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-73",
+							"kind": "sermon",
+							"number": "73",
+							"file_page": 213,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.73, printed page 198; heading independently matched on original PDF file page 213. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-74",
+							"kind": "sermon",
+							"number": "74",
+							"file_page": 213,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.74, printed page 198; heading independently matched on original PDF file page 213. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-75",
+							"kind": "sermon",
+							"number": "75",
+							"file_page": 215,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.75, printed page 200; heading independently matched on original PDF file page 215. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-76",
+							"kind": "sermon",
+							"number": "76",
+							"file_page": 215,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.76, printed page 200; heading independently matched on original PDF file page 215. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-77",
+							"kind": "sermon",
+							"number": "77",
+							"file_page": 217,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.77, printed page 202; heading independently matched on original PDF file page 217. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-78",
+							"kind": "sermon",
+							"number": "78",
+							"file_page": 217,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.78, printed page 202; heading independently matched on original PDF file page 217. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-79",
+							"kind": "sermon",
+							"number": "79",
+							"file_page": 217,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.79, printed page 202; heading independently matched on original PDF file page 217. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-80",
+							"kind": "sermon",
+							"number": "80",
+							"file_page": 219,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.80, printed page 204; heading independently matched on original PDF file page 219. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-81",
+							"kind": "sermon",
+							"number": "81",
+							"file_page": 229,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.81, printed page 214; heading independently matched on original PDF file page 229. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-82",
+							"kind": "sermon",
+							"number": "82",
+							"file_page": 229,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.82, printed page 214; heading independently matched on original PDF file page 229. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-83",
+							"kind": "sermon",
+							"number": "83",
+							"file_page": 231,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.83, printed page 216; heading independently matched on original PDF file page 231. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-84",
+							"kind": "sermon",
+							"number": "84",
+							"file_page": 233,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.84, printed page 218; heading independently matched on original PDF file page 233. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-85",
+							"kind": "sermon",
+							"number": "85",
+							"file_page": 237,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.85, printed page 222; heading independently matched on original PDF file page 237. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-86",
+							"kind": "sermon",
+							"number": "86",
+							"file_page": 237,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.86, printed page 222; heading independently matched on original PDF file page 237. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-87",
+							"kind": "sermon",
+							"number": "87",
+							"file_page": 239,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.87, printed page 224; heading independently matched on original PDF file page 239. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-88",
+							"kind": "sermon",
+							"number": "88",
+							"file_page": 241,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.88, printed page 226; heading independently matched on original PDF file page 241. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-89",
+							"kind": "sermon",
+							"number": "89",
+							"file_page": 257,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.89, printed page 242; heading independently matched on original PDF file page 257. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-90",
+							"kind": "sermon",
+							"number": "90",
+							"file_page": 257,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.90, printed page 242; heading independently matched on original PDF file page 257. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-91",
+							"kind": "sermon",
+							"number": "91",
+							"file_page": 261,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.91, printed page 246; heading independently matched on original PDF file page 261. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-92",
+							"kind": "sermon",
+							"number": "92",
+							"file_page": 261,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.92, printed page 246; heading independently matched on original PDF file page 261. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-93",
+							"kind": "sermon",
+							"number": "93",
+							"file_page": 263,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.93, printed page 248; heading independently matched on original PDF file page 263. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-94",
+							"kind": "sermon",
+							"number": "94",
+							"file_page": 263,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.94, printed page 248; heading independently matched on original PDF file page 263. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-95",
+							"kind": "sermon",
+							"number": "95",
+							"file_page": 267,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.95, printed page 252; heading independently matched on original PDF file page 267. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-96",
+							"kind": "sermon",
+							"number": "96",
+							"file_page": 267,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.96, printed page 252; heading independently matched on original PDF file page 267. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-97",
+							"kind": "sermon",
+							"number": "97",
+							"file_page": 269,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.97, printed page 254; heading independently matched on original PDF file page 269. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-98",
+							"kind": "sermon",
+							"number": "98",
+							"file_page": 269,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.98, printed page 254; heading independently matched on original PDF file page 269. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-99",
+							"kind": "sermon",
+							"number": "99",
+							"file_page": 271,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.99, printed page 256; heading independently matched on original PDF file page 271. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-100",
+							"kind": "sermon",
+							"number": "100",
+							"file_page": 273,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.100, printed page 258; heading independently matched on original PDF file page 273. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-101",
+							"kind": "sermon",
+							"number": "101",
+							"file_page": 275,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.101, printed page 260; heading independently matched on original PDF file page 275. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-102",
+							"kind": "sermon",
+							"number": "102",
+							"file_page": 277,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.102, printed page 262; heading independently matched on original PDF file page 277. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-103",
+							"kind": "sermon",
+							"number": "103",
+							"file_page": 279,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.103, printed page 264; heading independently matched on original PDF file page 279. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-104",
+							"kind": "sermon",
+							"number": "104",
+							"file_page": 281,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.104, printed page 266; heading independently matched on original PDF file page 281. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-105",
+							"kind": "sermon",
+							"number": "105",
+							"file_page": 283,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.105, printed page 268; heading independently matched on original PDF file page 283. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-106",
+							"kind": "sermon",
+							"number": "106",
+							"file_page": 285,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.106, printed page 270; heading independently matched on original PDF file page 285. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-107",
+							"kind": "sermon",
+							"number": "107",
+							"file_page": 291,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.107, printed page 276; heading independently matched on original PDF file page 291. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-108",
+							"kind": "sermon",
+							"number": "108",
+							"file_page": 293,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.108, printed page 278; heading independently matched on original PDF file page 293. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-109",
+							"kind": "sermon",
+							"number": "109",
+							"file_page": 297,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.109, printed page 282; heading independently matched on original PDF file page 297. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-110",
+							"kind": "sermon",
+							"number": "110",
+							"file_page": 297,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.110, printed page 282; heading independently matched on original PDF file page 297. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-111",
+							"kind": "sermon",
+							"number": "111",
+							"file_page": 299,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.111, printed page 284; heading independently matched on original PDF file page 299. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-112",
+							"kind": "sermon",
+							"number": "112",
+							"file_page": 303,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.112, printed page 288; heading independently matched on original PDF file page 303. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-113",
+							"kind": "sermon",
+							"number": "113",
+							"file_page": 305,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.113, printed page 290; heading independently matched on original PDF file page 305. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-114",
+							"kind": "sermon",
+							"number": "114",
+							"file_page": 307,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.114, printed page 292; heading independently matched on original PDF file page 307. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-115",
+							"kind": "sermon",
+							"number": "115",
+							"file_page": 307,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.115, printed page 292; heading independently matched on original PDF file page 307. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-116",
+							"kind": "sermon",
+							"number": "116",
+							"file_page": 309,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.116, printed page 294; heading independently matched on original PDF file page 309. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-117",
+							"kind": "sermon",
+							"number": "117",
+							"file_page": 309,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.117, printed page 294; heading independently matched on original PDF file page 309. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-118",
+							"kind": "sermon",
+							"number": "118",
+							"file_page": 311,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.118, printed page 296; heading independently matched on original PDF file page 311. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-119",
+							"kind": "sermon",
+							"number": "119",
+							"file_page": 313,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.119, printed page 298; heading independently matched on original PDF file page 313. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-120",
+							"kind": "sermon",
+							"number": "120",
+							"file_page": 313,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.120, printed page 298; heading independently matched on original PDF file page 313. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-121",
+							"kind": "sermon",
+							"number": "121",
+							"file_page": 315,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.121, printed page 300; heading independently matched on original PDF file page 315. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-122",
+							"kind": "sermon",
+							"number": "122",
+							"file_page": 315,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.122, printed page 300; heading independently matched on original PDF file page 315. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-123",
+							"kind": "sermon",
+							"number": "123",
+							"file_page": 317,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.123, printed page 302; heading independently matched on original PDF file page 317. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-124",
+							"kind": "sermon",
+							"number": "124",
+							"file_page": 319,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.124, printed page 304; heading independently matched on original PDF file page 319. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-125",
+							"kind": "sermon",
+							"number": "125",
+							"file_page": 319,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.125, printed page 304; heading independently matched on original PDF file page 319. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-126",
+							"kind": "sermon",
+							"number": "126",
+							"file_page": 321,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.126, printed page 306; heading independently matched on original PDF file page 321. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-127",
+							"kind": "sermon",
+							"number": "127",
+							"file_page": 323,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.127, printed page 308; heading independently matched on original PDF file page 323. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-128",
+							"kind": "sermon",
+							"number": "128",
+							"file_page": 325,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.128, printed page 310; heading independently matched on original PDF file page 325. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-129",
+							"kind": "sermon",
+							"number": "129",
+							"file_page": 325,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.129, printed page 310; heading independently matched on original PDF file page 325. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-130",
+							"kind": "sermon",
+							"number": "130",
+							"file_page": 327,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.130, printed page 312; heading independently matched on original PDF file page 327. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-131",
+							"kind": "sermon",
+							"number": "131",
+							"file_page": 329,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.131, printed page 314; heading independently matched on original PDF file page 329. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-132",
+							"kind": "sermon",
+							"number": "132",
+							"file_page": 331,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.132, printed page 316; heading independently matched on original PDF file page 331. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-133",
+							"kind": "sermon",
+							"number": "133",
+							"file_page": 331,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.133, printed page 316; heading independently matched on original PDF file page 331. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-134",
+							"kind": "sermon",
+							"number": "134",
+							"file_page": 333,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.134, printed page 318; heading independently matched on original PDF file page 333. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-135",
+							"kind": "sermon",
+							"number": "135",
+							"file_page": 333,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.135, printed page 318; heading independently matched on original PDF file page 333. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-136",
+							"kind": "sermon",
+							"number": "136",
+							"file_page": 335,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.136, printed page 320; heading independently matched on original PDF file page 335. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-137",
+							"kind": "sermon",
+							"number": "137",
+							"file_page": 337,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.137, printed page 322; heading independently matched on original PDF file page 337. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-138",
+							"kind": "sermon",
+							"number": "138",
+							"file_page": 337,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.138, printed page 322; heading independently matched on original PDF file page 337. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-139",
+							"kind": "sermon",
+							"number": "139",
+							"file_page": 339,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.139, printed page 324; heading independently matched on original PDF file page 339. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-140",
+							"kind": "sermon",
+							"number": "140",
+							"file_page": 339,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.140, printed page 324; heading independently matched on original PDF file page 339. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-141",
+							"kind": "sermon",
+							"number": "141",
+							"file_page": 339,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.141, printed page 324; heading independently matched on original PDF file page 339. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-142",
+							"kind": "sermon",
+							"number": "142",
+							"file_page": 341,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.142, printed page 326; heading independently matched on original PDF file page 341. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-143",
+							"kind": "sermon",
+							"number": "143",
+							"file_page": 343,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.143, printed page 328; heading independently matched on original PDF file page 343. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-144",
+							"kind": "sermon",
+							"number": "144",
+							"file_page": 345,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.144, printed page 330; heading independently matched on original PDF file page 345. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-145",
+							"kind": "sermon",
+							"number": "145",
+							"file_page": 347,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.145, printed page 332; heading independently matched on original PDF file page 347. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-146",
+							"kind": "sermon",
+							"number": "146",
+							"file_page": 349,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.146, printed page 334; heading independently matched on original PDF file page 349. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-147",
+							"kind": "sermon",
+							"number": "147",
+							"file_page": 351,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.147, printed page 336; heading independently matched on original PDF file page 351. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-148",
+							"kind": "sermon",
+							"number": "148",
+							"file_page": 351,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.148, printed page 336; heading independently matched on original PDF file page 351. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-149",
+							"kind": "sermon",
+							"number": "149",
+							"file_page": 355,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.149, printed page 340; heading independently matched on original PDF file page 355. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-150",
+							"kind": "sermon",
+							"number": "150",
+							"file_page": 357,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.150, printed page 342; heading independently matched on original PDF file page 357. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-151",
+							"kind": "sermon",
+							"number": "151",
+							"file_page": 359,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.151, printed page 344; heading independently matched on original PDF file page 359. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-152",
+							"kind": "sermon",
+							"number": "152",
+							"file_page": 361,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.152, printed page 346; heading independently matched on original PDF file page 361. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-153",
+							"kind": "sermon",
+							"number": "153",
+							"file_page": 365,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.153, printed page 350; heading independently matched on original PDF file page 365. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-154",
+							"kind": "sermon",
+							"number": "154",
+							"file_page": 367,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.154, printed page 352; heading independently matched on original PDF file page 367. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-155",
+							"kind": "sermon",
+							"number": "155",
+							"file_page": 369,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.155, printed page 354; heading independently matched on original PDF file page 369. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-156",
+							"kind": "sermon",
+							"number": "156",
+							"file_page": 371,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.156, printed page 356; heading independently matched on original PDF file page 371. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-157",
+							"kind": "sermon",
+							"number": "157",
+							"file_page": 373,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.157, printed page 358; heading independently matched on original PDF file page 373. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-158",
+							"kind": "sermon",
+							"number": "158",
+							"file_page": 373,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.158, printed page 358; heading independently matched on original PDF file page 373. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-159",
+							"kind": "sermon",
+							"number": "159",
+							"file_page": 379,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.159, printed page 364; heading independently matched on original PDF file page 379. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-160",
+							"kind": "sermon",
+							"number": "160",
+							"file_page": 381,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.160, printed page 366; heading independently matched on original PDF file page 381. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-161",
+							"kind": "sermon",
+							"number": "161",
+							"file_page": 383,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.161, printed page 368; heading independently matched on original PDF file page 383. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-162",
+							"kind": "sermon",
+							"number": "162",
+							"file_page": 385,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.162, printed page 370; heading independently matched on original PDF file page 385. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-163",
+							"kind": "sermon",
+							"number": "163",
+							"file_page": 389,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.163, printed page 374; heading independently matched on original PDF file page 389. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-164",
+							"kind": "sermon",
+							"number": "164",
+							"file_page": 395,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.164, printed page 380; heading independently matched on original PDF file page 395. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-165",
+							"kind": "sermon",
+							"number": "165",
+							"file_page": 397,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.165, printed page 382; heading independently matched on original PDF file page 397. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-166",
+							"kind": "sermon",
+							"number": "166",
+							"file_page": 397,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.166, printed page 382; heading independently matched on original PDF file page 397. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-167",
+							"kind": "sermon",
+							"number": "167",
+							"file_page": 399,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.167, printed page 384; heading independently matched on original PDF file page 399. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-168",
+							"kind": "sermon",
+							"number": "168",
+							"file_page": 399,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.168, printed page 384; heading independently matched on original PDF file page 399. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-169",
+							"kind": "sermon",
+							"number": "169",
+							"file_page": 401,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.169, printed page 386; heading independently matched on original PDF file page 401. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-170",
+							"kind": "sermon",
+							"number": "170",
+							"file_page": 403,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.170, printed page 388; heading independently matched on original PDF file page 403. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-171",
+							"kind": "sermon",
+							"number": "171",
+							"file_page": 405,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.171, printed page 390; heading independently matched on original PDF file page 405. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-172",
+							"kind": "sermon",
+							"number": "172",
+							"file_page": 407,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.172, printed page 392; heading independently matched on original PDF file page 407. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-173",
+							"kind": "sermon",
+							"number": "173",
+							"file_page": 409,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.173, printed page 394; heading independently matched on original PDF file page 409. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-174",
+							"kind": "sermon",
+							"number": "174",
+							"file_page": 409,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.174, printed page 394; heading independently matched on original PDF file page 409. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-175",
+							"kind": "sermon",
+							"number": "175",
+							"file_page": 415,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.175, printed page 400; heading independently matched on original PDF file page 415. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-176",
+							"kind": "sermon",
+							"number": "176",
+							"file_page": 417,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.176, printed page 402; heading independently matched on original PDF file page 417. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-177",
+							"kind": "sermon",
+							"number": "177",
+							"file_page": 417,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.177, printed page 402; heading independently matched on original PDF file page 417. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-178",
+							"kind": "sermon",
+							"number": "178",
+							"file_page": 419,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.178, printed page 404; heading independently matched on original PDF file page 419. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-179",
+							"kind": "sermon",
+							"number": "179",
+							"file_page": 421,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.179, printed page 406; heading independently matched on original PDF file page 421. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-180",
+							"kind": "sermon",
+							"number": "180",
+							"file_page": 421,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.180, printed page 406; heading independently matched on original PDF file page 421. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-181",
+							"kind": "sermon",
+							"number": "181",
+							"file_page": 427,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.181, printed page 412; heading independently matched on original PDF file page 427. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-182",
+							"kind": "sermon",
+							"number": "182",
+							"file_page": 433,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.182, printed page 418; heading independently matched on original PDF file page 433. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-183",
+							"kind": "sermon",
+							"number": "183",
+							"file_page": 433,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.183, printed page 418; heading independently matched on original PDF file page 433. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-184",
+							"kind": "sermon",
+							"number": "184",
+							"file_page": 437,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.184, printed page 422; heading independently matched on original PDF file page 437. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-185",
+							"kind": "sermon",
+							"number": "185",
+							"file_page": 443,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.185, printed page 428; heading independently matched on original PDF file page 443. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-186",
+							"kind": "sermon",
+							"number": "186",
+							"file_page": 445,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.186, printed page 430; heading independently matched on original PDF file page 445. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-187",
+							"kind": "sermon",
+							"number": "187",
+							"file_page": 445,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.187, printed page 430; heading independently matched on original PDF file page 445. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-188",
+							"kind": "sermon",
+							"number": "188",
+							"file_page": 447,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.188, printed page 432; heading independently matched on original PDF file page 447. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-189",
+							"kind": "sermon",
+							"number": "189",
+							"file_page": 451,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.189, printed page 436; heading independently matched on original PDF file page 451. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-190",
+							"kind": "sermon",
+							"number": "190",
+							"file_page": 453,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.190, printed page 438; heading independently matched on original PDF file page 453. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-191",
+							"kind": "sermon",
+							"number": "191",
+							"file_page": 475,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.191, printed page 460; heading independently matched on original PDF file page 475. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-192",
+							"kind": "sermon",
+							"number": "192",
+							"file_page": 481,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.192, printed page 466; heading independently matched on original PDF file page 481. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-193",
+							"kind": "sermon",
+							"number": "193",
+							"file_page": 481,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.193, printed page 466; heading independently matched on original PDF file page 481. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-194",
+							"kind": "sermon",
+							"number": "194",
+							"file_page": 483,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.194, printed page 468; heading independently matched on original PDF file page 483. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-195",
+							"kind": "sermon",
+							"number": "195",
+							"file_page": 485,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.195, printed page 470; heading independently matched on original PDF file page 485. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-196",
+							"kind": "sermon",
+							"number": "196",
+							"file_page": 485,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.196, printed page 470; heading independently matched on original PDF file page 485. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-197",
+							"kind": "sermon",
+							"number": "197",
+							"file_page": 491,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.197, printed page 476; heading independently matched on original PDF file page 491. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-198",
+							"kind": "sermon",
+							"number": "198",
+							"file_page": 493,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.198, printed page 478; heading independently matched on original PDF file page 493. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-199",
+							"kind": "sermon",
+							"number": "199",
+							"file_page": 493,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.199, printed page 478; heading independently matched on original PDF file page 493. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-200",
+							"kind": "sermon",
+							"number": "200",
+							"file_page": 493,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.200, printed page 478; heading independently matched on original PDF file page 493. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-201",
+							"kind": "sermon",
+							"number": "201",
+							"file_page": 495,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.201, printed page 480; heading independently matched on original PDF file page 495. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-202",
+							"kind": "sermon",
+							"number": "202",
+							"file_page": 495,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.202, printed page 480; heading independently matched on original PDF file page 495. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-203",
+							"kind": "sermon",
+							"number": "203",
+							"file_page": 495,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.203, printed page 480; heading independently matched on original PDF file page 495. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-204",
+							"kind": "sermon",
+							"number": "204",
+							"file_page": 497,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.204, printed page 482; heading independently matched on original PDF file page 497. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-205",
+							"kind": "sermon",
+							"number": "205",
+							"file_page": 499,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.205, printed page 484; heading independently matched on original PDF file page 499. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-206",
+							"kind": "sermon",
+							"number": "206",
+							"file_page": 499,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.206, printed page 484; heading independently matched on original PDF file page 499. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-207",
+							"kind": "sermon",
+							"number": "207",
+							"file_page": 499,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.207, printed page 484; heading independently matched on original PDF file page 499. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-208",
+							"kind": "sermon",
+							"number": "208",
+							"file_page": 501,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.208, printed page 486; heading independently matched on original PDF file page 501. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-209",
+							"kind": "sermon",
+							"number": "209",
+							"file_page": 503,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.209, printed page 488; heading independently matched on original PDF file page 503. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-210",
+							"kind": "sermon",
+							"number": "210",
+							"file_page": 505,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.210, printed page 490; heading independently matched on original PDF file page 505. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-211",
+							"kind": "sermon",
+							"number": "211",
+							"file_page": 505,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.211, printed page 490; heading independently matched on original PDF file page 505. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-212",
+							"kind": "sermon",
+							"number": "212",
+							"file_page": 507,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.212, printed page 492; heading independently matched on original PDF file page 507. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-213",
+							"kind": "sermon",
+							"number": "213",
+							"file_page": 507,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.213, printed page 492; heading independently matched on original PDF file page 507. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-214",
+							"kind": "sermon",
+							"number": "214",
+							"file_page": 509,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.214, printed page 494; heading independently matched on original PDF file page 509. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-215",
+							"kind": "sermon",
+							"number": "215",
+							"file_page": 513,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.215, printed page 498; heading independently matched on original PDF file page 513. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-216",
+							"kind": "sermon",
+							"number": "216",
+							"file_page": 515,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.216, printed page 500; heading independently matched on original PDF file page 515. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-217",
+							"kind": "sermon",
+							"number": "217",
+							"file_page": 515,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.217, printed page 500; heading independently matched on original PDF file page 515. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-218",
+							"kind": "sermon",
+							"number": "218",
+							"file_page": 515,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.218, printed page 500; heading independently matched on original PDF file page 515. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-219",
+							"kind": "sermon",
+							"number": "219",
+							"file_page": 521,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.219, printed page 506; heading independently matched on original PDF file page 521. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-220",
+							"kind": "sermon",
+							"number": "220",
+							"file_page": 523,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.220, printed page 508; heading independently matched on original PDF file page 523. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-221",
+							"kind": "sermon",
+							"number": "221",
+							"file_page": 527,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.221, printed page 512; heading independently matched on original PDF file page 527. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-222",
+							"kind": "sermon",
+							"number": "222",
+							"file_page": 529,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.222, printed page 514; heading independently matched on original PDF file page 529. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-223",
+							"kind": "sermon",
+							"number": "223",
+							"file_page": 529,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.223, printed page 514; heading independently matched on original PDF file page 529. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-224",
+							"kind": "sermon",
+							"number": "224",
+							"file_page": 531,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.224, printed page 516; heading independently matched on original PDF file page 531. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-225",
+							"kind": "sermon",
+							"number": "225",
+							"file_page": 531,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.225, printed page 516; heading independently matched on original PDF file page 531. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-226",
+							"kind": "sermon",
+							"number": "226",
+							"file_page": 531,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.226, printed page 516; heading independently matched on original PDF file page 531. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-227",
+							"kind": "sermon",
+							"number": "227",
+							"file_page": 533,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.227, printed page 518; heading independently matched on original PDF file page 533. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-228",
+							"kind": "sermon",
+							"number": "228",
+							"file_page": 535,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.228, printed page 520; heading independently matched on original PDF file page 535. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-229",
+							"kind": "sermon",
+							"number": "229",
+							"file_page": 535,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.229, printed page 520; heading independently matched on original PDF file page 535. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-230",
+							"kind": "sermon",
+							"number": "230",
+							"file_page": 535,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.230, printed page 520; heading independently matched on original PDF file page 535. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-231",
+							"kind": "sermon",
+							"number": "231",
+							"file_page": 537,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.231, printed page 522; heading independently matched on original PDF file page 537. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "sermon-232",
+							"kind": "sermon",
+							"number": "232",
+							"file_page": 537,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 1.232, printed page 522; heading independently matched on original PDF file page 537. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-1",
+							"kind": "letter",
+							"number": "1",
+							"file_page": 545,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.1, printed page 530; heading independently matched on original PDF file page 545. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-2",
+							"kind": "letter",
+							"number": "2",
+							"file_page": 547,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.2, printed page 532; heading independently matched on original PDF file page 547. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-3",
+							"kind": "letter",
+							"number": "3",
+							"file_page": 547,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.3, printed page 532; heading independently matched on original PDF file page 547. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-4",
+							"kind": "letter",
+							"number": "4",
+							"file_page": 549,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.4, printed page 534; heading independently matched on original PDF file page 549. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-5",
+							"kind": "letter",
+							"number": "5",
+							"file_page": 549,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.5, printed page 534; heading independently matched on original PDF file page 549. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-6",
+							"kind": "letter",
+							"number": "6",
+							"file_page": 551,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.6, printed page 536; heading independently matched on original PDF file page 551. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-7",
+							"kind": "letter",
+							"number": "7",
+							"file_page": 551,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.7, printed page 536; heading independently matched on original PDF file page 551. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-8",
+							"kind": "letter",
+							"number": "8",
+							"file_page": 553,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.8, printed page 538; heading independently matched on original PDF file page 553. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-9",
+							"kind": "letter",
+							"number": "9",
+							"file_page": 553,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.9, printed page 538; heading independently matched on original PDF file page 553. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-10",
+							"kind": "letter",
+							"number": "10",
+							"file_page": 555,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.10, printed page 540; heading independently matched on original PDF file page 555. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-11",
+							"kind": "letter",
+							"number": "11",
+							"file_page": 557,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.11, printed page 542; heading independently matched on original PDF file page 557. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-12",
+							"kind": "letter",
+							"number": "12",
+							"file_page": 557,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.12, printed page 542; heading independently matched on original PDF file page 557. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-13",
+							"kind": "letter",
+							"number": "13",
+							"file_page": 559,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.13, printed page 544; heading independently matched on original PDF file page 559. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-14",
+							"kind": "letter",
+							"number": "14",
+							"file_page": 559,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.14, printed page 544; heading independently matched on original PDF file page 559. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-15",
+							"kind": "letter",
+							"number": "15",
+							"file_page": 559,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.15, printed page 544; heading independently matched on original PDF file page 559. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-16",
+							"kind": "letter",
+							"number": "16",
+							"file_page": 561,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.16, printed page 546; heading independently matched on original PDF file page 561. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-17",
+							"kind": "letter",
+							"number": "17",
+							"file_page": 561,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.17, printed page 546; heading independently matched on original PDF file page 561. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-18",
+							"kind": "letter",
+							"number": "18",
+							"file_page": 563,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.18, printed page 548; heading independently matched on original PDF file page 563. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-19",
+							"kind": "letter",
+							"number": "19",
+							"file_page": 563,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.19, printed page 548; heading independently matched on original PDF file page 563. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-20",
+							"kind": "letter",
+							"number": "20",
+							"file_page": 565,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.20, printed page 550; heading independently matched on original PDF file page 565. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-21",
+							"kind": "letter",
+							"number": "21",
+							"file_page": 565,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.21, printed page 550; heading independently matched on original PDF file page 565. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-22",
+							"kind": "letter",
+							"number": "22",
+							"file_page": 565,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.22, printed page 550; heading independently matched on original PDF file page 565. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-23",
+							"kind": "letter",
+							"number": "23",
+							"file_page": 567,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.23, printed page 552; heading independently matched on original PDF file page 567. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-24",
+							"kind": "letter",
+							"number": "24",
+							"file_page": 567,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.24, printed page 552; heading independently matched on original PDF file page 567. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-25",
+							"kind": "letter",
+							"number": "25",
+							"file_page": 569,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.25, printed page 554; heading independently matched on original PDF file page 569. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-26",
+							"kind": "letter",
+							"number": "26",
+							"file_page": 573,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.26, printed page 558; heading independently matched on original PDF file page 573. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-27",
+							"kind": "letter",
+							"number": "27",
+							"file_page": 573,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.27, printed page 558; heading independently matched on original PDF file page 573. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-28",
+							"kind": "letter",
+							"number": "28",
+							"file_page": 577,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.28, printed page 562; heading independently matched on original PDF file page 577. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-29",
+							"kind": "letter",
+							"number": "29",
+							"file_page": 585,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.29, printed page 570; heading independently matched on original PDF file page 585. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-30",
+							"kind": "letter",
+							"number": "30",
+							"file_page": 587,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.30, printed page 572; heading independently matched on original PDF file page 587. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-31",
+							"kind": "letter",
+							"number": "31",
+							"file_page": 587,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.31, printed page 572; heading independently matched on original PDF file page 587. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-32",
+							"kind": "letter",
+							"number": "32",
+							"file_page": 609,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.32, printed page 594; heading independently matched on original PDF file page 609. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-33",
+							"kind": "letter",
+							"number": "33",
+							"file_page": 611,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.33, printed page 596; heading independently matched on original PDF file page 611. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-34",
+							"kind": "letter",
+							"number": "34",
+							"file_page": 611,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.34, printed page 596; heading independently matched on original PDF file page 611. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-35",
+							"kind": "letter",
+							"number": "35",
+							"file_page": 613,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.35, printed page 598; heading independently matched on original PDF file page 613. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-36",
+							"kind": "letter",
+							"number": "36",
+							"file_page": 613,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.36, printed page 598; heading independently matched on original PDF file page 613. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-37",
+							"kind": "letter",
+							"number": "37",
+							"file_page": 615,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.37, printed page 600; heading independently matched on original PDF file page 615. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-38",
+							"kind": "letter",
+							"number": "38",
+							"file_page": 617,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.38, printed page 602; heading independently matched on original PDF file page 617. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-39",
+							"kind": "letter",
+							"number": "39",
+							"file_page": 617,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.39, printed page 602; heading independently matched on original PDF file page 617. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-40",
+							"kind": "letter",
+							"number": "40",
+							"file_page": 619,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.40, printed page 604; heading independently matched on original PDF file page 619. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-41",
+							"kind": "letter",
+							"number": "41",
+							"file_page": 619,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.41, printed page 604; heading independently matched on original PDF file page 619. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-42",
+							"kind": "letter",
+							"number": "42",
+							"file_page": 621,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.42, printed page 606; heading independently matched on original PDF file page 621. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-43",
+							"kind": "letter",
+							"number": "43",
+							"file_page": 623,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.43, printed page 608; heading independently matched on original PDF file page 623. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-44",
+							"kind": "letter",
+							"number": "44",
+							"file_page": 623,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.44, printed page 608; heading independently matched on original PDF file page 623. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-45",
+							"kind": "letter",
+							"number": "45",
+							"file_page": 625,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.45, printed page 610; heading independently matched on original PDF file page 625. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-46",
+							"kind": "letter",
+							"number": "46",
+							"file_page": 631,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.46, printed page 616; heading independently matched on original PDF file page 631. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-47",
+							"kind": "letter",
+							"number": "47",
+							"file_page": 631,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.47, printed page 616; heading independently matched on original PDF file page 631. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-48",
+							"kind": "letter",
+							"number": "48",
+							"file_page": 633,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.48, printed page 618; heading independently matched on original PDF file page 633. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-49",
+							"kind": "letter",
+							"number": "49",
+							"file_page": 635,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.49, printed page 620; heading independently matched on original PDF file page 635. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-50",
+							"kind": "letter",
+							"number": "50",
+							"file_page": 635,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.50, printed page 620; heading independently matched on original PDF file page 635. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-51",
+							"kind": "letter",
+							"number": "51",
+							"file_page": 635,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.51, printed page 620; heading independently matched on original PDF file page 635. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-52",
+							"kind": "letter",
+							"number": "52",
+							"file_page": 637,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.52, printed page 622; heading independently matched on original PDF file page 637. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-53",
+							"kind": "letter",
+							"number": "53",
+							"file_page": 639,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.53, printed page 624; heading independently matched on original PDF file page 639. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-54",
+							"kind": "letter",
+							"number": "54",
+							"file_page": 661,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.54, printed page 646; heading independently matched on original PDF file page 661. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-55",
+							"kind": "letter",
+							"number": "55",
+							"file_page": 663,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.55, printed page 648; heading independently matched on original PDF file page 663. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-56",
+							"kind": "letter",
+							"number": "56",
+							"file_page": 665,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.56, printed page 650; heading independently matched on original PDF file page 665. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-57",
+							"kind": "letter",
+							"number": "57",
+							"file_page": 665,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.57, printed page 650; heading independently matched on original PDF file page 665. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-58",
+							"kind": "letter",
+							"number": "58",
+							"file_page": 665,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.58, printed page 650; heading independently matched on original PDF file page 665. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-59",
+							"kind": "letter",
+							"number": "59",
+							"file_page": 667,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.59, printed page 652; heading independently matched on original PDF file page 667. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-60",
+							"kind": "letter",
+							"number": "60",
+							"file_page": 667,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.60, printed page 652; heading independently matched on original PDF file page 667. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-61",
+							"kind": "letter",
+							"number": "61",
+							"file_page": 669,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.61, printed page 654; heading independently matched on original PDF file page 669. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-62",
+							"kind": "letter",
+							"number": "62",
+							"file_page": 669,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.62, printed page 654; heading independently matched on original PDF file page 669. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-63",
+							"kind": "letter",
+							"number": "63",
+							"file_page": 673,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.63, printed page 658; heading independently matched on original PDF file page 673. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-64",
+							"kind": "letter",
+							"number": "64",
+							"file_page": 673,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.64, printed page 658; heading independently matched on original PDF file page 673. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-65",
+							"kind": "letter",
+							"number": "65",
+							"file_page": 677,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.65, printed page 662; heading independently matched on original PDF file page 677. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-66",
+							"kind": "letter",
+							"number": "66",
+							"file_page": 679,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.66, printed page 664; heading independently matched on original PDF file page 679. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-67",
+							"kind": "letter",
+							"number": "67",
+							"file_page": 679,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.67, printed page 664; heading independently matched on original PDF file page 679. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-68",
+							"kind": "letter",
+							"number": "68",
+							"file_page": 679,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.68, printed page 664; heading independently matched on original PDF file page 679. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-69",
+							"kind": "letter",
+							"number": "69",
+							"file_page": 681,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.69, printed page 666; heading independently matched on original PDF file page 681. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-70",
+							"kind": "letter",
+							"number": "70",
+							"file_page": 683,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.70, printed page 668; heading independently matched on original PDF file page 683. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-71",
+							"kind": "letter",
+							"number": "71",
+							"file_page": 683,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.71, printed page 668; heading independently matched on original PDF file page 683. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-72",
+							"kind": "letter",
+							"number": "72",
+							"file_page": 685,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.72, printed page 670; heading independently matched on original PDF file page 685. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-73",
+							"kind": "letter",
+							"number": "73",
+							"file_page": 685,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.73, printed page 670; heading independently matched on original PDF file page 685. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-74",
+							"kind": "letter",
+							"number": "74",
+							"file_page": 687,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.74, printed page 672; heading independently matched on original PDF file page 687. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-75",
+							"kind": "letter",
+							"number": "75",
+							"file_page": 687,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.75, printed page 672; heading independently matched on original PDF file page 687. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-76",
+							"kind": "letter",
+							"number": "76",
+							"file_page": 689,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.76, printed page 674; heading independently matched on original PDF file page 689. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-77",
+							"kind": "letter",
+							"number": "77",
+							"file_page": 689,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.77, printed page 674; heading independently matched on original PDF file page 689. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "letter-78",
+							"kind": "letter",
+							"number": "78",
+							"file_page": 689,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 2.78, printed page 674; heading independently matched on original PDF file page 689. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-1",
+							"kind": "saying",
+							"number": "1",
+							"file_page": 693,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.1, printed page 678; heading independently matched on original PDF file page 693. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-26",
+							"kind": "saying",
+							"number": "26",
+							"file_page": 699,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.26, printed page 684; heading independently matched on original PDF file page 699. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-33",
+							"kind": "saying",
+							"number": "33",
+							"file_page": 703,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.33, printed page 688; heading independently matched on original PDF file page 703. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-69",
+							"kind": "saying",
+							"number": "69",
+							"file_page": 711,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.69, printed page 696; heading independently matched on original PDF file page 711. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-70",
+							"kind": "saying",
+							"number": "70",
+							"file_page": 711,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.70, printed page 696; heading independently matched on original PDF file page 711. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-73",
+							"kind": "saying",
+							"number": "73",
+							"file_page": 713,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.73, printed page 698; heading independently matched on original PDF file page 713. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-95",
+							"kind": "saying",
+							"number": "95",
+							"file_page": 719,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.95, printed page 704; heading independently matched on original PDF file page 719. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-99",
+							"kind": "saying",
+							"number": "99",
+							"file_page": 721,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.99, printed page 706; heading independently matched on original PDF file page 721. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-110",
+							"kind": "saying",
+							"number": "110",
+							"file_page": 725,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.110, printed page 710; heading independently matched on original PDF file page 725. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-112",
+							"kind": "saying",
+							"number": "112",
+							"file_page": 727,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.112, printed page 712; heading independently matched on original PDF file page 727. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-119",
+							"kind": "saying",
+							"number": "119",
+							"file_page": 729,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.119, printed page 714; heading independently matched on original PDF file page 729. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-120",
+							"kind": "saying",
+							"number": "120",
+							"file_page": 729,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.120, printed page 714; heading independently matched on original PDF file page 729. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-124",
+							"kind": "saying",
+							"number": "124",
+							"file_page": 733,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.124, printed page 718; heading independently matched on original PDF file page 733. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-133",
+							"kind": "saying",
+							"number": "133",
+							"file_page": 735,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.133, printed page 720; heading independently matched on original PDF file page 735. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-136",
+							"kind": "saying",
+							"number": "136",
+							"file_page": 737,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.136, printed page 722; heading independently matched on original PDF file page 737. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-237",
+							"kind": "saying",
+							"number": "237",
+							"file_page": 761,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.237, printed page 746; heading independently matched on original PDF file page 761. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-245",
+							"kind": "saying",
+							"number": "245",
+							"file_page": 767,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.245, printed page 752; heading independently matched on original PDF file page 767. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-263",
+							"kind": "saying",
+							"number": "263",
+							"file_page": 779,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.263, printed page 764; heading independently matched on original PDF file page 779. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-275",
+							"kind": "saying",
+							"number": "275",
+							"file_page": 783,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.275, printed page 768; heading independently matched on original PDF file page 783. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-277",
+							"kind": "saying",
+							"number": "277",
+							"file_page": 785,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.277, printed page 770; heading independently matched on original PDF file page 785. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-319",
+							"kind": "saying",
+							"number": "319",
+							"file_page": 797,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.319, printed page 782; heading independently matched on original PDF file page 797. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-327",
+							"kind": "saying",
+							"number": "327",
+							"file_page": 799,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.327, printed page 784; heading independently matched on original PDF file page 799. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-350",
+							"kind": "saying",
+							"number": "350",
+							"file_page": 805,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.350, printed page 790; heading independently matched on original PDF file page 805. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-353",
+							"kind": "saying",
+							"number": "353",
+							"file_page": 809,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.353, printed page 794; heading independently matched on original PDF file page 809. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-358",
+							"kind": "saying",
+							"number": "358",
+							"file_page": 811,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.358, printed page 796; heading independently matched on original PDF file page 811. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-367",
+							"kind": "saying",
+							"number": "367",
+							"file_page": 815,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.367, printed page 800; heading independently matched on original PDF file page 815. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-387",
+							"kind": "saying",
+							"number": "387",
+							"file_page": 819,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.387, printed page 804; heading independently matched on original PDF file page 819. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-388",
+							"kind": "saying",
+							"number": "388",
+							"file_page": 821,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.388, printed page 806; heading independently matched on original PDF file page 821. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-403",
+							"kind": "saying",
+							"number": "403",
+							"file_page": 825,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.403, printed page 810; heading independently matched on original PDF file page 825. Edition-specific numbering, not an OpenITI crosswalk."
+						},
+						{
+							"id": "saying-429",
+							"kind": "saying",
+							"number": "429",
+							"file_page": 831,
+							"evidence": "Qutbuddin 2024 publisher detailed contents item 3.429, printed page 816; heading independently matched on original PDF file page 831. Edition-specific numbering, not an OpenITI crosswalk."
+						}
+					]
+				}
+			},
+			"book_work_id": "nahj-al-balaghah",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "thaqalayn-kafi-intelligence-ar",
+			"title": "Al-Kafi: The Book of Intelligence and Ignorance (Thaqalayn ar)",
+			"kind": "hadith",
+			"provider": "Stichting Thaqalayn",
+			"original_publisher": "Thaqalayn public digital library",
+			"authors": [
+				"Muhammad ibn Yaqub al-Kulayni"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"Public chapter HTML with embedded original data"
+			],
+			"canonical_url": "https://thaqalayn.com/chapter/1/1/0",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "2026-12-05-chapter-1-1-0",
+				"commit": null,
+				"revision_kind": "pinned-public-page"
+			},
+			"editions": [
+				{
+					"edition_id": "kafi-thaqalayn-intelligence-ar",
+					"title": "Al-Kafi: The Book of Intelligence and Ignorance (Thaqalayn ar)",
+					"language": "ar",
+					"edition_statement": "Current Thaqalayn snapshot, chapter 1/1/0, 36 reports; not a complete Al-Kafi edition",
+					"authors": [
+						"Muhammad ibn Yaqub al-Kulayni"
+					],
+					"translators": [],
+					"publisher": "Stichting Thaqalayn",
+					"numbering_scheme": "thaqalayn-volume-section-report: 1/1/1 through 1/1/36; original public chapter 0 is retained separately",
+					"human_review_status": "not-independently-assessed"
+				}
+			],
+			"acquisition": {
+				"method": "qualified-public-file",
+				"network_enabled": true,
+				"artifact_url": "https://thaqalayn.com/chapter/1/1/0",
+				"artifact_sha256": "d792cc3e157aab8df767af1fe5b9a037a7eb999a07e1ff49d19eeb600c1d6b05",
+				"parser_version": "thaqalayn-html-v1",
+				"artifact_bytes": 562468,
+				"acquired_at": "2026-12-05T20:35:03Z"
+			},
+			"rights": {
+				"license": "CC BY 4.0",
+				"terms_url": "https://thaqalayn.com/terms",
+				"evidence_urls": [
+					"https://thaqalayn.com/terms",
+					"https://thaqalayn.com/book/1",
+					"https://thaqalayn.com/chapter/1/1/0",
+					"https://thaqalayn.com/robots.txt"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Terms dated 2026-10-01 license public library content including translations to the extent held by Stichting Thaqalayn.",
+					"Retain source, translator, exact grading attribution and licence. No endorsement.",
+					"Changes: extract source plain text fields and exact report-number/grade objects from a bounded public page; do not use AI summaries or inferred isnad/matn indices.",
+					"No API access; robots disallows /api/. Only this allowed public chapter page was acquired."
+				],
+				"attribution": "Source: Stichting Thaqalayn, https://thaqalayn.com/chapter/1/1/0. Al-Kulayni, Al-Kafi. CC BY 4.0. Structural extraction only; no independent narration authentication."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Complete 36-report chapter; partial Al-Kafi. Original report count, not OpenITI reading units.",
+				"expected_records": 36,
+				"claimed_records": null,
+				"observed_records": 36,
+				"complete": false
+			},
+			"blockers": [],
+			"tradition": "imami",
+			"hadith_ingestion": {
+				"collection_id": "al-kafi",
+				"edition_id": "kafi-thaqalayn-intelligence-ar",
+				"language": "ar",
+				"version": "2026-12-05-chapter-1-1-0",
+				"format": "thaqalayn-chapter-html",
+				"sha256": "d792cc3e157aab8df767af1fe5b9a037a7eb999a07e1ff49d19eeb600c1d6b05",
+				"bytes": 562468,
+				"max_bytes": 4194304,
+				"expected_records": 36,
+				"inventory_sha256": "c4cec79e4d8e585821204689d50914362764731324bbbbc0edd5a7055b52b1b7",
+				"inventory_evidence": "Exact chapter JSON objects and report IDs 1 through 36; catalogue credits Muhammad Sarwar. Two languages selected independently from the same original objects.",
+				"conventions": "Source chapter 0, volume 1 section 1; source report numbers are explicit. Continuous reports preserve complete chains and matn without inferred splits.",
+				"notice": "Source: Stichting Thaqalayn, https://thaqalayn.com/chapter/1/1/0. Al-Kulayni, Al-Kafi. CC BY 4.0. Structural extraction only; no independent narration authentication.",
+				"acquisition_qualified": true,
+				"coverage": "partial"
+			}
+		},
+		{
+			"source_id": "thaqalayn-kumayl-ar",
+			"title": "Dua Kumayl",
+			"kind": "book",
+			"provider": "Stichting Thaqalayn",
+			"original_publisher": "Thaqalayn public digital library",
+			"authors": [
+				"Attributed devotional text; Thaqalayn digital source"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"Public devotional HTML with embedded original data"
+			],
+			"canonical_url": "https://thaqalayn.com/duas/dua-kumayl",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "2026-12-05-public-snapshot",
+				"commit": null,
+				"revision_kind": "pinned-public-page"
+			},
+			"editions": [
+				{
+					"edition_id": "thaqalayn-kumayl-ar-20261205",
+					"title": "Dua Kumayl (Thaqalayn Arabic reference)",
+					"language": "ar",
+					"edition_statement": "Individually pinned public digital item; no independent devotional authentication",
+					"authors": [
+						"Attributed devotional text; Thaqalayn digital source"
+					],
+					"translators": [],
+					"publisher": "Thaqalayn public digital library",
+					"numbering_scheme": "Exact provider item and numbered source segments",
+					"human_review_status": "not-independently-assessed"
+				}
+			],
+			"acquisition": {
+				"method": "qualified-public-file",
+				"network_enabled": true,
+				"artifact_url": "https://thaqalayn.com/duas/dua-kumayl",
+				"artifact_sha256": "1869fa977d5489e27daeaf6621c6e725377366f746c0fc65ecfef60fda87cc9e",
+				"parser_version": "thaqalayn-devotion-v1",
+				"artifact_bytes": 859677,
+				"acquired_at": "2026-12-05T20:46:43Z"
+			},
+			"rights": {
+				"license": "CC BY 4.0",
+				"terms_url": "https://thaqalayn.com/terms",
+				"evidence_urls": [
+					"https://thaqalayn.com/terms",
+					"https://thaqalayn.com/duas/dua-kumayl",
+					"https://thaqalayn.com/robots.txt"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Terms dated 2026-10-01 license public library content including translations to the extent held by Stichting Thaqalayn.",
+					"Retain source, translator, exact grading attribution and licence. No endorsement.",
+					"Changes: extract source plain text fields and exact report-number/grade objects from a bounded public page; do not use AI summaries or inferred isnad/matn indices.",
+					"No API access; robots disallows /api/. Only this allowed public chapter page was acquired."
+				],
+				"attribution": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/dua-kumayl. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "One complete individual Arabic devotional text; not the full conventional Sahifah or Mafatih.",
+				"expected_records": 1,
+				"claimed_records": null,
+				"observed_records": 1,
+				"complete": false
+			},
+			"blockers": [
+				"English translator and transliterator identities are not supplied in this public item; those fields are not admitted."
+			],
+			"book_ingestion": {
+				"collection_id": "dua-kumayl",
+				"edition_id": "thaqalayn-kumayl-ar-20261205",
+				"language": "ar",
+				"version": "2026-12-05-public-snapshot",
+				"format": "thaqalayn-devotion-html",
+				"sha256": "1869fa977d5489e27daeaf6621c6e725377366f746c0fc65ecfef60fda87cc9e",
+				"bytes": 859677,
+				"max_bytes": 4194304,
+				"expected_records": 1,
+				"inventory_sha256": "61b79da0e1329c1cfe1cb9e46a86eab818c92ba1ea7f9a0c41f64cc41b4743fe",
+				"expected_chapters": 1,
+				"chapter_inventory_sha256": "61b79da0e1329c1cfe1cb9e46a86eab818c92ba1ea7f9a0c41f64cc41b4743fe",
+				"expected_volumes": 1,
+				"inventory_evidence": "Complete explicitly numbered source segments of this exact public item, not the full devotional collection.",
+				"conventions": "Arabic source segments preserved in source order with newlines; provider path is the locator. No conventional prayer numbering, occasion, repetitions, rewards or translation inferred.",
+				"notice": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/dua-kumayl. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "",
+				"subject": "worship",
+				"arabic_title": "دُعَاء كُميل",
+				"editor": "",
+				"publication_date": ""
+			},
+			"book_work_id": "dua-kumayl",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "thaqalayn-sahifa-praise-ar",
+			"title": "Al-Sahifah al-Sajjadiyyah: In Praise of God (individual Arabic prayer)",
+			"kind": "book",
+			"provider": "Stichting Thaqalayn",
+			"original_publisher": "Thaqalayn public digital library",
+			"authors": [
+				"Attributed devotional text; Thaqalayn digital source"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"Public devotional HTML with embedded original data"
+			],
+			"canonical_url": "https://thaqalayn.com/duas/sahifa-sajjadiya-in-praise-of-god",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "2026-12-05-public-snapshot",
+				"commit": null,
+				"revision_kind": "pinned-public-page"
+			},
+			"editions": [
+				{
+					"edition_id": "thaqalayn-sahifa-praise-ar-20261205",
+					"title": "Al-Sahifah al-Sajjadiyyah: In Praise of God (individual Arabic prayer) (Thaqalayn Arabic reference)",
+					"language": "ar",
+					"edition_statement": "Individually pinned public digital item; no independent devotional authentication",
+					"authors": [
+						"Attributed devotional text; Thaqalayn digital source"
+					],
+					"translators": [],
+					"publisher": "Thaqalayn public digital library",
+					"numbering_scheme": "Exact provider item and numbered source segments",
+					"human_review_status": "not-independently-assessed"
+				}
+			],
+			"acquisition": {
+				"method": "qualified-public-file",
+				"network_enabled": true,
+				"artifact_url": "https://thaqalayn.com/duas/sahifa-sajjadiya-in-praise-of-god",
+				"artifact_sha256": "68bb010b9e6cb335bcd8ff11458c25c4f7ddd4ffa2541beaadac4ecc8a0251ad",
+				"parser_version": "thaqalayn-devotion-v1",
+				"artifact_bytes": 512368,
+				"acquired_at": "2026-12-05T20:46:44Z"
+			},
+			"rights": {
+				"license": "CC BY 4.0",
+				"terms_url": "https://thaqalayn.com/terms",
+				"evidence_urls": [
+					"https://thaqalayn.com/terms",
+					"https://thaqalayn.com/duas/sahifa-sajjadiya-in-praise-of-god",
+					"https://thaqalayn.com/robots.txt"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Terms dated 2026-10-01 license public library content including translations to the extent held by Stichting Thaqalayn.",
+					"Retain source, translator, exact grading attribution and licence. No endorsement.",
+					"Changes: extract source plain text fields and exact report-number/grade objects from a bounded public page; do not use AI summaries or inferred isnad/matn indices.",
+					"No API access; robots disallows /api/. Only this allowed public chapter page was acquired."
+				],
+				"attribution": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/sahifa-sajjadiya-in-praise-of-god. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "One complete individual Arabic devotional text; not the full conventional Sahifah or Mafatih.",
+				"expected_records": 1,
+				"claimed_records": null,
+				"observed_records": 1,
+				"complete": false
+			},
+			"blockers": [
+				"English translator and transliterator identities are not supplied in this public item; those fields are not admitted."
+			],
+			"book_ingestion": {
+				"collection_id": "sahifa-sajjadiyya",
+				"edition_id": "thaqalayn-sahifa-praise-ar-20261205",
+				"language": "ar",
+				"version": "2026-12-05-public-snapshot",
+				"format": "thaqalayn-devotion-html",
+				"sha256": "68bb010b9e6cb335bcd8ff11458c25c4f7ddd4ffa2541beaadac4ecc8a0251ad",
+				"bytes": 512368,
+				"max_bytes": 4194304,
+				"expected_records": 1,
+				"inventory_sha256": "6b1898f84ef6a7e8205287ff6d371295f3a2001e1096b5f41606c3cb22a23103",
+				"expected_chapters": 1,
+				"chapter_inventory_sha256": "6b1898f84ef6a7e8205287ff6d371295f3a2001e1096b5f41606c3cb22a23103",
+				"expected_volumes": 1,
+				"inventory_evidence": "Complete explicitly numbered source segments of this exact public item, not the full devotional collection.",
+				"conventions": "Arabic source segments preserved in source order with newlines; provider path is the locator. No conventional prayer numbering, occasion, repetitions, rewards or translation inferred.",
+				"notice": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/sahifa-sajjadiya-in-praise-of-god. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "",
+				"subject": "worship",
+				"arabic_title": "التَّحْمِيدُ لِلَّهِ عَزَّ وَ جَلَّ",
+				"editor": "",
+				"publication_date": ""
+			},
+			"book_work_id": "sahifa-sajjadiyya",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "thaqalayn-kafi-volume1-en",
+			"title": "Al-Kafi volume 1: Thaqalayn en digital reference",
+			"kind": "hadith",
+			"provider": "Stichting Thaqalayn",
+			"original_publisher": "Thaqalayn public digital library",
+			"authors": [
+				"Muhammad ibn Yaqub al-Kulayni"
+			],
+			"translators": [
+				"Muhammad Sarwar (provider attribution; current digital revisions)"
+			],
+			"languages": [
+				"en"
+			],
+			"formats": [
+				"Public chapter HTML with embedded original data"
+			],
+			"canonical_url": "https://thaqalayn.com/book/1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "2026-12-05-chapter-1-1-0",
+				"commit": null,
+				"revision_kind": "pinned-public-page"
+			},
+			"editions": [
+				{
+					"edition_id": "kafi-thaqalayn-volume1-en",
+					"title": "Al-Kafi volume 1: Thaqalayn en digital reference",
+					"language": "en",
+					"edition_statement": "All 188 narration chapters listed for volume 1; compiler introduction excluded and preserved in the retained catalogue. Independent current digital edition.",
+					"authors": [
+						"Muhammad ibn Yaqub al-Kulayni"
+					],
+					"translators": [
+						"Muhammad Sarwar (provider attribution; current digital revisions)"
+					],
+					"publisher": "Stichting Thaqalayn",
+					"numbering_scheme": "thaqalayn-volume-section-chapter-report, four numeric segments; thaqalayn-record-id",
+					"human_review_status": "not-independently-assessed"
+				}
+			],
+			"acquisition": {
+				"method": "pinned-local-file",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": "099a403e2f5972ba9c48aefe064e303475dbef152be159194eec33e55866272a",
+				"parser_version": "thaqalayn-volume-v1",
+				"artifact_bytes": 9943985,
+				"acquired_at": "2026-12-05T20:56:41Z"
+			},
+			"rights": {
+				"license": "CC BY 4.0",
+				"terms_url": "https://thaqalayn.com/terms",
+				"evidence_urls": [
+					"https://thaqalayn.com/terms",
+					"https://thaqalayn.com/book/1",
+					"https://thaqalayn.com/robots.txt"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Terms dated 2026-10-01 license public library content including translations to the extent held by Stichting Thaqalayn.",
+					"Retain source, translator, exact grading attribution and licence. No endorsement.",
+					"Changes: extract source plain text fields and exact report-number/grade objects from a bounded public page; do not use AI summaries or inferred isnad/matn indices.",
+					"No API access; robots disallows /api/. Only this allowed public chapter page was acquired."
+				],
+				"attribution": "Source: Stichting Thaqalayn, https://thaqalayn.com/book/1. Al-Kulayni, Al-Kafi. English translation credited by provider to Muhammad Sarwar; current digital revisions, not a certified reproduction of a printed Sarwar edition. CC BY 4.0. Structural extraction only; no independent narration authentication."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Volume 1 narration scope: 1451 reports, 188 chapters; no volumes 2-8 and no compiler introduction.",
+				"expected_records": 1451,
+				"claimed_records": null,
+				"observed_records": 1451,
+				"complete": false
+			},
+			"blockers": [],
+			"tradition": "imami",
+			"hadith_ingestion": {
+				"collection_id": "al-kafi",
+				"edition_id": "kafi-thaqalayn-volume1-en",
+				"language": "en",
+				"version": "2026-12-05-chapter-1-1-0",
+				"format": "thaqalayn-volume-zip",
+				"sha256": "099a403e2f5972ba9c48aefe064e303475dbef152be159194eec33e55866272a",
+				"bytes": 9943985,
+				"max_bytes": 67108864,
+				"expected_records": 1451,
+				"inventory_sha256": "9c3a1a5407a80c29f20cd57a6f0b70f960fadec2830ecbcc7510b35d49fd9b64",
+				"inventory_evidence": "Retained official book catalogue lists 188 narration chapters with exact per-chapter counts. Every original HTML entry and URL is checksum-bound in the local bundle; compiler introduction is outside this defined narration scope.",
+				"conventions": "Explicit original volume/section/chapter/report numbers and global report IDs. Complete continuous text; no inferred isnad/matn boundaries. Compiler introduction is excluded; volumes 2-8 are not included.",
+				"notice": "Source: Stichting Thaqalayn, https://thaqalayn.com/chapter/1/1/0. Al-Kulayni, Al-Kafi. English translation credited by provider to Muhammad Sarwar; current digital revisions, not a certified reproduction of a printed Sarwar edition. CC BY 4.0. Structural extraction only; no independent narration authentication.",
+				"acquisition_qualified": true,
+				"coverage": "partial"
+			}
+		},
+		{
+			"source_id": "thaqalayn-kafi-volume1-ar",
+			"title": "Al-Kafi volume 1: Thaqalayn ar digital reference",
+			"kind": "hadith",
+			"provider": "Stichting Thaqalayn",
+			"original_publisher": "Thaqalayn public digital library",
+			"authors": [
+				"Muhammad ibn Yaqub al-Kulayni"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"Public chapter HTML with embedded original data"
+			],
+			"canonical_url": "https://thaqalayn.com/book/1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "2026-12-05-chapter-1-1-0",
+				"commit": null,
+				"revision_kind": "pinned-public-page"
+			},
+			"editions": [
+				{
+					"edition_id": "kafi-thaqalayn-volume1-ar",
+					"title": "Al-Kafi volume 1: Thaqalayn ar digital reference",
+					"language": "ar",
+					"edition_statement": "All 188 narration chapters listed for volume 1; compiler introduction excluded and preserved in the retained catalogue. Independent current digital edition.",
+					"authors": [
+						"Muhammad ibn Yaqub al-Kulayni"
+					],
+					"translators": [],
+					"publisher": "Stichting Thaqalayn",
+					"numbering_scheme": "thaqalayn-volume-section-chapter-report, four numeric segments; thaqalayn-record-id",
+					"human_review_status": "not-independently-assessed"
+				}
+			],
+			"acquisition": {
+				"method": "pinned-local-file",
+				"network_enabled": false,
+				"artifact_url": null,
+				"artifact_sha256": "099a403e2f5972ba9c48aefe064e303475dbef152be159194eec33e55866272a",
+				"parser_version": "thaqalayn-volume-v1",
+				"artifact_bytes": 9943985,
+				"acquired_at": "2026-12-05T20:56:41Z"
+			},
+			"rights": {
+				"license": "CC BY 4.0",
+				"terms_url": "https://thaqalayn.com/terms",
+				"evidence_urls": [
+					"https://thaqalayn.com/terms",
+					"https://thaqalayn.com/book/1",
+					"https://thaqalayn.com/robots.txt"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Terms dated 2026-10-01 license public library content including translations to the extent held by Stichting Thaqalayn.",
+					"Retain source, translator, exact grading attribution and licence. No endorsement.",
+					"Changes: extract source plain text fields and exact report-number/grade objects from a bounded public page; do not use AI summaries or inferred isnad/matn indices.",
+					"No API access; robots disallows /api/. Only this allowed public chapter page was acquired."
+				],
+				"attribution": "Source: Stichting Thaqalayn, https://thaqalayn.com/book/1. Al-Kulayni, Al-Kafi. CC BY 4.0. Structural extraction only; no independent narration authentication."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Volume 1 narration scope: 1451 reports, 188 chapters; no volumes 2-8 and no compiler introduction.",
+				"expected_records": 1451,
+				"claimed_records": null,
+				"observed_records": 1451,
+				"complete": false
+			},
+			"blockers": [
+				"Missing original Arabic source text for report IDs 1867, 2224 and 2613. No text may be reconstructed from another edition."
+			],
+			"tradition": "imami",
+			"hadith_ingestion": {
+				"collection_id": "al-kafi",
+				"edition_id": "kafi-thaqalayn-volume1-ar",
+				"language": "ar",
+				"version": "2026-12-05-chapter-1-1-0",
+				"format": "thaqalayn-volume-zip",
+				"sha256": "099a403e2f5972ba9c48aefe064e303475dbef152be159194eec33e55866272a",
+				"bytes": 9943985,
+				"max_bytes": 67108864,
+				"expected_records": 1451,
+				"inventory_sha256": "9c3a1a5407a80c29f20cd57a6f0b70f960fadec2830ecbcc7510b35d49fd9b64",
+				"inventory_evidence": "Retained official book catalogue lists 188 narration chapters with exact per-chapter counts. Every original HTML entry and URL is checksum-bound in the local bundle; compiler introduction is outside this defined narration scope.",
+				"conventions": "Explicit original volume/section/chapter/report numbers and global report IDs. Complete continuous text; no inferred isnad/matn boundaries. Compiler introduction is excluded; volumes 2-8 are not included.",
+				"notice": "Source: Stichting Thaqalayn, https://thaqalayn.com/chapter/1/1/0. Al-Kulayni, Al-Kafi. CC BY 4.0. Structural extraction only; no independent narration authentication.",
+				"acquisition_qualified": true,
+				"coverage": "partial"
+			}
+		},
+		{
+			"source_id": "openiti-imami-tashih-itiqadat",
+			"title": "Tashih al-Itiqadat",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Al-Mufid"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0413ShaykhMufid/0413ShaykhMufid.TashihIctiqadat/0413ShaykhMufid.TashihIctiqadat.Zaydiyya0000325-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "openiti-imami-tashih-itiqadat-zaydiyya0000325",
+					"title": "Tashih al-Itiqadat (OpenITI cleaned Arabic reference)",
+					"language": "ar",
+					"edition_statement": "Exact cleaned OpenITI 0413ShaykhMufid.TashihIctiqadat.Zaydiyya0000325-ara1; digital locators, print bibliography not verified",
+					"authors": [
+						"Al-Mufid"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "not-independently-assessed",
+					"upstream_edition": "0413ShaykhMufid.TashihIctiqadat.Zaydiyya0000325-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "pinned-local-file",
+				"network_enabled": false,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0413ShaykhMufid/0413ShaykhMufid.TashihIctiqadat/0413ShaykhMufid.TashihIctiqadat.Zaydiyya0000325-ara1",
+				"artifact_sha256": "32c3103f290bd1b1231140231619cb058599f9e9e4be255c688cb280e2bcd995",
+				"parser_version": "openiti-v3",
+				"artifact_bytes": 278853,
+				"acquired_at": "2026-12-05T21:00:31Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, OpenITI cleaned artifact",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0413ShaykhMufid/0413ShaykhMufid.TashihIctiqadat/0413ShaykhMufid.TashihIctiqadat.Zaydiyya0000325-ara1.yml"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribute exact OpenITI URI, release commit and cleaning metadata",
+					"Share adapted corpus text under CC BY-NC-SA 4.0",
+					"Source-faithful digital reference only; print provenance limitations must be displayed"
+				],
+				"attribution": "OpenITI RELEASE cfc4157a3cf2054c0888f133970a4eaa3e22e58c; 0413ShaykhMufid.TashihIctiqadat.Zaydiyya0000325-ara1. CC BY-NC-SA 4.0. Retain attribution, noncommercial and share-alike conditions. Upstream cleaned transcription, not a critical printed edition."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Defined cleaned OpenITI digital text; excluded paratext is documented upstream. ",
+				"expected_records": 637,
+				"claimed_records": null,
+				"observed_records": 637,
+				"complete": false
+			},
+			"blockers": [],
+			"book_ingestion": {
+				"collection_id": "tashih-itiqadat",
+				"edition_id": "openiti-imami-tashih-itiqadat-zaydiyya0000325",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "32c3103f290bd1b1231140231619cb058599f9e9e4be255c688cb280e2bcd995",
+				"bytes": 278853,
+				"max_bytes": 33554432,
+				"expected_records": 637,
+				"inventory_sha256": "fa4c6795e5baa41d48f751680967ea4d3b4ada13407332287efd0ec2562de05f",
+				"expected_chapters": 1,
+				"chapter_inventory_sha256": "9e2ec912af5dff2a72300863864fc4da04e81999339d9fac5c7590ba8a3f4e11",
+				"expected_volumes": 1,
+				"corpus_uri": "0413ShaykhMufid.TashihIctiqadat.Zaydiyya0000325-ara1",
+				"inventory_evidence": "Exact cleaned OpenITI artifact and corresponding YAML; inventories derived by the pinned parser.",
+				"conventions": "Digital source headings and locators; no independently verified print pagination. Upstream removed paratext; YAML print bibliography placeholders remain unresolved.",
+				"notice": "OpenITI RELEASE cfc4157a3cf2054c0888f133970a4eaa3e22e58c; 0413ShaykhMufid.TashihIctiqadat.Zaydiyya0000325-ara1. CC BY-NC-SA 4.0. Retain attribution, noncommercial and share-alike conditions. Upstream cleaned transcription, not a critical printed edition.",
+				"acquisition_qualified": true,
+				"coverage": "complete",
+				"author_id": "al-mufid",
+				"subject": "aqidah",
+				"openiti_profile": "imami-2026-v3",
+				"arabic_title": "تصحيح اعتقادات الإمامية"
+			},
+			"book_work_id": "tashih-itiqadat",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "openiti-imami-awail-maqalat",
+			"title": "Awail al-Maqalat",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Al-Mufid"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0413ShaykhMufid/0413ShaykhMufid.AwailMaqalat/0413ShaykhMufid.AwailMaqalat.Shia001292-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "openiti-imami-awail-maqalat-shia001292",
+					"title": "Awail al-Maqalat (OpenITI cleaned Arabic reference)",
+					"language": "ar",
+					"edition_statement": "Exact cleaned OpenITI 0413ShaykhMufid.AwailMaqalat.Shia001292-ara1; digital locators, print bibliography not verified",
+					"authors": [
+						"Al-Mufid"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "not-independently-assessed",
+					"upstream_edition": "0413ShaykhMufid.AwailMaqalat.Shia001292-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "pinned-local-file",
+				"network_enabled": false,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0413ShaykhMufid/0413ShaykhMufid.AwailMaqalat/0413ShaykhMufid.AwailMaqalat.Shia001292-ara1",
+				"artifact_sha256": "f8a76d85a6fd5f20620f7e628791654284a6b5039187b84a48aa7cf55d1d1e68",
+				"parser_version": "openiti-v3",
+				"artifact_bytes": 181528,
+				"acquired_at": "2026-12-05T21:00:32Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, OpenITI cleaned artifact",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0413ShaykhMufid/0413ShaykhMufid.AwailMaqalat/0413ShaykhMufid.AwailMaqalat.Shia001292-ara1.yml"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribute exact OpenITI URI, release commit and cleaning metadata",
+					"Share adapted corpus text under CC BY-NC-SA 4.0",
+					"Source-faithful digital reference only; print provenance limitations must be displayed"
+				],
+				"attribution": "OpenITI RELEASE cfc4157a3cf2054c0888f133970a4eaa3e22e58c; 0413ShaykhMufid.AwailMaqalat.Shia001292-ara1. CC BY-NC-SA 4.0. Retain attribution, noncommercial and share-alike conditions. Upstream cleaned transcription, not a critical printed edition."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Defined cleaned OpenITI digital text; excluded paratext is documented upstream. ",
+				"expected_records": 362,
+				"claimed_records": null,
+				"observed_records": 362,
+				"complete": false
+			},
+			"blockers": [],
+			"book_ingestion": {
+				"collection_id": "awail-maqalat",
+				"edition_id": "openiti-imami-awail-maqalat-shia001292",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "f8a76d85a6fd5f20620f7e628791654284a6b5039187b84a48aa7cf55d1d1e68",
+				"bytes": 181528,
+				"max_bytes": 33554432,
+				"expected_records": 362,
+				"inventory_sha256": "40db71647e3aac45306ce04a8000f19b2071eda61bff56fca4cc0ca6f1e50910",
+				"expected_chapters": 1,
+				"chapter_inventory_sha256": "9e2ec912af5dff2a72300863864fc4da04e81999339d9fac5c7590ba8a3f4e11",
+				"expected_volumes": 1,
+				"corpus_uri": "0413ShaykhMufid.AwailMaqalat.Shia001292-ara1",
+				"inventory_evidence": "Exact cleaned OpenITI artifact and corresponding YAML; inventories derived by the pinned parser.",
+				"conventions": "Digital source headings and locators; no independently verified print pagination. Upstream removed paratext; YAML print bibliography placeholders remain unresolved.",
+				"notice": "OpenITI RELEASE cfc4157a3cf2054c0888f133970a4eaa3e22e58c; 0413ShaykhMufid.AwailMaqalat.Shia001292-ara1. CC BY-NC-SA 4.0. Retain attribution, noncommercial and share-alike conditions. Upstream cleaned transcription, not a critical printed edition.",
+				"acquisition_qualified": true,
+				"coverage": "complete",
+				"author_id": "al-mufid",
+				"subject": "aqidah",
+				"openiti_profile": "imami-2026-v3",
+				"arabic_title": "أوائل المقالات"
+			},
+			"book_work_id": "awail-maqalat",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "openiti-imami-al-tibyan",
+			"title": "Al-Tibyan: OpenITI commentary-text scope",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Shaykh al-Tusi"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0460ShaykhTusi/0460ShaykhTusi.Tibyan/0460ShaykhTusi.Tibyan.Tafsir04039-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "openiti-imami-al-tibyan-tafsir04039",
+					"title": "Al-Tibyan: OpenITI commentary-text scope (OpenITI cleaned Arabic reference)",
+					"language": "ar",
+					"edition_statement": "Exact cleaned OpenITI 0460ShaykhTusi.Tibyan.Tafsir04039-ara1; digital locators, print bibliography not verified",
+					"authors": [
+						"Shaykh al-Tusi"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "not-independently-assessed",
+					"upstream_edition": "0460ShaykhTusi.Tibyan.Tafsir04039-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "pinned-local-file",
+				"network_enabled": false,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0460ShaykhTusi/0460ShaykhTusi.Tibyan/0460ShaykhTusi.Tibyan.Tafsir04039-ara1",
+				"artifact_sha256": "2d2f7d2580943709fdac7f59924a1b8ba9996c10529cc07483e3b628f2d59384",
+				"parser_version": "openiti-v4",
+				"artifact_bytes": 11067289,
+				"acquired_at": "2026-12-05T21:00:34Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, OpenITI cleaned artifact",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0460ShaykhTusi/0460ShaykhTusi.Tibyan/0460ShaykhTusi.Tibyan.Tafsir04039-ara1.yml"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribute exact OpenITI URI, release commit and cleaning metadata",
+					"Share adapted corpus text under CC BY-NC-SA 4.0",
+					"Source-faithful digital reference only; print provenance limitations must be displayed"
+				],
+				"attribution": "OpenITI RELEASE cfc4157a3cf2054c0888f133970a4eaa3e22e58c; 0460ShaykhTusi.Tibyan.Tafsir04039-ara1. CC BY-NC-SA 4.0. Retain attribution, noncommercial and share-alike conditions. Upstream cleaned transcription, not a critical printed edition."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-05",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Incomplete commentary-text scope from the exact upstream cleaned altafsir-derived digital edition. No verified printed edition or pagination. Only explicit valid source verse headings establish intra-edition commentary ranges; no independent exegesis authentication.",
+				"expected_records": 35115,
+				"claimed_records": null,
+				"observed_records": 35115,
+				"complete": false
+			},
+			"blockers": [],
+			"book_ingestion": {
+				"collection_id": "al-tibyan",
+				"edition_id": "openiti-imami-al-tibyan-tafsir04039",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "2d2f7d2580943709fdac7f59924a1b8ba9996c10529cc07483e3b628f2d59384",
+				"bytes": 11067289,
+				"max_bytes": 33554432,
+				"expected_records": 35115,
+				"inventory_sha256": "c3ecabd4a4b4aa3d9ecd9a3351c8c6cde6a3620b10be9ec7bf475caaf7962175",
+				"expected_chapters": 2591,
+				"chapter_inventory_sha256": "041f127f79101ea4aff7ca588b793bfe6c39cecc94d1915b602490ed7254e96d",
+				"expected_volumes": 1,
+				"corpus_uri": "0460ShaykhTusi.Tibyan.Tafsir04039-ara1",
+				"inventory_evidence": "Exact cleaned OpenITI artifact and corresponding YAML; inventories derived by the pinned parser.",
+				"conventions": "Digital source headings and locators; no independently verified print pagination. Upstream removed paratext; YAML print bibliography placeholders remain unresolved.",
+				"notice": "OpenITI RELEASE cfc4157a3cf2054c0888f133970a4eaa3e22e58c; 0460ShaykhTusi.Tibyan.Tafsir04039-ara1. CC BY-NC-SA 4.0. Retain attribution, noncommercial and share-alike conditions. Upstream cleaned transcription, not a critical printed edition.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "al-tusi",
+				"subject": "tafsir",
+				"openiti_profile": "imami-2026-v4",
+				"arabic_title": "التبيان الجامع لعلوم القرآن"
+			},
+			"book_work_id": "al-tibyan",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "thaqalayn-dua-al-iftitah-ar",
+			"title": "Dua al-Iftitah",
+			"kind": "book",
+			"provider": "Stichting Thaqalayn",
+			"original_publisher": "Thaqalayn public digital library",
+			"authors": [
+				"Attributed devotional text; Thaqalayn digital source"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"Public devotional HTML with embedded original data"
+			],
+			"canonical_url": "https://thaqalayn.com/duas/dua-al-iftitah",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "2026-12-05-public-snapshot",
+				"commit": null,
+				"revision_kind": "pinned-public-page"
+			},
+			"editions": [
+				{
+					"edition_id": "thaqalayn-dua-al-iftitah-ar-20261206",
+					"title": "Dua al-Iftitah (Thaqalayn Arabic reference)",
+					"language": "ar",
+					"edition_statement": "Individually pinned public digital item; no independent devotional authentication",
+					"authors": [
+						"Attributed devotional text; Thaqalayn digital source"
+					],
+					"translators": [],
+					"publisher": "Thaqalayn public digital library",
+					"numbering_scheme": "Exact provider item and numbered source segments",
+					"human_review_status": "not-independently-assessed"
+				}
+			],
+			"acquisition": {
+				"method": "qualified-public-file",
+				"network_enabled": true,
+				"artifact_url": "https://thaqalayn.com/duas/dua-al-iftitah",
+				"artifact_sha256": "909369d39627929073423f6387163ac0414c19a23523d8cf710cbc9db289e5fe",
+				"parser_version": "thaqalayn-devotion-v1",
+				"artifact_bytes": 711417,
+				"acquired_at": "2026-12-06T02:06:46Z"
+			},
+			"rights": {
+				"license": "CC BY 4.0",
+				"terms_url": "https://thaqalayn.com/terms",
+				"evidence_urls": [
+					"https://thaqalayn.com/terms",
+					"https://thaqalayn.com/duas/dua-al-iftitah",
+					"https://thaqalayn.com/robots.txt"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Terms dated 2026-10-01 license public library content including translations to the extent held by Stichting Thaqalayn.",
+					"Retain source, translator, exact grading attribution and licence. No endorsement.",
+					"Changes: extract source plain text fields and exact report-number/grade objects from a bounded public page; do not use AI summaries or inferred isnad/matn indices.",
+					"No API access; robots disallows /api/. Only this allowed public chapter page was acquired."
+				],
+				"attribution": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/dua-al-iftitah. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-06",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "One complete individual Arabic devotional text; not the full conventional Sahifah or Mafatih.",
+				"expected_records": 1,
+				"claimed_records": null,
+				"observed_records": 1,
+				"complete": false
+			},
+			"blockers": [
+				"English translator and transliterator identities are not supplied in this public item; those fields are not admitted."
+			],
+			"book_ingestion": {
+				"collection_id": "dua-al-iftitah",
+				"edition_id": "thaqalayn-dua-al-iftitah-ar-20261206",
+				"language": "ar",
+				"version": "2026-12-05-public-snapshot",
+				"format": "thaqalayn-devotion-html",
+				"sha256": "909369d39627929073423f6387163ac0414c19a23523d8cf710cbc9db289e5fe",
+				"bytes": 711417,
+				"max_bytes": 4194304,
+				"expected_records": 1,
+				"inventory_sha256": "95c82f358abd8d4cdd30fe41c5b10fee3555b2d36771b5327abca91107ba4846",
+				"expected_chapters": 1,
+				"chapter_inventory_sha256": "95c82f358abd8d4cdd30fe41c5b10fee3555b2d36771b5327abca91107ba4846",
+				"expected_volumes": 1,
+				"inventory_evidence": "Complete explicitly numbered source segments of this exact public item, not the full devotional collection.",
+				"conventions": "Arabic source segments preserved in source order with newlines; provider path is the locator. No conventional prayer numbering, occasion, repetitions, rewards or translation inferred.",
+				"notice": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/dua-al-iftitah. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "",
+				"subject": "worship",
+				"arabic_title": "",
+				"editor": "",
+				"publication_date": ""
+			},
+			"book_work_id": "dua-al-iftitah",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "thaqalayn-dua-nudba-ar",
+			"title": "Dua al-Nudbah",
+			"kind": "book",
+			"provider": "Stichting Thaqalayn",
+			"original_publisher": "Thaqalayn public digital library",
+			"authors": [
+				"Attributed devotional text; Thaqalayn digital source"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"Public devotional HTML with embedded original data"
+			],
+			"canonical_url": "https://thaqalayn.com/duas/dua-nudba",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "2026-12-05-public-snapshot",
+				"commit": null,
+				"revision_kind": "pinned-public-page"
+			},
+			"editions": [
+				{
+					"edition_id": "thaqalayn-dua-nudba-ar-20261206",
+					"title": "Dua al-Nudbah (Thaqalayn Arabic reference)",
+					"language": "ar",
+					"edition_statement": "Individually pinned public digital item; no independent devotional authentication",
+					"authors": [
+						"Attributed devotional text; Thaqalayn digital source"
+					],
+					"translators": [],
+					"publisher": "Thaqalayn public digital library",
+					"numbering_scheme": "Exact provider item and numbered source segments",
+					"human_review_status": "not-independently-assessed"
+				}
+			],
+			"acquisition": {
+				"method": "qualified-public-file",
+				"network_enabled": true,
+				"artifact_url": "https://thaqalayn.com/duas/dua-nudba",
+				"artifact_sha256": "712715e258e93c026a91ceb9c3fbcf98ffffa1c5343f1dd828cd56ea16c01198",
+				"parser_version": "thaqalayn-devotion-v1",
+				"artifact_bytes": 819837,
+				"acquired_at": "2026-12-06T02:06:47Z"
+			},
+			"rights": {
+				"license": "CC BY 4.0",
+				"terms_url": "https://thaqalayn.com/terms",
+				"evidence_urls": [
+					"https://thaqalayn.com/terms",
+					"https://thaqalayn.com/duas/dua-nudba",
+					"https://thaqalayn.com/robots.txt"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Terms dated 2026-10-01 license public library content including translations to the extent held by Stichting Thaqalayn.",
+					"Retain source, translator, exact grading attribution and licence. No endorsement.",
+					"Changes: extract source plain text fields and exact report-number/grade objects from a bounded public page; do not use AI summaries or inferred isnad/matn indices.",
+					"No API access; robots disallows /api/. Only this allowed public chapter page was acquired."
+				],
+				"attribution": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/dua-nudba. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-06",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "One complete individual Arabic devotional text; not the full conventional Sahifah or Mafatih.",
+				"expected_records": 1,
+				"claimed_records": null,
+				"observed_records": 1,
+				"complete": false
+			},
+			"blockers": [
+				"English translator and transliterator identities are not supplied in this public item; those fields are not admitted."
+			],
+			"book_ingestion": {
+				"collection_id": "dua-nudba",
+				"edition_id": "thaqalayn-dua-nudba-ar-20261206",
+				"language": "ar",
+				"version": "2026-12-05-public-snapshot",
+				"format": "thaqalayn-devotion-html",
+				"sha256": "712715e258e93c026a91ceb9c3fbcf98ffffa1c5343f1dd828cd56ea16c01198",
+				"bytes": 819837,
+				"max_bytes": 4194304,
+				"expected_records": 1,
+				"inventory_sha256": "5007f673a518604e6e96abe9d4d7e96a8037b80b04c2d0a0fbab0b0cb8cecd2c",
+				"expected_chapters": 1,
+				"chapter_inventory_sha256": "5007f673a518604e6e96abe9d4d7e96a8037b80b04c2d0a0fbab0b0cb8cecd2c",
+				"expected_volumes": 1,
+				"inventory_evidence": "Complete explicitly numbered source segments of this exact public item, not the full devotional collection.",
+				"conventions": "Arabic source segments preserved in source order with newlines; provider path is the locator. No conventional prayer numbering, occasion, repetitions, rewards or translation inferred.",
+				"notice": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/dua-nudba. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "",
+				"subject": "worship",
+				"arabic_title": "",
+				"editor": "",
+				"publication_date": ""
+			},
+			"book_work_id": "dua-nudba",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "thaqalayn-dua-sabah-ar",
+			"title": "Dua al-Sabah",
+			"kind": "book",
+			"provider": "Stichting Thaqalayn",
+			"original_publisher": "Thaqalayn public digital library",
+			"authors": [
+				"Attributed devotional text; Thaqalayn digital source"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"Public devotional HTML with embedded original data"
+			],
+			"canonical_url": "https://thaqalayn.com/duas/dua-sabah",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "2026-12-05-public-snapshot",
+				"commit": null,
+				"revision_kind": "pinned-public-page"
+			},
+			"editions": [
+				{
+					"edition_id": "thaqalayn-dua-sabah-ar-20261206",
+					"title": "Dua al-Sabah (Thaqalayn Arabic reference)",
+					"language": "ar",
+					"edition_statement": "Individually pinned public digital item; no independent devotional authentication",
+					"authors": [
+						"Attributed devotional text; Thaqalayn digital source"
+					],
+					"translators": [],
+					"publisher": "Thaqalayn public digital library",
+					"numbering_scheme": "Exact provider item and numbered source segments",
+					"human_review_status": "not-independently-assessed"
+				}
+			],
+			"acquisition": {
+				"method": "qualified-public-file",
+				"network_enabled": true,
+				"artifact_url": "https://thaqalayn.com/duas/dua-sabah",
+				"artifact_sha256": "0fc3aca4e20d847d76dc46c81e44023c8d09dadc4ceb39a093cf245591e62d91",
+				"parser_version": "thaqalayn-devotion-v1",
+				"artifact_bytes": 456718,
+				"acquired_at": "2026-12-06T02:06:48Z"
+			},
+			"rights": {
+				"license": "CC BY 4.0",
+				"terms_url": "https://thaqalayn.com/terms",
+				"evidence_urls": [
+					"https://thaqalayn.com/terms",
+					"https://thaqalayn.com/duas/dua-sabah",
+					"https://thaqalayn.com/robots.txt"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Terms dated 2026-10-01 license public library content including translations to the extent held by Stichting Thaqalayn.",
+					"Retain source, translator, exact grading attribution and licence. No endorsement.",
+					"Changes: extract source plain text fields and exact report-number/grade objects from a bounded public page; do not use AI summaries or inferred isnad/matn indices.",
+					"No API access; robots disallows /api/. Only this allowed public chapter page was acquired."
+				],
+				"attribution": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/dua-sabah. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-06",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "One complete individual Arabic devotional text; not the full conventional Sahifah or Mafatih.",
+				"expected_records": 1,
+				"claimed_records": null,
+				"observed_records": 1,
+				"complete": false
+			},
+			"blockers": [
+				"English translator and transliterator identities are not supplied in this public item; those fields are not admitted."
+			],
+			"book_ingestion": {
+				"collection_id": "dua-sabah",
+				"edition_id": "thaqalayn-dua-sabah-ar-20261206",
+				"language": "ar",
+				"version": "2026-12-05-public-snapshot",
+				"format": "thaqalayn-devotion-html",
+				"sha256": "0fc3aca4e20d847d76dc46c81e44023c8d09dadc4ceb39a093cf245591e62d91",
+				"bytes": 456718,
+				"max_bytes": 4194304,
+				"expected_records": 1,
+				"inventory_sha256": "e679a0ef9393c30145b8cbfbeb621755e97469ab6e3cfed3be6ed9535a4b3621",
+				"expected_chapters": 1,
+				"chapter_inventory_sha256": "e679a0ef9393c30145b8cbfbeb621755e97469ab6e3cfed3be6ed9535a4b3621",
+				"expected_volumes": 1,
+				"inventory_evidence": "Complete explicitly numbered source segments of this exact public item, not the full devotional collection.",
+				"conventions": "Arabic source segments preserved in source order with newlines; provider path is the locator. No conventional prayer numbering, occasion, repetitions, rewards or translation inferred.",
+				"notice": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/dua-sabah. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "",
+				"subject": "worship",
+				"arabic_title": "",
+				"editor": "",
+				"publication_date": ""
+			},
+			"book_work_id": "dua-sabah",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "thaqalayn-ziyarat-ashura-ar",
+			"title": "Ziyarat Ashura",
+			"kind": "book",
+			"provider": "Stichting Thaqalayn",
+			"original_publisher": "Thaqalayn public digital library",
+			"authors": [
+				"Attributed devotional text; Thaqalayn digital source"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"Public devotional HTML with embedded original data"
+			],
+			"canonical_url": "https://thaqalayn.com/duas/ziyarat-ashura",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "2026-12-05-public-snapshot",
+				"commit": null,
+				"revision_kind": "pinned-public-page"
+			},
+			"editions": [
+				{
+					"edition_id": "thaqalayn-ziyarat-ashura-ar-20261206",
+					"title": "Ziyarat Ashura (Thaqalayn Arabic reference)",
+					"language": "ar",
+					"edition_statement": "Individually pinned public digital item; no independent devotional authentication",
+					"authors": [
+						"Attributed devotional text; Thaqalayn digital source"
+					],
+					"translators": [],
+					"publisher": "Thaqalayn public digital library",
+					"numbering_scheme": "Exact provider item and numbered source segments",
+					"human_review_status": "not-independently-assessed"
+				}
+			],
+			"acquisition": {
+				"method": "qualified-public-file",
+				"network_enabled": true,
+				"artifact_url": "https://thaqalayn.com/duas/ziyarat-ashura",
+				"artifact_sha256": "04f09d9d11771185b14289b6992de063e165e9e3ef70162c4a6a08a1e90858b9",
+				"parser_version": "thaqalayn-devotion-v1",
+				"artifact_bytes": 367110,
+				"acquired_at": "2026-12-06T02:06:51Z"
+			},
+			"rights": {
+				"license": "CC BY 4.0",
+				"terms_url": "https://thaqalayn.com/terms",
+				"evidence_urls": [
+					"https://thaqalayn.com/terms",
+					"https://thaqalayn.com/duas/ziyarat-ashura",
+					"https://thaqalayn.com/robots.txt"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Terms dated 2026-10-01 license public library content including translations to the extent held by Stichting Thaqalayn.",
+					"Retain source, translator, exact grading attribution and licence. No endorsement.",
+					"Changes: extract source plain text fields and exact report-number/grade objects from a bounded public page; do not use AI summaries or inferred isnad/matn indices.",
+					"No API access; robots disallows /api/. Only this allowed public chapter page was acquired."
+				],
+				"attribution": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/ziyarat-ashura. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-06",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "One complete individual Arabic devotional text; not the full conventional Sahifah or Mafatih.",
+				"expected_records": 1,
+				"claimed_records": null,
+				"observed_records": 1,
+				"complete": false
+			},
+			"blockers": [
+				"English translator and transliterator identities are not supplied in this public item; those fields are not admitted."
+			],
+			"book_ingestion": {
+				"collection_id": "ziyarat-ashura",
+				"edition_id": "thaqalayn-ziyarat-ashura-ar-20261206",
+				"language": "ar",
+				"version": "2026-12-05-public-snapshot",
+				"format": "thaqalayn-devotion-html",
+				"sha256": "04f09d9d11771185b14289b6992de063e165e9e3ef70162c4a6a08a1e90858b9",
+				"bytes": 367110,
+				"max_bytes": 4194304,
+				"expected_records": 1,
+				"inventory_sha256": "cc3be0707d42db7a210287a7d1594e8aaafe5f2eb43146d14674e3578098f6fd",
+				"expected_chapters": 1,
+				"chapter_inventory_sha256": "cc3be0707d42db7a210287a7d1594e8aaafe5f2eb43146d14674e3578098f6fd",
+				"expected_volumes": 1,
+				"inventory_evidence": "Complete explicitly numbered source segments of this exact public item, not the full devotional collection.",
+				"conventions": "Arabic source segments preserved in source order with newlines; provider path is the locator. No conventional prayer numbering, occasion, repetitions, rewards or translation inferred.",
+				"notice": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/ziyarat-ashura. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "",
+				"subject": "worship",
+				"arabic_title": "",
+				"editor": "",
+				"publication_date": ""
+			},
+			"book_work_id": "ziyarat-ashura",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "thaqalayn-ziyarat-jamia-kabira-ar",
+			"title": "Ziyarat al-Jamiah al-Kabirah",
+			"kind": "book",
+			"provider": "Stichting Thaqalayn",
+			"original_publisher": "Thaqalayn public digital library",
+			"authors": [
+				"Attributed devotional text; Thaqalayn digital source"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"Public devotional HTML with embedded original data"
+			],
+			"canonical_url": "https://thaqalayn.com/duas/ziyarat-jamia-kabira",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "2026-12-05-public-snapshot",
+				"commit": null,
+				"revision_kind": "pinned-public-page"
+			},
+			"editions": [
+				{
+					"edition_id": "thaqalayn-ziyarat-jamia-kabira-ar-20261206",
+					"title": "Ziyarat al-Jamiah al-Kabirah (Thaqalayn Arabic reference)",
+					"language": "ar",
+					"edition_statement": "Individually pinned public digital item; no independent devotional authentication",
+					"authors": [
+						"Attributed devotional text; Thaqalayn digital source"
+					],
+					"translators": [],
+					"publisher": "Thaqalayn public digital library",
+					"numbering_scheme": "Exact provider item and numbered source segments",
+					"human_review_status": "not-independently-assessed"
+				}
+			],
+			"acquisition": {
+				"method": "qualified-public-file",
+				"network_enabled": true,
+				"artifact_url": "https://thaqalayn.com/duas/ziyarat-jamia-kabira",
+				"artifact_sha256": "84b83798c1bdc209f587c73a5cf0134d68371b2e3edd8618b636377a1730b5c3",
+				"parser_version": "thaqalayn-devotion-v1",
+				"artifact_bytes": 1244832,
+				"acquired_at": "2026-12-06T02:06:52Z"
+			},
+			"rights": {
+				"license": "CC BY 4.0",
+				"terms_url": "https://thaqalayn.com/terms",
+				"evidence_urls": [
+					"https://thaqalayn.com/terms",
+					"https://thaqalayn.com/duas/ziyarat-jamia-kabira",
+					"https://thaqalayn.com/robots.txt"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Terms dated 2026-10-01 license public library content including translations to the extent held by Stichting Thaqalayn.",
+					"Retain source, translator, exact grading attribution and licence. No endorsement.",
+					"Changes: extract source plain text fields and exact report-number/grade objects from a bounded public page; do not use AI summaries or inferred isnad/matn indices.",
+					"No API access; robots disallows /api/. Only this allowed public chapter page was acquired."
+				],
+				"attribution": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/ziyarat-jamia-kabira. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-06",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "One complete individual Arabic devotional text; not the full conventional Sahifah or Mafatih.",
+				"expected_records": 1,
+				"claimed_records": null,
+				"observed_records": 1,
+				"complete": false
+			},
+			"blockers": [
+				"English translator and transliterator identities are not supplied in this public item; those fields are not admitted."
+			],
+			"book_ingestion": {
+				"collection_id": "ziyarat-jamia-kabira",
+				"edition_id": "thaqalayn-ziyarat-jamia-kabira-ar-20261206",
+				"language": "ar",
+				"version": "2026-12-05-public-snapshot",
+				"format": "thaqalayn-devotion-html",
+				"sha256": "84b83798c1bdc209f587c73a5cf0134d68371b2e3edd8618b636377a1730b5c3",
+				"bytes": 1244832,
+				"max_bytes": 4194304,
+				"expected_records": 1,
+				"inventory_sha256": "0e1f12ab0efd05099d8f4ab734fd4371ec4afabd2d58130a912c948f604a5516",
+				"expected_chapters": 1,
+				"chapter_inventory_sha256": "0e1f12ab0efd05099d8f4ab734fd4371ec4afabd2d58130a912c948f604a5516",
+				"expected_volumes": 1,
+				"inventory_evidence": "Complete explicitly numbered source segments of this exact public item, not the full devotional collection.",
+				"conventions": "Arabic source segments preserved in source order with newlines; provider path is the locator. No conventional prayer numbering, occasion, repetitions, rewards or translation inferred.",
+				"notice": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/ziyarat-jamia-kabira. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "",
+				"subject": "worship",
+				"arabic_title": "",
+				"editor": "",
+				"publication_date": ""
+			},
+			"book_work_id": "ziyarat-jamia-kabira",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "thaqalayn-ziyarat-warith-ar",
+			"title": "Ziyarat al-Warith",
+			"kind": "book",
+			"provider": "Stichting Thaqalayn",
+			"original_publisher": "Thaqalayn public digital library",
+			"authors": [
+				"Attributed devotional text; Thaqalayn digital source"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"Public devotional HTML with embedded original data"
+			],
+			"canonical_url": "https://thaqalayn.com/duas/ziyarat-warith",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "2026-12-05-public-snapshot",
+				"commit": null,
+				"revision_kind": "pinned-public-page"
+			},
+			"editions": [
+				{
+					"edition_id": "thaqalayn-ziyarat-warith-ar-20261206",
+					"title": "Ziyarat al-Warith (Thaqalayn Arabic reference)",
+					"language": "ar",
+					"edition_statement": "Individually pinned public digital item; no independent devotional authentication",
+					"authors": [
+						"Attributed devotional text; Thaqalayn digital source"
+					],
+					"translators": [],
+					"publisher": "Thaqalayn public digital library",
+					"numbering_scheme": "Exact provider item and numbered source segments",
+					"human_review_status": "not-independently-assessed"
+				}
+			],
+			"acquisition": {
+				"method": "qualified-public-file",
+				"network_enabled": true,
+				"artifact_url": "https://thaqalayn.com/duas/ziyarat-warith",
+				"artifact_sha256": "98a6dc2a9ac96bcebbe69b95b2867d503a28f26119f05ff6c78a722641ce4ecb",
+				"parser_version": "thaqalayn-devotion-v1",
+				"artifact_bytes": 375026,
+				"acquired_at": "2026-12-06T02:06:53Z"
+			},
+			"rights": {
+				"license": "CC BY 4.0",
+				"terms_url": "https://thaqalayn.com/terms",
+				"evidence_urls": [
+					"https://thaqalayn.com/terms",
+					"https://thaqalayn.com/duas/ziyarat-warith",
+					"https://thaqalayn.com/robots.txt"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Terms dated 2026-10-01 license public library content including translations to the extent held by Stichting Thaqalayn.",
+					"Retain source, translator, exact grading attribution and licence. No endorsement.",
+					"Changes: extract source plain text fields and exact report-number/grade objects from a bounded public page; do not use AI summaries or inferred isnad/matn indices.",
+					"No API access; robots disallows /api/. Only this allowed public chapter page was acquired."
+				],
+				"attribution": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/ziyarat-warith. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-06",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "One complete individual Arabic devotional text; not the full conventional Sahifah or Mafatih.",
+				"expected_records": 1,
+				"claimed_records": null,
+				"observed_records": 1,
+				"complete": false
+			},
+			"blockers": [
+				"English translator and transliterator identities are not supplied in this public item; those fields are not admitted."
+			],
+			"book_ingestion": {
+				"collection_id": "ziyarat-warith",
+				"edition_id": "thaqalayn-ziyarat-warith-ar-20261206",
+				"language": "ar",
+				"version": "2026-12-05-public-snapshot",
+				"format": "thaqalayn-devotion-html",
+				"sha256": "98a6dc2a9ac96bcebbe69b95b2867d503a28f26119f05ff6c78a722641ce4ecb",
+				"bytes": 375026,
+				"max_bytes": 4194304,
+				"expected_records": 1,
+				"inventory_sha256": "cb65db3a5b79b7873692e4aa1c90cfa735ffdb7da30d2299503d8aae91dd7747",
+				"expected_chapters": 1,
+				"chapter_inventory_sha256": "cb65db3a5b79b7873692e4aa1c90cfa735ffdb7da30d2299503d8aae91dd7747",
+				"expected_volumes": 1,
+				"inventory_evidence": "Complete explicitly numbered source segments of this exact public item, not the full devotional collection.",
+				"conventions": "Arabic source segments preserved in source order with newlines; provider path is the locator. No conventional prayer numbering, occasion, repetitions, rewards or translation inferred.",
+				"notice": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/ziyarat-warith. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "",
+				"subject": "worship",
+				"arabic_title": "",
+				"editor": "",
+				"publication_date": ""
+			},
+			"book_work_id": "ziyarat-warith",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "thaqalayn-ziyrat-aale-yasin-ar",
+			"title": "Ziyarat Al Yasin",
+			"kind": "book",
+			"provider": "Stichting Thaqalayn",
+			"original_publisher": "Thaqalayn public digital library",
+			"authors": [
+				"Attributed devotional text; Thaqalayn digital source"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"Public devotional HTML with embedded original data"
+			],
+			"canonical_url": "https://thaqalayn.com/duas/ziyrat-aale-yasin",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "2026-12-05-public-snapshot",
+				"commit": null,
+				"revision_kind": "pinned-public-page"
+			},
+			"editions": [
+				{
+					"edition_id": "thaqalayn-ziyrat-aale-yasin-ar-20261206",
+					"title": "Ziyarat Al Yasin (Thaqalayn Arabic reference)",
+					"language": "ar",
+					"edition_statement": "Individually pinned public digital item; no independent devotional authentication",
+					"authors": [
+						"Attributed devotional text; Thaqalayn digital source"
+					],
+					"translators": [],
+					"publisher": "Thaqalayn public digital library",
+					"numbering_scheme": "Exact provider item and numbered source segments",
+					"human_review_status": "not-independently-assessed"
+				}
+			],
+			"acquisition": {
+				"method": "qualified-public-file",
+				"network_enabled": true,
+				"artifact_url": "https://thaqalayn.com/duas/ziyrat-aale-yasin",
+				"artifact_sha256": "0ec2599ed4042375bfda905cff0de52d549bac05b924b333959820874f9b8de0",
+				"parser_version": "thaqalayn-devotion-v1",
+				"artifact_bytes": 355500,
+				"acquired_at": "2026-12-06T02:06:55Z"
+			},
+			"rights": {
+				"license": "CC BY 4.0",
+				"terms_url": "https://thaqalayn.com/terms",
+				"evidence_urls": [
+					"https://thaqalayn.com/terms",
+					"https://thaqalayn.com/duas/ziyrat-aale-yasin",
+					"https://thaqalayn.com/robots.txt"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Terms dated 2026-10-01 license public library content including translations to the extent held by Stichting Thaqalayn.",
+					"Retain source, translator, exact grading attribution and licence. No endorsement.",
+					"Changes: extract source plain text fields and exact report-number/grade objects from a bounded public page; do not use AI summaries or inferred isnad/matn indices.",
+					"No API access; robots disallows /api/. Only this allowed public chapter page was acquired."
+				],
+				"attribution": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/ziyrat-aale-yasin. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-06",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "One complete individual Arabic devotional text; not the full conventional Sahifah or Mafatih.",
+				"expected_records": 1,
+				"claimed_records": null,
+				"observed_records": 1,
+				"complete": false
+			},
+			"blockers": [
+				"English translator and transliterator identities are not supplied in this public item; those fields are not admitted."
+			],
+			"book_ingestion": {
+				"collection_id": "ziyrat-aale-yasin",
+				"edition_id": "thaqalayn-ziyrat-aale-yasin-ar-20261206",
+				"language": "ar",
+				"version": "2026-12-05-public-snapshot",
+				"format": "thaqalayn-devotion-html",
+				"sha256": "0ec2599ed4042375bfda905cff0de52d549bac05b924b333959820874f9b8de0",
+				"bytes": 355500,
+				"max_bytes": 4194304,
+				"expected_records": 1,
+				"inventory_sha256": "62acc3a32e0b53ef2877f49d3c7e92b0a0b2fbafafe7d2fd489bbea3e79cfb96",
+				"expected_chapters": 1,
+				"chapter_inventory_sha256": "62acc3a32e0b53ef2877f49d3c7e92b0a0b2fbafafe7d2fd489bbea3e79cfb96",
+				"expected_volumes": 1,
+				"inventory_evidence": "Complete explicitly numbered source segments of this exact public item, not the full devotional collection.",
+				"conventions": "Arabic source segments preserved in source order with newlines; provider path is the locator. No conventional prayer numbering, occasion, repetitions, rewards or translation inferred.",
+				"notice": "Source: Stichting Thaqalayn, https://thaqalayn.com/duas/ziyrat-aale-yasin. CC BY 4.0. Changes: retain Arabic source segments in their original order joined by newlines; English, transliteration and unverified summaries are not admitted. No independent devotional authentication.",
+				"acquisition_qualified": true,
+				"coverage": "partial",
+				"author_id": "",
+				"subject": "worship",
+				"arabic_title": "",
+				"editor": "",
+				"publication_date": ""
+			},
+			"book_work_id": "ziyrat-aale-yasin",
+			"tradition": "imami"
+		},
+		{
+			"source_id": "openiti-imami-nihaya",
+			"title": "Al-Nihayah fi Mujarrad al-Fiqh wa-al-Fatawa",
+			"kind": "book",
+			"provider": "OpenITI",
+			"original_publisher": null,
+			"authors": [
+				"Shaykh al-Tusi"
+			],
+			"translators": [],
+			"languages": [
+				"ar"
+			],
+			"formats": [
+				"openiti-markdown"
+			],
+			"canonical_url": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0460ShaykhTusi/0460ShaykhTusi.Nihaya/0460ShaykhTusi.Nihaya.Shia000041-ara1",
+			"status": "conditional",
+			"enabled": false,
+			"upstream": {
+				"version": "v2025.1.9",
+				"commit": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+				"revision_kind": "git-commit"
+			},
+			"editions": [
+				{
+					"edition_id": "openiti-imami-nihaya-shia000041",
+					"title": "Al-Nihayah fi Mujarrad al-Fiqh wa-al-Fatawa (OpenITI cleaned reference)",
+					"language": "ar",
+					"edition_statement": "Exact cleaned OpenITI 0460ShaykhTusi.Nihaya.Shia000041-ara1; not a current marja manual",
+					"authors": [
+						"Shaykh al-Tusi"
+					],
+					"translators": [],
+					"publisher": null,
+					"numbering_scheme": "OpenITI digital markers",
+					"human_review_status": "not-independently-assessed",
+					"upstream_edition": "0460ShaykhTusi.Nihaya.Shia000041-ara1"
+				}
+			],
+			"acquisition": {
+				"method": "pinned-local-file",
+				"network_enabled": false,
+				"artifact_url": "https://raw.githubusercontent.com/OpenITI/RELEASE/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0460ShaykhTusi/0460ShaykhTusi.Nihaya/0460ShaykhTusi.Nihaya.Shia000041-ara1",
+				"artifact_sha256": "cb40553112fda6c007a9d913727f7c97ee61172eacb68aabf9ba1f1b2990d08e",
+				"parser_version": "openiti-v3",
+				"artifact_bytes": 1366689,
+				"acquired_at": "2026-12-06T02:08:46Z"
+			},
+			"rights": {
+				"license": "CC BY-NC-SA 4.0, OpenITI cleaned artifact",
+				"terms_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+				"evidence_urls": [
+					"https://openiti.org/documentation/",
+					"https://creativecommons.org/licenses/by-nc-sa/4.0/",
+					"https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0460ShaykhTusi/0460ShaykhTusi.Nihaya/0460ShaykhTusi.Nihaya.Shia000041-ara1.yml"
+				],
+				"permissions": {
+					"fetch": "allow",
+					"store": "allow",
+					"index": "allow",
+					"display": "allow",
+					"export": "allow",
+					"redistribute": "allow"
+				},
+				"conditions": [
+					"Noncommercial use",
+					"Attribute exact OpenITI URI, release commit and cleaning metadata",
+					"Share adapted corpus text under CC BY-NC-SA 4.0",
+					"Source-faithful digital reference only; print provenance limitations must be displayed"
+				],
+				"attribution": "Shaykh al-Tusi, Al-Nihayah; OpenITI RELEASE cfc4157a3cf2054c0888f133970a4eaa3e22e58c, 0460ShaykhTusi.Nihaya.Shia000041-ara1. CC BY-NC-SA 4.0. Upstream cleaned digital transcription; modern paratext removed upstream. Historical Twelver jurisprudence, not a current ruling of al-Sistani."
+			},
+			"verification": {
+				"metadata_reviewed_at": "2026-12-06",
+				"body_verified": false,
+				"owner_admitted": false,
+				"reviewer": null
+			},
+			"coverage": {
+				"target": "Exact cleaned historical Twelver fiqh text; no current ruling classifications or marja attribution are inferred.",
+				"expected_records": 4223,
+				"claimed_records": null,
+				"observed_records": 4223,
+				"complete": false
+			},
+			"blockers": [],
+			"book_ingestion": {
+				"collection_id": "al-nihaya",
+				"edition_id": "openiti-imami-nihaya-shia000041",
+				"language": "ar",
+				"version": "v2025.1.9",
+				"format": "openiti-markdown",
+				"sha256": "cb40553112fda6c007a9d913727f7c97ee61172eacb68aabf9ba1f1b2990d08e",
+				"bytes": 1366689,
+				"max_bytes": 33554432,
+				"expected_records": 4223,
+				"inventory_sha256": "6cf492575e81e71d87a1cee937fb1e6b300bd990ccf6811c8aba7ef4fb4bed5d",
+				"expected_chapters": 1,
+				"chapter_inventory_sha256": "9e2ec912af5dff2a72300863864fc4da04e81999339d9fac5c7590ba8a3f4e11",
+				"expected_volumes": 1,
+				"corpus_uri": "0460ShaykhTusi.Nihaya.Shia000041-ara1",
+				"inventory_evidence": "Exact cleaned OpenITI artifact and corresponding YAML; inventories derived by the pinned parser.",
+				"conventions": "Digital source headings and locators; no independently verified print pagination. Upstream removed paratext; YAML print bibliography placeholders remain unresolved.",
+				"notice": "Shaykh al-Tusi, Al-Nihayah; OpenITI RELEASE cfc4157a3cf2054c0888f133970a4eaa3e22e58c, 0460ShaykhTusi.Nihaya.Shia000041-ara1. CC BY-NC-SA 4.0. Upstream cleaned digital transcription; modern paratext removed upstream. Historical Twelver jurisprudence, not a current ruling of al-Sistani.",
+				"acquisition_qualified": true,
+				"coverage": "complete",
+				"author_id": "al-tusi",
+				"subject": "fiqh",
+				"openiti_profile": "imami-2026-v3",
+				"arabic_title": "النهاية في مجرد الفقه والفتاوى"
+			},
+			"book_work_id": "al-nihaya",
 			"tradition": "imami"
 		}
 	]

@@ -16,7 +16,7 @@ import (
 )
 
 func (s *Store) verifyHadith(ctx context.Context) error {
-	rows, err := s.db.QueryContext(ctx, `SELECT id FROM import_runs WHERE parser_version IN('hadith-jsonl-v1','dua-jsonl-v1','book-jsonl-v1','openiti-v1','openiti-v2','openiti-v3','writing-jsonl-v1') AND state='published'`)
+	rows, err := s.db.QueryContext(ctx, `SELECT id FROM import_runs WHERE parser_version IN('hadith-jsonl-v1','thaqalayn-html-v1','thaqalayn-volume-v1','original-pdf-v1','thaqalayn-devotion-v1','dua-jsonl-v1','book-jsonl-v1','openiti-v1','openiti-v2','openiti-v3','openiti-v4','writing-jsonl-v1') AND state='published'`)
 	if err != nil {
 		return err
 	}

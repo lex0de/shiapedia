@@ -30,7 +30,7 @@ type ReferenceEvidence struct {
 // ReferenceBasis checks edition-specific evidence. It never grants rights or creates a human review.
 func ReferenceBasis(run ImportRun, source catalog.Source) (ReferenceEvidence, error) {
 	var out ReferenceEvidence
-	if run.Synthetic || !source.EditoriallyEligible() || source.Tradition != "imami" || (source.Book == nil && source.Quran == nil) ||
+	if run.Synthetic || !source.EditoriallyEligible() || source.Tradition != "imami" || (source.Book == nil && source.Quran == nil && source.Hadith == nil) ||
 		!source.Rights.Permissions.Allows("fetch", "store", "index", "display") || !source.CanStage() ||
 		run.SourceID != source.ID || mustJSON(run.Specification) != mustJSON(source) || ingest.Hash([]byte(run.Report)) != run.ReportSHA256 {
 		return out, fmt.Errorf("%w: exact Twelver edition, rights and source-fidelity evidence required", ingest.ErrPermission)
@@ -47,7 +47,7 @@ func ReferenceBasis(run ImportRun, source catalog.Source) (ReferenceEvidence, er
 		if e.Source != source.ID {
 			continue
 		}
-		if ingest.Hash([]byte(mustJSON(source))) != e.SpecificationSHA256 || !report.Valid || (source.Book != nil && (report.Book == nil || report.Book.InventorySHA256 != e.Inventory)) || report.Records != e.Records || run.ArtifactSHA256 != e.Artifact || run.ParserVersion != e.Parser ||
+		if ingest.Hash([]byte(mustJSON(source))) != e.SpecificationSHA256 || !report.Valid || (source.Book != nil && (report.Book == nil || report.Book.InventorySHA256 != e.Inventory)) || source.Hadith != nil && (report.Hadith == nil || report.Hadith.InventorySHA256 != e.Inventory) || report.Records != e.Records || run.ArtifactSHA256 != e.Artifact || run.ParserVersion != e.Parser ||
 			report.DatasetSHA256 != e.Dataset || report.FrontMatterSHA256 != e.Header ||
 			ingest.Hash([]byte(e.Metadata)) != e.MetadataSHA256 || e.Limitations == "" {
 			return out, fmt.Errorf("%w: edition differs from the pinned source-fidelity evidence", ingest.ErrIntegrity)
@@ -143,6 +143,9 @@ func ReferenceLabel(source catalog.Source) string {
 	for _, e := range entries {
 		hash, _, _ := source.ArtifactPins()
 		if e.Source == source.ID && e.Artifact == hash {
+			if source.Book != nil && source.Book.Document != nil {
+				return "Unchanged original electronic reference. Exact artifact checksum and navigation validated. No structured quotation extraction. Scholarly authentication: not independently assessed. " + e.Limitations
+			}
 			return "Source-faithful digital reference. Text reproduction: structurally validated. Scholarly authentication: not independently assessed. " + e.Limitations
 		}
 	}

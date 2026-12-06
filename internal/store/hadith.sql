@@ -56,7 +56,7 @@ SELECT scheme,original FROM hadith_numbers WHERE version_id=? ORDER BY scheme,or
 -- name: hadith-components
 SELECT p.original,p.language,h.role,h.source_id,h.export='allow' AND v.can_export AND EXISTS (
 	SELECT 1 FROM rights_grants hg WHERE hg.source_id=h.source_id AND hg.edition_id IS NULL AND hg.export='allow'
-	),coalesce(g.scholar,''),coalesce(g.work,''),coalesce(g.reference,''),coalesce(g.assertion_revision,''),coalesce(g.qualification,''),coalesce(g.verification,''),coalesce(json_extract(he.original_record,'$.passages['||p.ordinal||'].grading_edition'),'')
+	),coalesce(g.scholar,json_extract(he.original_record,'$.passages['||p.ordinal||'].scholar'),''),coalesce(g.work,''),coalesce(g.reference,json_extract(he.original_record,'$.passages['||p.ordinal||'].reference'),''),coalesce(g.assertion_revision,''),coalesce(g.qualification,''),coalesce(g.verification,''),coalesce(json_extract(he.original_record,'$.passages['||p.ordinal||'].grading_edition'),'')
 FROM permitted_passages p JOIN permitted_versions v ON v.id=p.version_id JOIN hadith_entries he ON he.version_id=v.id JOIN hadith_components h ON h.passage_id=p.id LEFT JOIN grade_assertions g ON g.passage_id=p.id
 WHERE p.version_id=? ORDER BY p.ordinal;
 -- name: hadith-related

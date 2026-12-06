@@ -55,6 +55,7 @@ func TestImamiReferenceWorkOwnership(t *testing.T) {
 		{"Nahj al-Balaghah letter 53", "letter", "nahj-al-balaghah"},
 		{"Sahifa Sajjadiyya 20", "supplication", "sahifa-sajjadiyya"},
 		{"Al-Mizan 2:255", "tafsir", "al-mizan"},
+		{"Al-Tibyan 2:255", "tafsir", "al-tibyan"},
 		{"Sistani ruling 1", "ruling", "islamic-laws-sistani"},
 	} {
 		r, ok := imamiReference(tc.input)

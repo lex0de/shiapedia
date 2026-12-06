@@ -32,6 +32,7 @@ type evidenceView struct {
 	Results       []evidenceCard
 	Facets        []evidenceFacet
 	Attempted     bool
+	LimitReached  bool
 }
 
 type evidenceNotice struct{ ID, Text string }
@@ -253,6 +254,7 @@ func (s *site) loadEvidence(r *http.Request, values url.Values, links []store.Ex
 		if err != nil {
 			return err
 		}
+		v.LimitReached = res.LimitReached
 		seenNotices := map[string]bool{}
 		sourceNotices := map[string]string{}
 		for _, source := range s.registry.Sources {

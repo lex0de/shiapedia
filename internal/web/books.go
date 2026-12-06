@@ -172,6 +172,10 @@ func (s *site) bookRoute(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	v.Edition = parts[2]
+	if len(parts) == 4 && parts[3] == "original" {
+		s.publicationRoute(w, r, v.Book.ID, v.Edition, params.Get("version"))
+		return
+	}
 	mode := params.Get("reading")
 	if !slices.Contains([]string{"", "arabic", "english", "persian", "stacked", "side-by-side"}, mode) {
 		s.error(w, r, 400, "Unknown reading layout.")
@@ -281,7 +285,7 @@ func (s *site) bookRoute(w http.ResponseWriter, r *http.Request) {
 				exportable = false
 			}
 		}
-		if exportable {
+		if exportable && record.Source.Book.Document == nil {
 			card.Copy = strings.Join(permitted, "\n\n") + "\n\n" + card.Citation + "\n" + record.Source.Book.Notice
 		}
 		v.Export = v.Export && exportable
@@ -333,6 +337,25 @@ func (s *site) scholarlyReference(r *http.Request, q, edition string) (*scholarl
 		}
 		v.Resolved = true
 		path := "/books/" + b.ID
+		if ref.Volume != "" && ref.Page == "" && ref.Section == "" {
+			eds, err := s.store.BookEditions(ctx, b.ID)
+			if err != nil {
+				return nil, err
+			}
+			for _, ed := range eds {
+				if ref.Edition != "" && ed.ID != ref.Edition {
+					continue
+				}
+				_, vols, err := s.store.BookContents(ctx, b.ID, ed.ID)
+				if err != nil {
+					return nil, err
+				}
+				if slices.Contains(vols, ref.Volume) {
+					v.Choices = append(v.Choices, scholarlyChoice{b.Title + " · volume " + ref.Volume + " · " + ed.Title, path + "/" + ed.ID + "/volumes/" + ref.Volume})
+				}
+			}
+			continue
+		}
 		if ref.Page == "" && ref.Section == "" {
 			if ref.Edition != "" {
 				path += "/" + url.PathEscape(ref.Edition)

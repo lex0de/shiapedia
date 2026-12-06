@@ -35,9 +35,11 @@ var specificLocator = regexp.MustCompile(`^(nahj al-balagha[h]?|sahifa sajjadiyy
 
 func imamiReference(input string) (specialReference, bool) {
 	v := strings.TrimSpace(search.Normalize(input))
-	if strings.HasPrefix(v, "al-mizan ") {
-		ref, ok, err := quran.Resolve(strings.TrimPrefix(v, "al-mizan "))
-		return specialReference{Kind: "tafsir", Work: "al-mizan", Surah: ref.Surah, Ayah: ref.First}, ok && err == nil && ref.First > 0 && ref.First == ref.Last
+	for _, work := range []string{"al-mizan", "al-tibyan"} {
+		if strings.HasPrefix(v, work+" ") {
+			ref, ok, err := quran.Resolve(strings.TrimPrefix(v, work+" "))
+			return specialReference{Kind: "tafsir", Work: work, Surah: ref.Surah, Ayah: ref.First}, ok && err == nil && ref.First > 0 && ref.First == ref.Last
+		}
 	}
 	m := specificLocator.FindStringSubmatch(v)
 	if m == nil {
@@ -124,7 +126,7 @@ func (s *site) imamiRoute(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		p.Title = map[string]string{"tafsir": "Quran and Tafsir", "fiqh": "Ja'fari Jurisprudence", "ziyarat": "Ziyarat", "devotions": "Duas and Devotional Occasions", "nahj-al-balaghah": "Nahj al-Balaghah"}[parts[0]]
-		works := map[string][]string{"devotions": {"sahifa-sajjadiyya", "sahifa-sajjadiyya-jamiah", "mafatih-al-jinan"}, "nahj-al-balaghah": {"nahj-al-balaghah"}, "tafsir": {"al-mizan", "majma-al-bayan", "al-tibyan"}}[parts[0]]
+		works := map[string][]string{"devotions": {"sahifa-sajjadiyya", "sahifa-sajjadiyya-jamiah", "mafatih-al-jinan"}, "nahj-al-balaghah": {"nahj-al-balaghah"}, "tafsir": {"al-mizan", "majma-al-bayan", "al-tibyan"}, "fiqh": {"al-nihaya"}}[parts[0]]
 		v.ReferenceBooks, err = s.store.ReferenceBooks(r.Context(), works)
 		if err != nil {
 			s.error(w, r, 503, "Reference editions unavailable.")

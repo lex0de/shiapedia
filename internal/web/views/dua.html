@@ -12,7 +12,7 @@
 		{{if and .Cards .Printable}}<a href="{{.PrintURL}}">Printable reading view</a>{{end}}
 	</form>
 	{{range $i,$r := .Cards}}<article class="dua-record text-{{$.Dua.Size}}">
-		<header><span class="eyebrow">{{.Kind}} · {{.Language}}</span><h2><a href="{{.Path}}">{{.Title}} · {{.Locator}}</a></h2>
+		<button type="button" class="save-reference" data-save-reference="{{.Path}}" data-reference-label="{{.Title}} · {{.Locator}}" hidden>Save devotional reference</button><header><span class="eyebrow">{{.Kind}} · {{.Language}}</span><h2><a href="{{.Path}}">{{.Title}} · {{.Locator}}</a></h2>
 		<p><a href="/duas/{{.Collection}}/{{.Edition}}/chapters/{{.Chapter}}"><bdi lang="ar">{{.ArabicChapter}}</bdi> {{.EnglishChapter}}</a></p></header>
 		{{range .Texts}}<section class="dua-passage {{if not .CanExport}}no-export{{end}}"><h3>{{.Role}}</h3>
 		<p class="original" lang="{{.Language}}" dir="{{direction .Language}}">{{.Text}}</p>
@@ -32,7 +32,8 @@
 	{{else if .Chapters}}<h2>Chapters</h2><ol>{{range .Chapters}}<li><a href="/duas/{{$.Dua.Selection.Collection}}/{{$.Dua.Selection.Edition}}/chapters/{{.ID}}">{{.Number}} · <bdi lang="ar">{{.Arabic}}</bdi> {{.English}}</a></li>{{end}}</ol>
 	{{else}}
 	<p>Each devotional edition preserves its own attribution, translation, occasions and repetition instructions. Popularity is not a grading assertion.</p><p><a href="/ziyarat">Ziyarat</a> · <a href="/devotions">Source-attested occasions</a></p>
-	<h2>Local editions</h2>{{range .Editions}}<p><a href="/duas/{{.Collection}}/{{.ID}}">{{.Title}}</a> · {{.Language}} · {{.Count}} records · {{.Coverage}} · <a href="/sources/{{.Source}}">Source</a></p>{{else}}<p>Arabic, English and transliteration editions await source qualification and review.</p>{{end}}
+	{{if .References}}<h2>Admitted individual supplications</h2><p>Read each exact source edition independently. Translation availability, devotional occasions and repetition counts are not inferred.</p>{{range .References}}<p><a href="/documents/{{.Document}}/versions/{{.Version}}">{{.Title}}</a> · {{.Language}} · {{.Edition}} · source locator {{.Locator}}</p>{{end}}<p><a href="/ziyarat">Read admitted ziyarat</a></p>{{end}}
+	<h2>Structured devotional collections</h2>{{range .Editions}}<p><a href="/duas/{{.Collection}}/{{.ID}}">{{.Title}}</a> · {{.Language}} · {{.Count}} records · {{.Coverage}} · <a href="/sources/{{.Source}}">Source</a></p>{{else}}<p>No complete structured devotional collection is installed. Individual reference texts, where admitted, are listed separately.</p>{{end}}
 	<h2>Daily adhkar</h2><ul>{{range .Daily}}<li><a href="/adhkar/{{.}}">{{.}}</a></li>{{end}}</ul>
 	{{if .Topics}}<h2>Available contexts</h2><ul>{{range .Topics}}<li><a href="/duas/topics/{{.}}">{{.}}</a></li>{{end}}</ul>{{end}}
 	{{end}}{{end}}

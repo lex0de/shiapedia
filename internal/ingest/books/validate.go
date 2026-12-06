@@ -178,7 +178,11 @@ func validate(ctx context.Context, r io.Reader, s catalog.Source, head func(hadi
 	scanner := bufio.NewScanner(limit)
 	scanner.Buffer(make([]byte, 4096), 1<<20)
 	var err error
-	if spec.Format == "openiti-markdown" {
+	if spec.Format == "thaqalayn-devotion-html" {
+		err = devotion(ctx, limit, s, acceptHeader, acceptRecord)
+	} else if spec.Format == "original-pdf" {
+		err = publication(ctx, limit, s, acceptHeader, acceptRecord)
+	} else if spec.Format == "openiti-markdown" {
 		err = openITI(ctx, scanner, s, acceptHeader, acceptRecord)
 	} else {
 		err = jsonLines(ctx, scanner, acceptHeader, acceptRecord)

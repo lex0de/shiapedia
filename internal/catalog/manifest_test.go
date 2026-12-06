@@ -17,7 +17,7 @@ func TestRegistry(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if r.Revision != 12 || len(r.Sources) != 86 {
+	if r.Revision != 13 || len(r.Sources) != 103 {
 		t.Fatalf("unexpected revision %d with %d sources", r.Revision, len(r.Sources))
 	}
 	for _, s := range r.Sources {

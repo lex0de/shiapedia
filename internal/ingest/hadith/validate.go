@@ -168,7 +168,7 @@ func Validate(ctx context.Context, r io.Reader, spec *catalog.HadithSource, sour
 			if !isDua && ordinal == 0 && p.Role != "continuous" && p.Role != "isnad" && p.Role != "matn" {
 				return report, fmt.Errorf("first passage must be source-identified report text")
 			}
-			if p.Text == "" || len(p.Text) > 256<<10 || p.SourceID != source || (p.Language != spec.Language && (!isDua || ordinal == 0 || p.Language != "en" && p.Language != "fa" && p.Language != "ar" && p.Language != "ar-Latn")) || p.Permissions.Validate() != nil || !p.Permissions.Allows("fetch", "store") {
+			if p.Text == "" || len(p.Text) > 256<<10 || p.SourceID != source || (p.Language != spec.Language && !(p.Role == "note" && (p.Language == "ar" || p.Language == "en" || p.Language == "fa")) && (!isDua || ordinal == 0 || p.Language != "en" && p.Language != "fa" && p.Language != "ar" && p.Language != "ar-Latn")) || p.Permissions.Validate() != nil || !p.Permissions.Allows("fetch", "store") {
 				return report, fmt.Errorf("component provenance/permissions invalid")
 			}
 			if isDua {

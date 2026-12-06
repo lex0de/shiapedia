@@ -131,6 +131,14 @@ func TestInvestigatedReferenceSpecificationsRemainExact(t *testing.T) {
 		t.Fatal(err)
 	}
 	seen := map[string]bool{}
+	var scholars []struct{ ID string }
+	if err := json.Unmarshal(imamiCatalogue, &scholars); err != nil {
+		t.Fatal(err)
+	}
+	knownAuthors := map[string]bool{}
+	for _, scholar := range scholars {
+		knownAuthors[scholar.ID] = true
+	}
 	for _, e := range evidence {
 		if seen[e.Source] || e.Records < 1 || ingest.Hash([]byte(e.Metadata)) != e.MetadataSHA256 {
 			t.Fatal("invalid edition evidence", e.Source)
@@ -140,6 +148,9 @@ func TestInvestigatedReferenceSpecificationsRemainExact(t *testing.T) {
 		for _, source := range r.Sources {
 			if source.ID == e.Source {
 				found = true
+				if source.Book != nil && source.Book.AuthorID != "" && !knownAuthors[source.Book.AuthorID] {
+					t.Fatal("reference author identity is absent from the established registry", e.Source, source.Book.AuthorID)
+				}
 				if !source.EditoriallyEligible() || !source.Rights.Permissions.Allows("fetch", "store", "index", "display") || ingest.Hash([]byte(mustJSON(source))) != e.SpecificationSHA256 {
 					t.Fatal("source changed without individual fidelity qualification", e.Source)
 				}

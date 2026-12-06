@@ -44,8 +44,9 @@ type graphicalAdmin struct {
 }
 
 type graphicalAcquisition struct {
-	ID, Title, License string
-	Bytes              int64
+	ID, Title, License  string
+	Bytes               int64
+	English, Devotional bool
 }
 
 type graphicalSource struct {
@@ -161,7 +162,7 @@ func (a *graphicalAdmin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			if source.Rights.License != nil {
 				license = *source.Rights.License
 			}
-			p.Plan = append(p.Plan, graphicalAcquisition{source.ID, source.Title, license, n})
+			p.Plan = append(p.Plan, graphicalAcquisition{source.ID, source.Title, license, n, slices.Contains(source.Languages, "en"), sourceSelected(source, options{corpus: "devotional"})})
 			p.PlanBytes += n
 		}
 		if source.CatalogueEligible() && p.Filter != "historical" || !source.CatalogueEligible() && p.Filter == "historical" {
@@ -179,6 +180,7 @@ func (a *graphicalAdmin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		p.Message = a.action(ctx, r, &p)
 	}
 	referenceReady := map[string]bool{}
+	var libraryStatus store.LibraryStatus
 	s, err := store.Open(ctx, a.cfg.DataDir, false, false)
 	if err != nil {
 		p.Message += " Library unavailable: " + err.Error()
@@ -207,6 +209,7 @@ func (a *graphicalAdmin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		if err == nil {
 			if status, e := s.Status(ctx, a.registry); e == nil {
+				libraryStatus = status
 				b, _ := json.MarshalIndent(status, "", "  ")
 				p.Status = string(b)
 			} else {
@@ -260,6 +263,12 @@ func (a *graphicalAdmin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		keep := p.Filter == "" || p.Filter == "historical" || p.Filter == row.State
 		switch p.Filter {
+		case "original-document":
+			keep = source.Book != nil && source.Book.Document != nil
+		case "partial":
+			keep = source.LocalEdition() != nil && source.LocalEdition().Coverage == "partial"
+		case "book-reference-only":
+			keep = source.Book != nil && slices.Contains([]string{"al-kafi", "al-faqih", "al-istibsar", "tahdhib-al-ahkam", "nahj-al-balaghah"}, source.Book.CollectionID) && source.Book.Format == "openiti-markdown"
 		case "acquired":
 			keep = row.Acquired
 		case "awaiting-validation":
@@ -276,7 +285,7 @@ func (a *graphicalAdmin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			}
 			keep = source.Book != nil && !slices.Contains(source.Languages, language)
 			for _, peer := range a.registry.Sources {
-				if peer.EditoriallyEligible() && sourceWork(peer) == sourceWork(source) && slices.Contains(peer.Languages, language) && ingest.CheckSource(peer) == nil {
+				if peer.EditoriallyEligible() && sourceWork(peer) == sourceWork(source) && slices.Contains(peer.Languages, language) && completeReadableCounterpart(peer, libraryStatus) {
 					keep = false
 				}
 			}
@@ -322,6 +331,17 @@ func (a *graphicalAdmin) action(ctx context.Context, r *http.Request, p *graphic
 		var out bytes.Buffer
 		t := terminal{ctx, bufio.NewScanner(strings.NewReader(required + "\n")), &out}
 		o := options{command: "sources " + action, position: 1, ordinal: -1}
+		if action == "acquire-eligible" {
+			switch r.PostForm.Get("batch-scope") {
+			case "", "all":
+			case "english":
+				o.language = "en"
+			case "devotional":
+				o.corpus = "devotional"
+			default:
+				return "Choose a displayed acquisition scope."
+			}
+		}
 		if action == "publish-references" {
 			o.typed = required
 		}

@@ -43,11 +43,18 @@ type BookLink struct {
 
 func (s Source) validateBook() error {
 	b := s.Book
+	if b.Document != nil {
+		if b.Format != "original-pdf" || b.Document.Validate() != nil {
+			return fmt.Errorf("invalid original publication")
+		}
+	} else if b.Format == "original-pdf" {
+		return fmt.Errorf("missing original publication inventory")
+	}
 	if s.Kind != "book" || b.Volumes < 1 || b.Volumes > 500 || b.ExpectedChapters < 1 || b.ExpectedChapters > 5000 ||
 		!validHash(b.ChapterInventory) || b.Language == "en" && len(s.Translators) == 0 || len(b.WorkLinks) > 32 {
 		return fmt.Errorf("invalid book qualification")
 	}
-	if b.OpenITIProfile != "" && (b.Format != "openiti-markdown" || b.OpenITIProfile != "preserve-inline-bars" && b.OpenITIProfile != "imami-2026-v2" && b.OpenITIProfile != "imami-2026-v3") {
+	if b.OpenITIProfile != "" && (b.Format != "openiti-markdown" || b.OpenITIProfile != "preserve-inline-bars" && b.OpenITIProfile != "imami-2026-v2" && b.OpenITIProfile != "imami-2026-v3" && b.OpenITIProfile != "imami-2026-v4") {
 		return fmt.Errorf("unsupported OpenITI profile")
 	}
 	if b.AuthorID != "" && !ValidID(b.AuthorID) || b.Subject != "" && !ValidID(b.Subject) {

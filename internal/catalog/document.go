@@ -24,9 +24,10 @@ type Passage struct{ Original, Language, Role string }
 
 // Page has stable identity ordering, a bounded page size and a generation cursor.
 type Page struct {
-	Documents  []Document
-	Next       string
-	Generation int64
+	Documents    []Document
+	Next         string
+	Generation   int64
+	LimitReached bool
 }
 
 // Excerpt returns a contiguous prefix of original text, never normalized text.

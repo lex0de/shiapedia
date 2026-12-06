@@ -10,6 +10,8 @@ import (
 	"github.com/lex0de/shiapedia/internal/search"
 )
 
+var volumeOnly = regexp.MustCompile(`^(.+?),? +(volume|vol[.]?|المجلد|مجلد) +([0-9]{1,3})$`)
+
 var numbered = regexp.MustCompile(`^(.+?) +([0-9]{1,9}) *[/:] *([0-9]{1,9}[a-z]?)$`)
 var sectioned = regexp.MustCompile(`^(.+?) +section +([a-z0-9][a-z0-9-]{0,150})$`)
 
@@ -21,6 +23,9 @@ type QueryReference struct {
 // ParseReference separates exact title aliases from print and section locators.
 func ParseReference(input string) QueryReference {
 	r := QueryReference{Title: strings.Join(strings.Fields(search.Normalize(input)), " ")}
+	if m := volumeOnly.FindStringSubmatch(r.Title); m != nil {
+		r.Title, r.Volume = strings.TrimSuffix(m[1], ","), m[3]
+	}
 	if m := numbered.FindStringSubmatch(r.Title); m != nil {
 		r.Title, r.Volume, r.Page = m[1], m[2], m[3]
 	}

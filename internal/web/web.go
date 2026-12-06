@@ -158,7 +158,7 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	if strings.HasPrefix(r.URL.Path, "/static/") {
 		name := strings.TrimPrefix(r.URL.Path, "/")
-		if name != "static/favicon.svg" && name != "static/dossiers.css" && name != "static/evidence.css" && name != "static/books.css" && name != "static/dua.css" && name != "static/style.css" && name != "static/quran.css" && name != "static/hadith.css" && name != "static/citation.js" {
+		if name != "static/favicon.svg" && name != "static/dossiers.css" && name != "static/evidence.css" && name != "static/books.css" && name != "static/dua.css" && name != "static/style.css" && name != "static/quran.css" && name != "static/hadith.css" && name != "static/citation.js" && name != "static/reader.js" {
 			s.error(w, r, 404, "This asset is not available.")
 			return
 		}

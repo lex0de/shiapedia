@@ -12,6 +12,7 @@ import (
 // LocalSource pins a single independently qualified edition and its inventory.
 // JSONL is an explicit local export contract, not a claim to a provider API.
 type LocalSource struct {
+	Document            *OriginalPublication `json:"original_document,omitempty"`
 	WritingContributors []WritingContributor `json:"writing_contributors,omitempty"`
 	AuthorID            string               `json:"author_id,omitempty"`
 	ArabicTitle         string               `json:"arabic_title,omitempty"`
@@ -71,7 +72,16 @@ func (s Source) LocalParser() string {
 		return "writing-jsonl-v1"
 	}
 	if s.Book != nil {
+		if s.Book.Format == "thaqalayn-devotion-html" {
+			return "thaqalayn-devotion-v1"
+		}
+		if s.Book.Format == "original-pdf" {
+			return "original-pdf-v1"
+		}
 		if s.Book.Format == "openiti-markdown" {
+			if s.Book.OpenITIProfile == "imami-2026-v4" {
+				return "openiti-v4"
+			}
 			if s.Book.OpenITIProfile == "imami-2026-v3" {
 				return "openiti-v3"
 			}
@@ -85,11 +95,17 @@ func (s Source) LocalParser() string {
 	if s.Dua != nil {
 		return "dua-jsonl-v1"
 	}
+	if s.Hadith != nil && s.Hadith.Format == "thaqalayn-volume-zip" {
+		return "thaqalayn-volume-v1"
+	}
+	if s.Hadith != nil && s.Hadith.Format == "thaqalayn-chapter-html" {
+		return "thaqalayn-html-v1"
+	}
 	return "hadith-jsonl-v1"
 }
 func (s Source) canStageLocal() bool {
 	h := s.LocalEdition()
-	return h != nil && h.Qualified && (s.Status == "conditional" || s.Status == "approved") && s.Rights.Permissions.Allows("fetch", "store") && ValidID(h.CollectionID) && ValidID(h.EditionID) && len(h.EditionID) <= 80 && h.Version != "" && validHash(h.SHA256) && validHash(h.InventorySHA256) && h.Bytes > 0 && h.Bytes <= h.MaxBytes && h.MaxBytes <= 256<<20 && h.ExpectedRecords > 0 && h.ExpectedRecords <= 100000 && (h.Format == "salafipedia-"+s.LocalParser() || s.Book != nil && h.Format == "openiti-markdown" && h.Language == "ar" && h.CorpusURI != "") && (h.Language == "ar" || h.Language == "en" || h.Language == "fa" || s.Dua != nil && h.Language == "ar-Latn") && h.Conventions != "" && h.Notice != "" && h.InventoryEvidence != "" && (h.Coverage == "partial" || h.Coverage == "complete")
+	return h != nil && h.Qualified && (s.Status == "conditional" || s.Status == "approved") && s.Rights.Permissions.Allows("fetch", "store") && ValidID(h.CollectionID) && ValidID(h.EditionID) && len(h.EditionID) <= 80 && h.Version != "" && validHash(h.SHA256) && validHash(h.InventorySHA256) && h.Bytes > 0 && h.Bytes <= h.MaxBytes && h.MaxBytes <= 256<<20 && h.ExpectedRecords > 0 && h.ExpectedRecords <= 100000 && (h.Format == "thaqalayn-volume-zip" && s.Hadith != nil || h.Format == "thaqalayn-devotion-html" && s.Book != nil && h.Language == "ar" || h.Format == "original-pdf" && s.Book != nil && h.Document != nil || h.Format == "thaqalayn-chapter-html" && s.Hadith != nil || h.Format == "salafipedia-"+s.LocalParser() || s.Book != nil && h.Format == "openiti-markdown" && h.Language == "ar" && h.CorpusURI != "") && (h.Language == "ar" || h.Language == "en" || h.Language == "fa" || s.Dua != nil && h.Language == "ar-Latn") && h.Conventions != "" && h.Notice != "" && h.InventoryEvidence != "" && (h.Coverage == "partial" || h.Coverage == "complete")
 }
 func (s Source) validateLocal() error {
 	h := s.LocalEdition()
@@ -105,7 +121,7 @@ func (s Source) validateLocal() error {
 	if s.Dua != nil && (s.Kind != "dua" || h.ExpectedChapters < 1 || h.ExpectedChapters > 5000 || !validHash(h.ChapterInventory) || h.Language == "en" && len(s.Translators) == 0 || h.Language == "ar-Latn" && strings.TrimSpace(h.Transliterator) == "") {
 		return fmt.Errorf("unknown dua edition or missing contributor")
 	}
-	_, openITI := s.OpenITIArtifactURL()
+	_, openITI := s.QualifiedArtifactURL()
 	if h.Synthetic || !s.CanStage() || s.Acquisition.Network && !openITI || s.Acquisition.Hash == nil || *s.Acquisition.Hash != h.SHA256 || s.Acquisition.Parser == nil || *s.Acquisition.Parser != s.LocalParser() || len(s.Rights.Evidence) == 0 || len(s.Authors) == 0 {
 		return fmt.Errorf("invalid local edition qualification: %s", s.ID)
 	}

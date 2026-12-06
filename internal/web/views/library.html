@@ -16,6 +16,7 @@
 	{{if .Quran}}<link rel="stylesheet" href="/static/quran.css">{{end}}
 	{{if .Hadith}}<link rel="stylesheet" href="/static/hadith.css">{{end}}
 	<script src="/static/citation.js" defer></script>
+	<script src="/static/reader.js" defer></script>
 </head>
 <body>
 	<a class="skip" href="#main">Skip to content</a>
@@ -49,6 +50,8 @@
 	</nav>
 	{{if .Synthetic}}<aside class="development"><strong>Synthetic development library.</strong> All local reading samples, authors and editions are invented. This database cannot admit production religious editions.</aside>{{end}}
 	<main id="main" tabindex="-1">
+	<details id="local-reading-controls" class="reading-tools" hidden><summary>Reading preferences and saved references</summary><div class="reader-controls"><label>Theme<select id="reading-theme"><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Text size<select id="reading-size"><option value="normal">Normal</option><option value="large">Large</option><option value="extra">Extra large</option></select></label><label>Reading width<select id="reading-width"><option value="normal">Normal</option><option value="wide">Wide</option></select></label></div><p>Save a specific reading unit using its bookmark button. Original text is never stored in browser preferences. Reopening a reference applies current source permissions.</p><ul id="saved-references"></ul><button type="button" id="clear-references">Clear saved references</button><p id="reading-status" role="status" aria-live="polite"></p></details>
+
 	{{if eq .Kind "home"}}
 		<section class="hero">
 			<div class="eyebrow">QURAN · AHL AL-BAYT · SCHOLARSHIP</div>

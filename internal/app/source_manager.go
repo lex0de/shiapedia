@@ -33,7 +33,7 @@ func validateSourceManagerOptions(o options) error {
 	if o.identity != "" || o.edition != "" || o.revision != 0 || o.record != "" || o.position != 1 || o.recordVersion != "" || o.targetVersion != "" || o.locator != "" || o.evidence != "" || o.ordinal != -1 || o.run != "" || o.confirm || o.reportHash != "" || o.reviewer != "" || o.network || o.attest || o.authorize || o.online || o.label != "" || o.ledger != "" || o.head != "" || o.actor != "" || o.reason != "" || o.scopeKind != "" || o.retention != "" || o.release != "" {
 		return fmt.Errorf("flags do not apply to this Source Manager command")
 	}
-	if o.command != "sources inventory" && o.command != "sources missing-translations" && (o.corpus != "" || o.author != "" || o.work != "" || o.language != "") {
+	if o.command != "sources inventory" && o.command != "sources missing-translations" && o.command != "sources acquire-eligible" && o.command != "sources references" && o.command != "sources publish-references" && (o.corpus != "" || o.author != "" || o.work != "" || o.language != "") {
 		return fmt.Errorf("coverage filters require sources inventory")
 	}
 	if o.command != "sources propose" && o.output != "" || o.command != "sources acquire" && (o.file != "" || o.from != "" || o.dryRun) || o.command != "sources acquire" && o.command != "sources publish-batch" && o.command != "sources publish-references" && o.command != "sources acquire-eligible" && o.typed != "" {
@@ -106,6 +106,10 @@ func inventoryRow(s catalog.Source) sourceInventory {
 	} else if s.Acquisition.AcquiredAt != "" {
 		row.Acquisition, row.Validation = "exact original retained privately", "format or qualified conversion outstanding"
 	}
+	if s.Book != nil && s.Book.Document != nil {
+		row.Class = "original electronic publication"
+		row.Validation = "Exact original PDF and factual navigation; no structured text extraction"
+	}
 	if !s.Rights.Permissions.Allows("index", "display") {
 		row.Validation = "Indexing/display rights unresolved; no reference publication"
 	}
@@ -176,14 +180,14 @@ func readSourceInventory(ctx context.Context, cfg config.Config, r *catalog.Regi
 			}
 			found := false
 			for _, peer := range r.Sources {
-				if peer.EditoriallyEligible() && hasSourceWork(peer, row.Work) && slices.Contains(peer.Languages, wanted) && ingest.CheckSource(peer) == nil {
+				if peer.EditoriallyEligible() && hasSourceWork(peer, row.Work) && slices.Contains(peer.Languages, wanted) && completeReadableCounterpart(peer, status) {
 					found = true
 				}
 			}
 			if found {
 				continue
 			}
-			row.Validation = "Missing qualified " + wanted + " edition; candidate links do not establish availability"
+			row.Validation = "No complete currently readable " + wanted + " counterpart; partial editions and qualified acquisition leads remain separate"
 		}
 		for _, e := range status.Editions {
 			if e.Source == s.ID {
@@ -281,7 +285,7 @@ func sourceAction(ctx context.Context, t terminal, cfg config.Config, r *catalog
 	case "sources acquire-eligible":
 		var ids []string
 		for _, source := range r.Sources {
-			if ingest.CheckSource(source) == nil {
+			if sourceSelected(source, o) && ingest.CheckSource(source) == nil {
 				if _, err := ingest.ProviderURL(source); err == nil && source.Rights.Permissions.Allows("index", "display") {
 					ids = append(ids, source.ID)
 				}
@@ -316,7 +320,7 @@ func sourceAction(ctx context.Context, t terminal, cfg config.Config, r *catalog
 func manageSources(ctx context.Context, t terminal, cfg config.Config, r *catalog.Registry) (int, error) {
 	fmt.Fprintf(t.out, "Shiapedia Source Manager\nLibrary: %s\n", terminalText(cfg.DataDir))
 	for {
-		answer, err := t.ask("Choose list, corpus, scholar, work, language, inspect, propose, acquire, local, queue, review, publish, updates, references, publish-references, acquire-eligible or exit: ")
+		answer, err := t.ask("Choose list, corpus, scholar, work, language, inspect, propose, acquire, local, queue, review, publish, updates, references, publish-references, acquire-eligible, acquire-english, acquire-devotional or exit: ")
 		if err != nil {
 			return 0, err
 		}
@@ -330,8 +334,14 @@ func manageSources(ctx context.Context, t terminal, cfg config.Config, r *catalo
 				}
 				o.typed = "local-reference"
 			}
-		case "acquire-eligible":
+		case "acquire-eligible", "acquire-english", "acquire-devotional":
 			o.command = "sources acquire-eligible"
+			if answer == "acquire-english" {
+				o.language = "en"
+			}
+			if answer == "acquire-devotional" {
+				o.corpus = "devotional"
+			}
 		case "exit":
 			return 0, nil
 		case "list":
@@ -400,4 +410,38 @@ func managerStore(ctx context.Context, cfg config.Config, r *catalog.Registry, w
 		return nil, errors.Join(err, s.Close())
 	}
 	return s, nil
+}
+
+// sourceSelected applies explicit selection before any acquisition or publication.
+func sourceSelected(s catalog.Source, o options) bool {
+	if o.source != "" && o.source != s.ID || o.language != "" && !slices.Contains(s.Languages, o.language) || o.work != "" && !hasSourceWork(s, o.work) {
+		return false
+	}
+	if o.author != "" && !slices.ContainsFunc(s.Authors, func(a string) bool { return matchesSourceFilter(a, o.author) }) {
+		return false
+	}
+	switch o.corpus {
+	case "":
+		return true
+	case "devotional":
+		return s.Dua != nil || s.Book != nil && s.Book.Subject == "worship"
+	case "original-document":
+		return s.Book != nil && s.Book.Document != nil
+	case "partial":
+		return s.LocalEdition() != nil && s.LocalEdition().Coverage == "partial"
+	default:
+		return sourceInCorpus(s.Kind, o.corpus)
+	}
+}
+
+func completeReadableCounterpart(s catalog.Source, status store.LibraryStatus) bool {
+	if ingest.CheckSource(s) != nil || s.LocalEdition() != nil && s.LocalEdition().Coverage != "complete" {
+		return false
+	}
+	for _, e := range status.Editions {
+		if e.Source == s.ID && e.Readable > 0 {
+			return true
+		}
+	}
+	return false
 }

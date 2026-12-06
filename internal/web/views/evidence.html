@@ -68,13 +68,13 @@
 			<a href="{{.URL}}" rel="noopener noreferrer">Open original resource</a>{{if .RelatedPath}} · <a href="{{.RelatedPath}}">Provider-linked language entry</a>{{end}}
 		</article>{{end}}</section>{{end}}
 	{{if not (or $v.Results $v.External .Dossiers)}}<section class="empty-state"><h2>No available matches</h2><p>The requested material may be outside this library’s current coverage. Try another wording or browse the source catalogue.</p></section>{{end}}
-	{{if .Next}}<p><a class="button next" href="{{.Next}}">Next results</a></p>{{end}}
+	{{if $v.LimitReached}}<p role="status">This query has more matches beyond the 2,020-document navigation window. Narrow by work, language, source or a more specific phrase to continue. Ranking evaluates all eligible candidates.</p>{{end}}{{if .Next}}<p><a class="button next" href="{{.Next}}">Next results</a></p>{{end}}
 	{{end}}
 {{end}}
 {{template "dossier-cards" .Dossiers}}
 <section class="evidence-coverage" aria-labelledby="evidence-coverage">
 	<h2 id="evidence-coverage">Search coverage</h2>
-	{{if $v.Coverage.Editions}}<ul>{{range $v.Coverage.Editions}}<li><bdi>{{.Title}}</bdi> · {{.Count}} searchable local records · <a href="/sources/{{.Source}}">Source</a></li>{{end}}</ul>{{else}}<p>No local editions are searchable.</p>{{end}}
+	{{if $v.Coverage.Editions}}<ul>{{range $v.Coverage.Editions}}<li><bdi>{{.Title}}</bdi> · {{.Count}} {{if .MetadataOnly}}searchable navigation metadata records; original PDF available, religious text is not a structured searchable extraction{{else}}searchable local text records{{end}} · <a href="/sources/{{.Source}}">Source</a></li>{{end}}</ul>{{else}}<p>No local editions are searchable.</p>{{end}}
 	{{range $v.Coverage.Unsearchable}}<p><bdi>{{.Title}}</bdi> remains published. Its text is currently unavailable for search.</p>{{end}}
 	{{if $v.Missing}}<p>Unavailable for local full-text search: {{join $v.Missing ", "}}.</p>{{end}}
 	{{if $v.Coverage.Pending}}<p>{{$v.Coverage.Pending}} acquired editions await review or publication.</p>{{end}}

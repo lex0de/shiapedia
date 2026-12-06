@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"regexp"
+	"strconv"
 	"strings"
 	"unicode/utf8"
 
@@ -42,7 +43,9 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 	seenVolumes := map[string]bool{}
 	volume := "unlabelled"
 	unsupportedInline := "@|~"
-	expanded := spec.OpenITIProfile == "imami-2026-v3"
+	unpagened := spec.OpenITIProfile == "imami-2026-v4"
+	ranges := map[string]*model.SemanticLocator{}
+	expanded := spec.OpenITIProfile == "imami-2026-v3" || unpagened
 	extended := spec.OpenITIProfile == "imami-2026-v2" || expanded
 	pages, tags, headings := pageTag, analysisTag, heading
 	if expanded {
@@ -74,7 +77,7 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 			}
 			position++
 			c := hadith.Component{Role: f.role, Text: f.text, Language: "ar", SourceID: source.ID, Permissions: copiedPermissions(source.Rights.Permissions)}
-			if err := emit(hadith.Record{ID: f.id, Position: position, Chapter: f.section, Passages: []hadith.Component{c}, Location: &model.Location{Volume: vol, Page: tag, Basis: basis, FirstLine: f.first, LastLine: f.last}}); err != nil {
+			if err := emit(hadith.Record{ID: f.id, Position: position, Chapter: f.section, Passages: []hadith.Component{c}, Location: &model.Location{Semantic: ranges[f.section], Volume: vol, Page: tag, Basis: basis, FirstLine: f.first, LastLine: f.last}}); err != nil {
 				return err
 			}
 		}
@@ -88,6 +91,9 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 		}
 		line++
 		raw := scanner.Text()
+		if unpagened && pages.MatchString(raw) {
+			return fmt.Errorf("unpagened profile contains a page marker on line %d", line)
+		}
 		if !utf8.ValidString(raw) || strings.ContainsRune(raw, 0) {
 			return fmt.Errorf("invalid OpenITI text on line %d", line)
 		}
@@ -126,6 +132,11 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 			editorial = true
 			continue
 		case headings.MatchString(raw):
+			if unpagened {
+				if err := finishPage(volume, ""); err != nil {
+					return err
+				}
+			}
 			match := headings.FindStringSubmatch(raw)
 			depth := len(match[1])
 			if (!expanded && depth > len(sections)+1) || depth > 16 || len(h.Sections) >= 5000 {
@@ -147,6 +158,9 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 			sections = append(sections, section)
 			title := strings.TrimSpace(tags.ReplaceAllString(pages.ReplaceAllString(match[2], ""), ""))
 			h.Sections = append(h.Sections, hadith.Section{ID: section, Kind: "section", Parent: parent, Arabic: title, Position: len(h.Sections) + 1})
+			if unpagened {
+				ranges[section] = sourceVerseRange(title, spec.CorpusURI, line)
+			}
 			prefix, role, body = true, "heading", match[2]
 		case raw == "#":
 			finishParagraph()
@@ -227,4 +241,30 @@ func openITI(ctx context.Context, scanner *bufio.Scanner, source catalog.Source,
 	}
 	h.Book.OriginalHeader = metadata.String()
 	return head(h)
+}
+
+var explicitVerse = regexp.MustCompile(`^\[([0-9]{1,3})\.([0-9]{1,3})(?:-([0-9]{1,3}))?\]$`)
+
+// sourceVerseRange accepts only an explicit valid surah.ayah[-ayah] heading.
+// Unrecognized and invalid headings remain readable without an asserted mapping.
+func sourceVerseRange(title, uri string, line int) *model.SemanticLocator {
+	m := explicitVerse.FindStringSubmatch(title)
+	if m == nil {
+		return nil
+	}
+	surah, _ := strconv.Atoi(m[1])
+	first, _ := strconv.Atoi(m[2])
+	last := first
+	if m[3] != "" {
+		last, _ = strconv.Atoi(m[3])
+	}
+	locator := fmt.Sprintf("%d:%d", surah, first)
+	if last != first {
+		locator += fmt.Sprintf("-%d", last)
+	}
+	loc := &model.SemanticLocator{Kind: "tafsir", Locator: locator, FirstSurah: surah, FirstAyah: first, LastSurah: surah, LastAyah: last, Evidence: fmt.Sprintf("Explicit source heading %s at artifact line %d, %s. Original section membership; no inferred cross-edition alignment.", title, line, uri)}
+	if loc.Validate() != nil {
+		return nil
+	}
+	return loc
 }

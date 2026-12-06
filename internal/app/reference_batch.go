@@ -45,7 +45,7 @@ func referenceBatch(ctx context.Context, cfg config.Config, r *catalog.Registry,
 	results := []referenceResult{}
 	failed := false
 	for _, source := range r.Sources {
-		if !source.EditoriallyEligible() || (source.Book == nil && source.Quran == nil) || o.source != "" && source.ID != o.source {
+		if !source.EditoriallyEligible() || (source.Book == nil && source.Quran == nil && source.Hadith == nil) || !sourceSelected(source, o) {
 			continue
 		}
 		items, err := s.ReviewQueue(op, source.ID)

@@ -126,7 +126,7 @@ type Header struct {
 	Sections     []Section     `json:"sections"`
 }
 
-var number = regexp.MustCompile(`^[0-9]+[a-zA-Z]*(/[0-9]+[a-zA-Z]*){0,2}$`)
+var number = regexp.MustCompile(`^[0-9]+[a-zA-Z]*(/[0-9]+[a-zA-Z]*){0,3}$`)
 
 // ValidNumber accepts bounded textual report numbers without floating-point conversion.
 func ValidNumber(s string) bool { return len(s) <= 64 && number.MatchString(s) }

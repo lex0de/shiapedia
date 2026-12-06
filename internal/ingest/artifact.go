@@ -61,7 +61,7 @@ func CheckSource(s catalog.Source) error {
 			}
 			return nil
 		}
-		_, openITI := s.OpenITIArtifactURL()
+		_, openITI := s.QualifiedArtifactURL()
 		if s.Acquisition.Network && !openITI || s.Acquisition.Parser == nil || *s.Acquisition.Parser != s.LocalParser() || len(s.Rights.Evidence) == 0 {
 			return ErrPermission
 		}
@@ -111,7 +111,7 @@ func ProviderURL(s catalog.Source) (string, error) {
 		return "", err
 	}
 	if s.LocalEdition() != nil {
-		if location, ok := s.OpenITIArtifactURL(); ok && !s.Synthetic() {
+		if location, ok := s.QualifiedArtifactURL(); ok && !s.Synthetic() {
 			return location, nil
 		}
 		return "", ErrPermission

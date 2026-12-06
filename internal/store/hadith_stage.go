@@ -102,6 +102,12 @@ func (s *Store) stageHadith(ctx context.Context, registry string, source catalog
 	if source.Dua != nil {
 		report.Warnings = []string{"Review original text, edition correspondences, references and instructions against the identified edition."}
 	}
+	if source.LocalParser() == "thaqalayn-html-v1" || source.LocalParser() == "thaqalayn-volume-v1" {
+		report.Warnings = []string{"Source-faithful reproduction does not authenticate narrations or independently verify attributed gradings. Exact technical-reference admission and publication authorization remain separate from human scholarly review.", source.LocalEdition().Conventions}
+	}
+	if source.Book != nil && source.Book.Document != nil {
+		report.Warnings = []string{"Unchanged original publication; searchable records contain factual navigation metadata, not extracted religious quotations. Only an individually investigated exact PDF is eligible for technical reference admission; signature checks are not generic PDF safety validation.", "Viewing delivers original bytes and therefore requires current source, edition and component export permission. The publisher licence and third-party-material caveat remain applicable."}
+	}
 	state := "awaiting-review"
 	if dry {
 		state = "dry-run"
@@ -315,7 +321,15 @@ func validateStructured(ctx context.Context, f io.Reader, source catalog.Source,
 		}
 		return parser.Report{Records: b.Records, DatasetSHA256: b.DatasetSHA256}, err
 	}
-	result, err := parser.Validate(ctx, f, source.LocalEdition(), source.ID, header, record)
+	var result parser.Report
+	var err error
+	if source.Hadith != nil && source.Hadith.Format == "thaqalayn-volume-zip" {
+		result, err = parser.Volume(ctx, f, source, header, record)
+	} else if source.Hadith != nil && source.Hadith.Format == "thaqalayn-chapter-html" {
+		result, err = parser.Chapter(ctx, f, source, header, record)
+	} else {
+		result, err = parser.Validate(ctx, f, source.LocalEdition(), source.ID, header, record)
+	}
 	if source.Dua != nil {
 		report.Dua = &result
 	} else {

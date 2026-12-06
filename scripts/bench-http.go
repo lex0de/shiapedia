@@ -47,6 +47,7 @@ func main() {
 	log.SetFlags(0)
 	binary := flag.String("binary", "", "path of application executable")
 	dir := flag.String("data-dir", "", "private qualification library")
+	manifest := flag.String("manifest", "", "optional pinned source manifest for controlled inventory comparisons")
 	rows := flag.Int("samples", 112, "requests per worker group and repetition")
 	repeats := flag.Int("repeats", 3, "independent repetitions per worker group")
 	levels := flag.String("readers", "1,2,4,8,16", "comma-separated reader counts")
@@ -112,12 +113,12 @@ func main() {
 	if *dossier != "" {
 		workload = append(workload, route{"synthetic-dossier", "/refutations/" + url.PathEscape(*dossier)})
 	}
-	if err := run(*binary, root, *port, workers, *rows, *repeats, *smoke); err != nil {
+	if err := run(*binary, root, *manifest, *port, workers, *rows, *repeats, *smoke); err != nil {
 		log.Fatal(err)
 	}
 }
 
-func run(binary, dir, port string, workers []int, samples, repeats int, smoke bool) (retErr error) {
+func run(binary, dir, manifest, port string, workers []int, samples, repeats int, smoke bool) (retErr error) {
 	address := net.JoinHostPort("127.0.0.1", port)
 	base := "http://" + address
 	listen, err := net.Listen("tcp4", address)
@@ -138,6 +139,9 @@ func run(binary, dir, port string, workers []int, samples, repeats int, smoke bo
 	fmt.Printf("version=%s host=%s/%s harness=%s database_bytes=%d workers=%v samples=%d repeats=%d server_timeout=5s\n",
 		strings.TrimSpace(string(version)), runtime.GOOS, runtime.GOARCH, runtime.Version(), info.Size(), workers, samples, repeats)
 	cmd := exec.Command(binary, "serve", "--data-dir", dir, "--listen", address, "--base-url", base, "--timeout", "5s")
+	if manifest != "" {
+		cmd.Args = append(cmd.Args, "--manifest", manifest)
+	}
 	cmd.Stdout, cmd.Stderr = os.Stderr, os.Stderr
 	started := time.Now()
 	if err := cmd.Start(); err != nil {

@@ -40,7 +40,7 @@ func (s *Store) rankedSearch(ctx context.Context, q search.Query, cursor string)
 	if err := tx.QueryRowContext(ctx, `SELECT generation,coalesce((SELECT group_concat(source_id||':'||version||':'||valid_until||':'||(valid_until>strftime('%Y-%m-%dT%H:%M:%SZ','now'))) FROM (SELECT * FROM source_checks ORDER BY source_id)),'') FROM library_state WHERE id=1`).Scan(&result.Generation, &freshness); err != nil {
 		return result, err
 	}
-	expected := searchCursor{Generation: result.Generation, Key: ingest.Hash([]byte("rank-v1\x00" + search.DictionaryVersion + "\x00" + mustJSON(q) + "\x00" + freshness))}
+	expected := searchCursor{Generation: result.Generation, Key: ingest.Hash([]byte("rank-v2\x00" + search.DictionaryVersion + "\x00" + mustJSON(q) + "\x00" + freshness))}
 	p := expected
 	if cursor != "" {
 		b, err := base64.RawURLEncoding.DecodeString(cursor)
@@ -48,8 +48,14 @@ func (s *Store) rankedSearch(ctx context.Context, q search.Query, cursor string)
 			return result, ErrCursor
 		}
 	}
-	stmt, args := rankStatement(q, p.Offset)
-	rows, err := tx.QueryContext(ctx, stmt, args...)
+	ids, err := s.rankedIDs(ctx, tx, q, expected.Key, result.Generation)
+	if err != nil {
+		return result, err
+	}
+	more := len(ids) > p.Offset+searchPageSize
+	start := min(p.Offset, len(ids))
+	end := min(start+searchPageSize, len(ids))
+	rows, err := tx.QueryContext(ctx, query("search-details"), sql.Named("ranked", rankedJSON(ids[start:end])))
 	if err != nil {
 		return result, err
 	}
@@ -90,8 +96,8 @@ func (s *Store) rankedSearch(ctx context.Context, q search.Query, cursor string)
 	if err := errors.Join(rows.Err(), rows.Close()); err != nil {
 		return result, err
 	}
-	if len(result.Documents) > searchPageSize {
-		result.Documents = result.Documents[:searchPageSize]
+	result.LimitReached = more && p.Offset >= maxSearchOffset
+	if more {
 		if p.Offset < maxSearchOffset {
 			p.Offset += searchPageSize
 			result.Next = base64.RawURLEncoding.EncodeToString([]byte(mustJSON(p)))
@@ -110,7 +116,7 @@ func rankStatement(q search.Query, offset int) (string, []any) {
 	}
 	n := sql.Named
 	args := []any{
-		n("terms", q.Expression), n("literal", q.Original), n("mode", q.Mode), n("match", q.Tier), n("legacy", !q.Strict), n("edition", q.Edition), n("corpora", mustJSON(corpora)), n("offset", offset),
+		n("limit", maxSearchOffset+searchPageSize+1), n("terms", q.Expression), n("literal", q.Original), n("mode", q.Mode), n("match", q.Tier), n("legacy", !q.Strict), n("edition", q.Edition), n("corpora", mustJSON(corpora)), n("offset", offset),
 		n("language", q.Language), n("collection", q.Collection), n("book", q.Book), n("chapter", q.Chapter), n("context", q.Context),
 		n("narrator", q.Narrator), n("scholar", q.Scholar), n("grade", q.Grade), n("author", q.Author), n("work", q.Work),
 		n("subject", q.Subject), n("volume", q.Volume), n("section", q.Section), n("source", q.Source), n("institution", q.Institution),

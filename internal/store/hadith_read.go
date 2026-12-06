@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strconv"
 
 	"github.com/lex0de/shiapedia/internal/catalog"
 	"github.com/lex0de/shiapedia/internal/hadith"
@@ -255,4 +256,42 @@ func (s *Store) HadithCollections(ctx context.Context) ([]hadith.Collection, err
 		result = append(result, c)
 	}
 	return result, errors.Join(rows.Err(), rows.Close())
+}
+
+// HadithVolumeEditions recognizes a volume only in explicitly named hierarchical
+// source schemes. Generic report identifiers never establish volume membership.
+func (s *Store) HadithVolumeEditions(ctx context.Context, collection, volume string) ([]HadithEdition, error) {
+	n, err := strconv.Atoi(volume)
+	if !catalog.ValidID(collection) || err != nil || n < 1 || n > 999 || strconv.Itoa(n) != volume {
+		return nil, fmt.Errorf("invalid source volume")
+	}
+	rows, err := s.db.QueryContext(ctx, `SELECT DISTINCT v.edition_id FROM readable_versions v JOIN hadith_entries h ON h.version_id=v.id JOIN hadith_numbers n ON n.version_id=v.id WHERE h.collection_id=? AND n.scheme IN('thaqalayn-volume-section-report','thaqalayn-volume-section-chapter-report') AND n.original LIKE ? ORDER BY v.edition_id LIMIT 40`, collection, volume+"/%")
+	if err != nil {
+		return nil, err
+	}
+	var ids []string
+	for rows.Next() {
+		var id string
+		if err := rows.Scan(&id); err != nil {
+			return nil, errors.Join(err, rows.Close())
+		}
+		ids = append(ids, id)
+	}
+	if err := errors.Join(rows.Err(), rows.Close()); err != nil {
+		return nil, err
+	}
+	all, err := s.HadithEditions(ctx)
+	if err != nil {
+		return nil, err
+	}
+	var out []HadithEdition
+	for _, e := range all {
+		for _, id := range ids {
+			if e.ID == id {
+				out = append(out, e)
+				break
+			}
+		}
+	}
+	return out, nil
 }

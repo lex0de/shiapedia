@@ -7,7 +7,7 @@ WITH targets AS MATERIALIZED (
 		e.statement edition_statement,w.id work_id,w.title work,w.kind, r.upstream_version,s.synthetic,
 		coalesce(e.active_release_id,'') active_release, s.status IN ('approved','conditional','link-only') metadata,
 		EXISTS(SELECT 1 FROM permitted_versions pv WHERE pv.id=v.id) AND
-		EXISTS(SELECT 1 FROM permitted_passages pp WHERE pp.id=p.id) visible
+		EXISTS(SELECT 1 FROM permitted_passages pp WHERE pp.id=p.id) AND NOT EXISTS(SELECT 1 FROM import_runs oi WHERE oi.release_id=v.release_id AND oi.parser_version='original-pdf-v1') visible
 	FROM json_each(?) j
 	JOIN citations c ON c.id=json_extract(j.value,'$.citation') AND c.version_id=json_extract(j.value,'$.version')
 	JOIN document_versions v ON v.id=c.version_id

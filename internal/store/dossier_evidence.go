@@ -130,7 +130,7 @@ func (s *Store) DossierChoices(ctx context.Context, record, source, edition stri
 	var stmt string
 	var args []any
 	const selectEx = ` SELECT c.id,v.id,p.ordinal,v.edition_title,v.source_id,p.language,v.record_locator,rev.upstream_version,p.role,v.work_title `
-	const fromEx = ` JOIN permitted_passages p ON p.version_id=v.id JOIN citations c ON c.version_id=v.id JOIN source_revisions rev ON rev.id=v.revision_id WHERE (?='' OR v.source_id=?) AND (?='' OR v.edition_id=?) `
+	const fromEx = ` JOIN permitted_passages p ON p.version_id=v.id JOIN citations c ON c.version_id=v.id JOIN source_revisions rev ON rev.id=v.revision_id WHERE NOT EXISTS(SELECT 1 FROM import_runs oi WHERE oi.release_id=v.release_id AND oi.parser_version='original-pdf-v1') AND (?='' OR v.source_id=?) AND (?='' OR v.edition_id=?) `
 	args = []any{source, source, edition, edition}
 	if ref, ok, err := quran.Resolve(record); ok {
 		if err != nil {

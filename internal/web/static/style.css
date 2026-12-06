@@ -148,3 +148,26 @@ legend { font-size: .75rem; padding-top: 1rem; }
 .portal-card > span[lang="ar"] {display:block;font-size:1.6rem;color:var(--green);text-align:right;}
 .portal-card p,.portal-card small {color:var(--muted);font-size:.85rem;}
 .hero {background-image:repeating-linear-gradient(45deg,transparent,transparent 30px,#b2915910 31px,transparent 32px);}
+
+.reading-tools { border: 1px solid var(--line); padding: 1rem; margin-bottom: 1.5rem; }
+.reading-tools li { margin-block: .6rem; overflow-wrap: anywhere; }
+.reading-tools li button, .save-reference { font-size: .8rem; padding: .4rem .65rem; }
+:root { --reader-scale: 1; --reading-width: 55rem; }
+:root[data-reading-size=large] { --reader-scale: 1.2; }
+:root[data-reading-size=extra] { --reader-scale: 1.45; }
+:root[data-reading-width=wide] { --reading-width: 75rem; }
+:root[data-reading-theme=dark] { --paper: #121e1a; --white: #1b2b24; --ink: #ecede3; --muted: #bac3b8; --green: #9cdbc0; --gold: #d1b475; --line: #536259; color-scheme: dark; }
+:root[data-reading-theme=dark] button, :root[data-reading-theme=dark] .button { background: #205942; color: #fff; border-color: #81ac96; }
+:root[data-reading-theme=dark] .masthead-note { background: #173d30; color: #ecede3; }
+:root[data-reading-theme=dark] .hero, :root[data-reading-theme=dark] .portal-card, :root[data-reading-theme=dark] .result { background: var(--white); color: var(--ink); }
+:root[data-reading-theme=dark] .hadith-passage h3 { color: var(--muted); }
+:root[data-reading-theme=dark] a:hover { color: #ecd7a3; }
+.book-library, .dua-library, .hadith-reader, .quran-reader { max-width: var(--reading-width); }
+.book-part p, .hadith-reader .original, .dua-record .original { font-size: calc(1.15rem * var(--reader-scale)); }
+.book-part[lang=ar] p, .hadith-reader [lang=ar].original, .dua-record [lang=ar].original { font-size: calc(1.65rem * var(--reader-scale)); }
+.quran-original { font-size: calc(var(--english-size) * var(--reader-scale)); }
+.quran-original[lang=ar] { font-size: calc(var(--arabic-size) * var(--reader-scale)); }
+@media print {
+	.reading-tools, .save-reference { display: none !important; }
+	:root[data-reading-theme=dark] { --paper: #fff; --white: #fff; --ink: #000; --muted: #333; --green: #000; --line: #888; color-scheme: light; }
+}
