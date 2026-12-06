@@ -8,7 +8,7 @@ The new `book_location.semantic` object supports source-attested tafsir ranges, 
 
 The local `shiapedia-quran-jsonl-v1` contract is one UTF-8 JSON object per numbered ayah: `surah`, `ayah`, `text`, `notes` and `source_id`. Notes are an array of exact strings. The pinned source specifies edition, translator, language, rights, conventions and artifact hash. The parser contract is `quran-jsonl-v1`; no network adapter is assumed. The full 114-surah/6,236-key inventory is mandatory. The existing Tanzil and QuranEnc parser versions remain unchanged. A synthetic format example is `{"surah":112,"ayah":1,"text":"SYNTHETIC card text, not a religious translation","notes":[],"source_id":"card-112-1"}`; one record alone is deliberately incomplete and cannot publish.
 
-PDF/EPUB facsimiles and extracted Arabic remain separate qualification tasks. The retained Osoul PDFs and original Quran artifacts are not reacquired. No upstream scripts, OCR reconstruction or untrusted SQL are executed.
+Individually pinned original PDFs now use the existing book workflow; EPUB and extracted religious PDF text remain separate qualification tasks. The retained Osoul PDFs and original Quran artifacts are not reacquired. No upstream scripts, OCR reconstruction or untrusted SQL are executed.
 
 ## S2 exact digital references
 
@@ -24,3 +24,13 @@ Qarai uses `tanzil-translation-txt-v1` and `quran-tanzil-translation-v1`, a boun
 ```
 
 No source is admitted merely because it carries a Twelver classification. [Source register](SOURCES.md) and [review policy](EDITORIAL-REVIEW.md).
+
+## S3 versioned adapters
+
+- `openiti-v4` is opt-in for unpaginated sections and explicit source-attested tafsir ranges. V1-v3 contracts remain unchanged.
+- `original-pdf-v1` retains the unaltered publication and bounded factual navigation only. It requires exact source evidence, size/hash and actual file-page inventory.
+- `thaqalayn-html-v1` parses a public chapter as bounded inert data, preserving exact numbered reports and notes.
+- `thaqalayn-volume-v1` validates an exact ZIP of original public catalogue/chapter HTML plus per-file provenance. Catalogue counts and original fields define the inventory.
+- `thaqalayn-devotion-v1` preserves the exact ordered Arabic segments of an individually identified public item. Unknown English translation attribution is not guessed.
+
+No working scraper/API bypass, OCR reconstruction or independent ingestion database is introduced. The registered adapters use normal source permissions, artifact retention, exact reports, reference evidence and publication gates. [Numbering](HADITH-REFERENCES.md), [documents](ORIGINAL-PUBLICATIONS.md).

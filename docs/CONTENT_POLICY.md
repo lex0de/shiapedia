@@ -30,3 +30,11 @@ Former Sunni/Salafi primary sources and external recommendations are excluded fr
 Exclusion is not a rights-holder withdrawal. No legal withdrawal is invented. Historical source specifications, originals, prior approvals and the inactive Salafipedia archive remain retained for integrity and recovery. Current compiled exclusion rules are reapplied during migration and restoration. Physical erasure is not qualified.
 
 Current rights, independent withdrawals and time-dependent provider requirements still apply to every source and component. No ordinary reader request performs an online provider check. The existing generic 24-hour provider safeguard is preserved; an excluded edition cannot be reactivated by refreshing its provider.
+
+## Independent translations and original publications
+
+An independently qualified English or Persian edition may publish without paragraph alignment to an Arabic edition. A work-level relationship is not a passage crosswalk. Current digital revisions and uncertain correspondence must remain explicit.
+
+An exact original PDF may be admitted with independently investigated metadata and byte-fidelity evidence where display and delivery/export rights both permit it. Its searchable navigation records are editorial metadata, not quotations. No structured extraction or religious-text search is claimed. Unchanged original-file delivery preserves no-derivatives conditions where applicable. EPUB and OCR conversion are not implied by PDF support.
+
+Hadith public-page adapters retain only identified original reports, notes and separately attributed grading assertions. Provider AI summaries and chain heuristics are outside admission. Incomplete Arabic must not be repaired from another edition. Source-attested verse ranges, contents numbers and individual devotional paths do not establish interpretation or authenticity.

@@ -11,11 +11,11 @@ cd "$HOME/Projects/shiapedia"
 printf 'Paste the independently retained current ledger checkpoint: '
 IFS= read -r shiapedia_trusted_checkpoint
 if ./bin/shiapedia restore \
-	--file "$HOME/.local/share/shiapedia-backups/post-s2-final-20261205" \
-	--data-dir "$HOME/.local/share/shiapedia-s2-recovery-drill" \
+	--file "$HOME/.local/share/shiapedia-backups/post-s3-final-20261206" \
+	--data-dir "$HOME/.local/share/shiapedia-s3-owner-recovery-drill" \
 	--ledger "$HOME/.local/share/salafipedia-production.operations" \
 	--head "$shiapedia_trusted_checkpoint" --timeout 5m; then
-	./bin/shiapedia verify --data-dir "$HOME/.local/share/shiapedia-s2-recovery-drill" --timeout 5m
+	./bin/shiapedia verify --data-dir "$HOME/.local/share/shiapedia-s3-owner-recovery-drill" --timeout 5m
 else
 	printf 'Restoration failed. Do not serve or verify the incomplete destination. Preserve diagnostics.\n' >&2
 fi

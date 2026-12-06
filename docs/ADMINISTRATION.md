@@ -18,3 +18,11 @@ For graphical administration use `./bin/shiapedia admin --listen 127.0.0.1:8091`
 Stop the reader before writes. Use `verify`, `backup`, `restore`, `maintenance`, `index` and `releases` for operations. Restoration needs a new destination and an independently trusted current ledger checkpoint; a username or the backup's own head is insufficient. Current exclusions, withdrawals and provider conditions apply after restoration and rollback. [Quick start](QUICK-START.md), [production](PRODUCTION-LIBRARY.md).
 
 Startup verification has a bounded five-minute window for whole-library checks. Reader queries retain their configured short deadlines. No startup or normal reading operation fetches provider data.
+
+## S3 scoped batches and reading
+
+English and devotional acquisition are available through `sources acquire-eligible --language en` and `sources acquire-eligible --corpus devotional`; the authenticated graphical batch form offers the same scopes. Use `sources references --language en` to inspect eligibility and `sources publish-references --language en --confirm local-reference` to publish independently eligible editions. Unknown rights or missing text remain blocked. A missing complete English counterpart remains visible when only a partial edition is installed.
+
+The public original-PDF route is read-only and requires export permission because it supplies original bytes. Source permissions, editorial exclusions and withdrawal checks are not relaxed by inline viewing. Private original files are not exposed through the source inventory. [Source Manager](SOURCE-MANAGER.md), [original documents](ORIGINAL-PUBLICATIONS.md).
+
+The authenticated Source Manager includes missing Persian and structured-text views. The terminal equivalents are `sources missing-translations --language fa` and `sources inventory --corpus structured-text`. PDF-only publications remain separate from structured text; neither filter grants rights or supplies a review.

@@ -36,12 +36,15 @@ Open http://127.0.0.1:8080. For a new empty installation, explicitly run `librar
 ```sh
 ./bin/shiapedia sources manage
 ./bin/shiapedia sources references
+./bin/shiapedia sources acquire-eligible --language en
 ./bin/shiapedia sources missing-translations --language en
 ./bin/shiapedia sources publish-references --confirm local-reference
 ./bin/shiapedia admin --listen 127.0.0.1:8091
 ```
 
 The separate graphical administrator prints a session secret for its local login form. Stop the reader before maintenance actions. Source-faithful reference admission records exact technical evidence and owner-policy authorization separately from genuine human reviews. Downloads remain private staging. Rights, fidelity defects and qualified-review requirements cannot be bypassed.
+
+Optional local reading preferences support typography, themes and stable bookmarks without saving original quotations. Readers and search remain usable without JavaScript.
 
 Public routes include `/quran`, `/tafsir`, `/ahl-al-bayt`, `/hadith`, `/maraji`, `/fiqh`, `/duas`, `/ziyarat`, `/devotions`, `/books`, `/scholars`, `/theology`, `/topics`, `/evidence`, `/research` and `/sources`. Historical `/refutations` and version-specific citation routes remain supported.
 
@@ -60,7 +63,7 @@ Public query deadlines default to two seconds; offline administration defaults t
 
 ## Sources and rights
 
-The Quran retains the exact Tanzil Uthmani Hafs Arabic edition. The installed S2 library has 92,744 readable documents in twelve editions. It includes Ali Quli Qarai's complete Tanzil digital translation, the Four Books as Arabic whole-book digital references *(Tahdhib is partial)*, Nahj al-Balaghah, Al-Itiqadat, Al-Tawhid, the expanded al-Abtahi Sahifah, Kitab al-Irshad and Mafatih al-Jinan. The conventional Sahifah candidates remain withheld pending clearance of modern prefatory material. Reading units are not numbered hadith or devotional counts. [Actual inventory and limitations](docs/COVERAGE.md).
+The Quran retains the exact Tanzil Uthmani Hafs Arabic and complete Ali Quli Qarai English editions. S3 adds 1,451 numbered English Al-Kafi reports, an independently identified bilingual Nahj al-Balaghah PDF, nine individual Arabic devotional texts, Al-Tibyan tafsir, Tashih al-Itiqadat, Awail al-Maqalat and Al-Nihayah. Whole-book Four Books references remain distinct from numbered narrations; Tahdhib remains partial. PDF contents metadata is distinct from structured religious text. [Actual coverage and limitations](docs/COVERAGE.md), [English editions](docs/ENGLISH-EDITIONS.md).
 
 Application code is ISC-licensed. Religious texts, translations, digitizations and third-party assets retain their own conditions. Acquisition, storage, indexing, display, export and redistribution are independently checked. OpenITI materials retain attribution, noncommercial and share-alike notices. Excluded historical sources have no active catalogue, reader or search access. [Actual coverage](docs/COVERAGE.md), [source evidence](docs/SOURCES.md), [pending reviews](docs/CONTENT-READINESS.md).
 

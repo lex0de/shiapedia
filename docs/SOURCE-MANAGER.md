@@ -23,6 +23,28 @@ Use `./bin/shiapedia review` for material requiring actual human assessment. `so
 
 ## Graphical alternative
 
-`./bin/shiapedia admin --listen 127.0.0.1:8091` opens the separate authenticated local administrator. Filters include published, reference-ready, available for acquisition, acquired, awaiting validation, qualified-review required, parser/validation blocked, missing English, missing Arabic, rights unresolved, external-only and historical excluded. It shows original previews, conditions, edition metadata, technical eligibility and publication blockers. Acquisition and reference-publication batches have separate explicit confirmations. [Security model](LOCAL-ADMIN.md).
+`./bin/shiapedia admin --listen 127.0.0.1:8091` opens the separate authenticated local administrator. Filters include original-document, partial, whole-book references without narration mapping, published, reference-ready, available for acquisition, acquired, awaiting validation, qualified-review required, parser/validation blocked, missing English, missing Arabic, missing Persian, structured text candidates, rights unresolved, external-only and historical excluded. It shows original previews, conditions, edition metadata, technical eligibility and publication blockers. Acquisition and reference-publication batches have separate explicit confirmations. [Security model](LOCAL-ADMIN.md).
 
 A source appearing in a provider catalogue does not establish a qualified edition. A similar title does not prove translation correspondence. No arbitrary URL fetch or force-import bypass is offered.
+
+## S3 acquisition priorities
+
+```sh
+./bin/shiapedia sources acquire-eligible --language en
+./bin/shiapedia sources acquire-eligible --corpus devotional
+./bin/shiapedia sources references --language en
+./bin/shiapedia sources publish-references --language en --confirm local-reference --timeout 5m
+./bin/shiapedia sources publish-references --corpus devotional --confirm local-reference --timeout 5m
+```
+
+The filtered acquisition commands display exact editions, pins and storage requirements before confirmation. A local manifest-bearing bundle is not silently fetched from a speculative network endpoint. Already retained originals are reused. The graphical batch form has separate English and devotional scopes. Missing-translation discovery requires a complete currently readable counterpart; a partial English Al-Kafi volume does not conceal the remaining missing coverage.
+
+Original-document entries show that search covers factual metadata, not extracted religious wording. Partial coverage, absent source mappings, rights blockers and failed parsers remain visible. The Arabic Thaqalayn full volume stays blocked despite the independent English volume being eligible. [English coverage](ENGLISH-EDITIONS.md), [original publications](ORIGINAL-PUBLICATIONS.md).
+
+```sh
+./bin/shiapedia sources inventory --corpus structured-text
+./bin/shiapedia sources inventory --corpus original-document
+./bin/shiapedia sources missing-translations --language fa
+```
+
+Structured-text inventory uses the same selection as acquisition. Persian candidate metadata does not imply an installed Persian translation.
