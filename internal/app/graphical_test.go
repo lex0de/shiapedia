@@ -66,6 +66,16 @@ func TestGraphicalAdministrationBoundaries(t *testing.T) {
 	if w := request("GET", "/private-artifact", a.host, "", "", a.session); w.Code != 404 {
 		t.Fatal("unexpected route", w.Code)
 	}
+	for _, filter := range []string{"missing-persian", "structured-text"} {
+		w := request("GET", "/?filter="+filter, a.host, "", "", a.session)
+		if w.Code != 200 || !strings.Contains(w.Body.String(), `value="`+filter+`"`) {
+			t.Fatal("source acquisition filter unavailable", filter, w.Code)
+		}
+		_, inventory, _ := strings.Cut(w.Body.String(), "<h2>Sources, languages and acquisition</h2>")
+		if !strings.Contains(inventory, `value="openiti-imami-al-kafi"`) || filter == "structured-text" && strings.Contains(inventory, `value="oxford-nahj-qutbuddin-2024"`) {
+			t.Fatal("incorrect source acquisition inventory", filter)
+		}
+	}
 }
 
 func TestGraphicalRetainedArtifactRequiresValidation(t *testing.T) {

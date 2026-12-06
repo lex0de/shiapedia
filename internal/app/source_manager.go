@@ -160,7 +160,7 @@ func readSourceInventory(ctx context.Context, cfg config.Config, r *catalog.Regi
 		if !s.CatalogueEligible() && o.source != s.ID && o.command != "sources audit" {
 			continue
 		}
-		if o.source != "" && o.source != s.ID || o.corpus != "" && !sourceInCorpus(s.Kind, strings.ToLower(o.corpus)) || o.command != "sources missing-translations" && o.language != "" && !slices.Contains(s.Languages, o.language) || o.work != "" && !hasSourceWork(s, o.work) && !matchesSourceFilter(s.Title, o.work) || o.author != "" && !slices.ContainsFunc(s.Authors, func(a string) bool { return matchesSourceFilter(a, o.author) }) && (s.LocalEdition() == nil || s.LocalEdition().AuthorID != o.author) {
+		if o.source != "" && o.source != s.ID || o.corpus != "" && !sourceCorpusSelected(s, o.corpus) || o.command != "sources missing-translations" && o.language != "" && !slices.Contains(s.Languages, o.language) || o.work != "" && !hasSourceWork(s, o.work) && !matchesSourceFilter(s.Title, o.work) || o.author != "" && !slices.ContainsFunc(s.Authors, func(a string) bool { return matchesSourceFilter(a, o.author) }) && (s.LocalEdition() == nil || s.LocalEdition().AuthorID != o.author) {
 			continue
 		}
 		if row.Work != "" {
@@ -420,17 +420,24 @@ func sourceSelected(s catalog.Source, o options) bool {
 	if o.author != "" && !slices.ContainsFunc(s.Authors, func(a string) bool { return matchesSourceFilter(a, o.author) }) {
 		return false
 	}
-	switch o.corpus {
+	return sourceCorpusSelected(s, o.corpus)
+}
+
+func sourceCorpusSelected(s catalog.Source, corpus string) bool {
+	corpus = strings.ToLower(corpus)
+	switch corpus {
 	case "":
 		return true
 	case "devotional":
 		return s.Dua != nil || s.Book != nil && s.Book.Subject == "worship"
+	case "structured-text":
+		return s.Quran != nil || s.LocalEdition() != nil && (s.Book == nil || s.Book.Document == nil)
 	case "original-document":
 		return s.Book != nil && s.Book.Document != nil
 	case "partial":
 		return s.LocalEdition() != nil && s.LocalEdition().Coverage == "partial"
 	default:
-		return sourceInCorpus(s.Kind, o.corpus)
+		return sourceInCorpus(s.Kind, corpus)
 	}
 }
 

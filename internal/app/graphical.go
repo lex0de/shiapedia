@@ -263,6 +263,8 @@ func (a *graphicalAdmin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		keep := p.Filter == "" || p.Filter == "historical" || p.Filter == row.State
 		switch p.Filter {
+		case "structured-text":
+			keep = sourceCorpusSelected(source, "structured-text")
 		case "original-document":
 			keep = source.Book != nil && source.Book.Document != nil
 		case "partial":
@@ -278,10 +280,12 @@ func (a *graphicalAdmin) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		case "qualified-review":
 			keep = row.QualifiedReview
 		}
-		if p.Filter == "missing-english" || p.Filter == "missing-arabic" {
+		if p.Filter == "missing-english" || p.Filter == "missing-arabic" || p.Filter == "missing-persian" {
 			language := "en"
 			if p.Filter == "missing-arabic" {
 				language = "ar"
+			} else if p.Filter == "missing-persian" {
+				language = "fa"
 			}
 			keep = source.Book != nil && !slices.Contains(source.Languages, language)
 			for _, peer := range a.registry.Sources {
