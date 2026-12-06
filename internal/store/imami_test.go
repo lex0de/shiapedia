@@ -42,6 +42,34 @@ func TestImamiSourceLocatorPublicationAndWithdrawal(t *testing.T) {
 		t.Fatal(cards, err)
 	}
 	version, document := cards[0].Version, cards[0].Document
+	shelf, err := s.ReferenceBooks(ctx, []string{source.Book.CollectionID})
+	if err != nil || len(shelf) != 1 || shelf[0].Records != 4 {
+		t.Fatal("published reference inventory", shelf, err)
+	}
+	if _, err := s.db.Exec(`UPDATE book_components SET display='deny' WHERE role='body'`); err != nil {
+		t.Fatal(err)
+	}
+	if shelf, err := s.ReferenceBooks(ctx, []string{source.Book.CollectionID}); err != nil || len(shelf) != 0 {
+		t.Fatal("component-restricted shelf count leaked", shelf, err)
+	}
+	if cards, err := s.ScholarlyLocators(ctx, LocatorFilter{Kind: "tafsir", Surah: 112, Ayah: 1}); err != nil || len(cards) != 0 {
+		t.Fatal("component-restricted locator leaked", cards, err)
+	}
+	if _, err := s.db.Exec(`UPDATE book_components SET display='allow' WHERE role='body'`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.db.Exec(`UPDATE rights_grants SET display='deny' WHERE source_id=?`, source.ID); err != nil {
+		t.Fatal(err)
+	}
+	if shelf, err := s.ReferenceBooks(ctx, []string{source.Book.CollectionID}); err != nil || len(shelf) != 0 {
+		t.Fatal("source-restricted shelf count leaked", shelf, err)
+	}
+	if cards, err := s.ScholarlyLocators(ctx, LocatorFilter{Kind: "tafsir", Surah: 112, Ayah: 1}); err != nil || len(cards) != 0 {
+		t.Fatal("source-restricted locator leaked", cards, err)
+	}
+	if _, err := s.db.Exec(`UPDATE rights_grants SET display='allow' WHERE source_id=?`, source.ID); err != nil {
+		t.Fatal(err)
+	}
 	if cards, err := s.ScholarlyLocators(ctx, LocatorFilter{Kind: "tafsir", Language: "fa"}); err != nil || len(cards) != 0 {
 		t.Fatal("exact reference ignored the requested edition language", cards, err)
 	}

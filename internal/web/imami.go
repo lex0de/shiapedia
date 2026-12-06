@@ -127,10 +127,12 @@ func (s *site) imamiRoute(w http.ResponseWriter, r *http.Request) {
 		}
 		p.Title = map[string]string{"tafsir": "Quran and Tafsir", "fiqh": "Ja'fari Jurisprudence", "ziyarat": "Ziyarat", "devotions": "Duas and Devotional Occasions", "nahj-al-balaghah": "Nahj al-Balaghah"}[parts[0]]
 		works := map[string][]string{"devotions": {"sahifa-sajjadiyya", "sahifa-sajjadiyya-jamiah", "mafatih-al-jinan"}, "nahj-al-balaghah": {"nahj-al-balaghah"}, "tafsir": {"al-mizan", "majma-al-bayan", "al-tibyan"}, "fiqh": {"al-nihaya"}}[parts[0]]
-		v.ReferenceBooks, err = s.store.ReferenceBooks(r.Context(), works)
-		if err != nil {
-			s.error(w, r, 503, "Reference editions unavailable.")
-			return
+		if values.Get("surah") == "" && values.Get("ayah") == "" {
+			v.ReferenceBooks, err = s.store.ReferenceBooks(r.Context(), works)
+			if err != nil {
+				s.error(w, r, 503, "Reference editions unavailable.")
+				return
+			}
 		}
 		v.Kind = values.Get("kind")
 		allowed := map[string][]string{"tafsir": {"tafsir"}, "fiqh": {"ruling"}, "ziyarat": {"ziyarat"}, "devotions": {"supplication", "ziyarat"}, "nahj-al-balaghah": {"sermon", "letter", "saying"}}[parts[0]]

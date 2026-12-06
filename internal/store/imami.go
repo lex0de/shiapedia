@@ -125,9 +125,11 @@ type LocatorFilter struct {
 
 // ScholarlyLocators enumerates only currently permitted versions, bounded to 40 units.
 func (s *Store) ScholarlyLocators(ctx context.Context, f LocatorFilter) ([]LocatorCard, error) {
+	// Keep source locators outside the rights view's nested loops so an exact
+	// reference does not enumerate unrelated document versions first.
 	rows, err := s.db.QueryContext(ctx, `SELECT l.kind,l.locator,l.evidence,l.classification,l.occasions,v.document_id,v.id,v.title,v.edition_title,v.edition_language,
 	coalesce((SELECT group_concat(a.name,', ') FROM work_contributors wc JOIN agents a ON a.id=wc.agent_id WHERE wc.work_id=v.work_id AND wc.role='author'),''),v.work_id,v.source_id
-	FROM scholarly_locators l JOIN readable_versions v ON v.id=l.version_id
+	FROM scholarly_locators l CROSS JOIN readable_versions v ON v.id=l.version_id
 	WHERE (?1='' OR l.kind=?1) AND (?2='' OR l.locator=?2) AND (?3='' OR v.edition_id=?3) AND v.document_id>?6
 	AND (?4=0 OR (l.first_surah*1000+l.first_ayah<=?4*1000+?5 AND l.last_surah*1000+l.last_ayah>=?4*1000+?5))
 	AND (?7='' OR v.work_id=?7) AND (?8='' OR v.source_id=?8)

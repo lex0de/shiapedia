@@ -287,10 +287,17 @@ type ReferenceBook struct {
 
 // ReferenceBooks returns a bounded shelf with one permission-aware grouped query.
 func (s *Store) ReferenceBooks(ctx context.Context, works []string) ([]ReferenceBook, error) {
+	if len(works) == 0 {
+		return nil, nil
+	}
 	if len(works) > 24 {
 		return nil, fmt.Errorf("too many shelf works")
 	}
-	rows, err := s.db.QueryContext(ctx, `SELECT v.work_id,v.edition_title,v.edition_id,v.edition_language,count(*) FROM readable_versions v WHERE v.kind='book' AND v.work_id IN(SELECT value FROM json_each(?)) GROUP BY v.edition_id ORDER BY v.work_id,v.edition_id LIMIT 48`, mustJSON(works))
+	// Resolve the requested active releases before counting permitted versions.
+	rows, err := s.db.QueryContext(ctx, `WITH selected AS MATERIALIZED (SELECT id,active_release_id FROM editions WHERE work_id IN(SELECT value FROM json_each(?)))
+	SELECT v.work_id,v.edition_title,v.edition_id,v.edition_language,count(*)
+	FROM selected e CROSS JOIN readable_versions v ON v.edition_id=e.id AND v.release_id=e.active_release_id
+	WHERE v.kind='book' GROUP BY v.edition_id ORDER BY v.work_id,v.edition_id LIMIT 48`, mustJSON(works))
 	if err != nil {
 		return nil, err
 	}
